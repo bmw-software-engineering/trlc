@@ -1,20 +1,20 @@
 package Test
 
 type TypeA {
-  a String
+    a   String
 }
 
 type TypeB {
-  b String
+    b   String
 }
 
 tuple OptRef {
-  ref       [TypeA, TypeB]
-  separator @
-  version   optional Integer
+    ref                 [TypeA, TypeB]
+    separator @
+    version optional    Integer
 }
 
 type Req {
-  description String
-  link        OptRef
+    description     String
+    link            OptRef
 }

@@ -1,24 +1,27 @@
 package Foo
 
-Q kitten {}
-Q potato {}
+Q kitten {
+}
+
+Q potato {
+}
 
 T test_1 {
-  S = "potato"
-  M = "pot\"ato [[kitten, Foo.potato]] is \"good"
+    S = "potato"
+    M = "pot\"ato [[kitten, Foo.potato]] is \"good"
 }
 
 T test_2 {
-  S = "potato"
-  M = '''
+    S = "potato"
+    M = '''
     pot"ato [[Foo.kitten,
     potato]] is "good
   '''
 }
 
 T test_3 {
-  S = "potato"
-  M = """
+    S = "potato"
+    M = """
     pot"ato [[Foo.kitten,
     potato]] is "good
   """

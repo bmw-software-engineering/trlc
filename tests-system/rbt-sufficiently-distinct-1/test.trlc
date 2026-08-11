@@ -1,9 +1,13 @@
 package Test
 
-T foo {}
+T foo {
+}
 
-T Foo {}
+T Foo {
+}
 
-T f_oo {}
+T f_oo {
+}
 
-T f_O_o {}
+T f_O_o {
+}

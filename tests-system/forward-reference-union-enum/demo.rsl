@@ -1,10 +1,10 @@
 package demo
 
 type A {
-  choice [Severity]
+    choice  [Severity]
 }
 
 enum Severity {
-  HIGH
-  LOW
+    HIGH
+    LOW
 }

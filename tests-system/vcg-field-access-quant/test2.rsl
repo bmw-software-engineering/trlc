@@ -1,16 +1,17 @@
 package Test2
 
 type T {
-  x Integer
+    x   Integer
 }
 
 type U {
-  items T [0 .. *]
-  limit Integer
-  c     optional Boolean
+    items       T[0 .. *]
+    limit       Integer
+    c optional  Boolean
 }
 
 checks U {
-  (forall e in items => e.x < limit), fatal "potato"
-  c, "potato"
+    (forall e in items => e.x < limit),
+        fatal "potato"
+    c, "potato"
 }

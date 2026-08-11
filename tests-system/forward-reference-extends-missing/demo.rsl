@@ -1,5 +1,5 @@
 package demo
 
 type Child extends Parent {
-  y Integer
+    y   Integer
 }

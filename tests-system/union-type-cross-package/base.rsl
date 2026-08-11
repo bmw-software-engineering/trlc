@@ -1,9 +1,9 @@
 package Base
 
 type SystemReq {
-  description String
+    description     String
 }
 
 type CodebeamerReq {
-  title String
+    title   String
 }

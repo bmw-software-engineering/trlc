@@ -1,17 +1,19 @@
 package Foo
 
 type A {
-    a optional Integer
-    b optional Integer
+    a optional  Integer
+    b optional  Integer
 }
 
 type T {
-    c optional Integer
-    d optional Integer
+    c optional  Integer
+    d optional  Integer
 }
 
 checks A {
-    (a + b) > null, "(a+b) < null", a
+    (a + b) > null,
+        "(a+b) < null",
+        a
 }
 
 checks T {

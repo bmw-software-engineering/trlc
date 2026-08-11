@@ -1,7 +1,8 @@
 package Foo
 
-abstract type Ref {}
+abstract type Ref {
+}
 
-type T extends Ref{
-    ref Ref
+type T extends Ref {
+    ref     Ref
 }

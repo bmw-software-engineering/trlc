@@ -1,18 +1,18 @@
 package Test
 
 abstract type Base {
-  x Integer
+    x   Integer
 }
 
 type ConcreteA extends Base {
-  y Integer
+    y   Integer
 }
 
 type TypeB {
-  z Integer
+    z   Integer
 }
 
 type Req {
-  description String
-  parent      [Base, TypeB]
+    description     String
+    parent          [Base, TypeB]
 }

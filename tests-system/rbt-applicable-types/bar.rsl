@@ -1,5 +1,5 @@
 package Bar
 
 type B {
-    a String
+    a   String
 }

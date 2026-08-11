@@ -1,4 +1,5 @@
 package Test2
 
 // Cannot see Foo.T
-Foo.T Illegal {}
+Foo.T Illegal {
+}

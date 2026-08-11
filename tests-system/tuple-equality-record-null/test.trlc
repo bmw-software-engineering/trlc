@@ -1,0 +1,24 @@
+package Test
+
+Empty e1 {
+}
+
+Link_Pair null_vs_set_ok {
+    first = e1
+    second = e1@e1
+}
+
+Link_Pair set_vs_null_ok {
+    first = e1@e1
+    second = e1
+}
+
+Link_Pair null_vs_null_bad {
+    first = e1
+    second = e1
+}
+
+Link_Pair set_vs_set_bad {
+    first = e1@e1
+    second = e1@e1
+}

@@ -1,17 +1,18 @@
 package Foo
 
-type R1 {}
+type R1 {
+}
 
 tuple T1 {
-  x Integer
-  y String
-  z R1
+    x   Integer
+    y   String
+    z   R1
 }
 
 type R2 {
-  t T1
+    t   T1
 }
 
 type R3 {
-  t T1 [1 .. *]
+    t   T1[1 .. *]
 }

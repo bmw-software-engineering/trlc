@@ -1,11 +1,11 @@
 package Foo
 
 tuple Tuple {
-    a Integer
-    b String
-    c Integer
+    a   Integer
+    b   String
+    c   Integer
 }
 
 type T {
-    tu Tuple
+    tu  Tuple
 }

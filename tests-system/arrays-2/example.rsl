@@ -1,9 +1,11 @@
 package Example
 
 type T {
-   arr Integer
+    arr     Integer
 }
 
 checks T {
-   arr[0] == len(arr), "potato", arr
+    arr[0] == len(arr),
+        "potato",
+        arr
 }

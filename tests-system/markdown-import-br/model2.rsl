@@ -1,5 +1,5 @@
 package support
 
 type Status {
-  state String
+    state   String
 }

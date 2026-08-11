@@ -1,0 +1,19 @@
+package Test
+
+type Empty {
+}
+
+tuple Link {
+    source              Empty
+    separator @
+    target optional     Empty
+}
+
+type Link_Pair {
+    first   Link
+    second  Link
+}
+
+checks Link_Pair {
+    first != second, "first and second must be different links"
+}

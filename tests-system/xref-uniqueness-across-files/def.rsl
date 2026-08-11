@@ -1,5 +1,5 @@
-package  A
+package A
 
 type L {
-	l optional L
+    l optional  L
 }

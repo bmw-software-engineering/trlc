@@ -1,17 +1,17 @@
 package Foo
 
 abstract type T1 {
-  x Integer
+    x   Integer
 }
 
 type T2 extends T1 {
-  y Integer
+    y   Integer
 }
 
 final type T3 extends T2 {
-  z Integer
+    z   Integer
 }
 
 type T4 extends T3 {
-  freeze x = 0
+    freeze x = 0
 }

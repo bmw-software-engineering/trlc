@@ -1,5 +1,5 @@
 package Foo
 
 type T {
-  links optional T
+    links optional  T
 }

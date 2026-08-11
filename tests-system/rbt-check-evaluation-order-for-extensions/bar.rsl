@@ -1,11 +1,16 @@
 package Bar
+
 import Foo
 
 type T extends Foo.T {
-    b String
+    b   String
 }
 
 checks T {
-    len(a) > 10, "a has to be more than 10 chars", a
-    len(b) > 10, "b has to be more than 10 chars", b
+    len(a) > 10,
+        "a has to be more than 10 chars",
+        a
+    len(b) > 10,
+        "b has to be more than 10 chars",
+        b
 }

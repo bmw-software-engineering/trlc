@@ -1,24 +1,26 @@
 package Test1
 
 type T {
-  x Integer
+    x   Integer
 }
 
 tuple P {
-  first  T
-  second T
+    first   T
+    second  T
 }
 
 checks P {
-  first.x < second.x, fatal "potato"
+    first.x < second.x,
+        fatal "potato"
 }
 
 type U {
-  pair P
-  c    optional Boolean
+    pair        P
+    c optional  Boolean
 }
 
 checks U {
-  pair.first.x >= 0, fatal "kitten"
-  c, "potato"
+    pair.first.x >= 0,
+        fatal "kitten"
+    c, "potato"
 }

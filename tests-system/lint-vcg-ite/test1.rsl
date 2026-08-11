@@ -1,13 +1,11 @@
 package Test1
 
 type T {
-  a          Integer
-  x optional Boolean
-  y optional Boolean
+    a           Integer
+    x optional  Boolean
+    y optional  Boolean
 }
 
 checks T {
-  (if a > 0 then x
-   elsif a < 0 then y
-   else false), "wibble"
+    (if a > 0 then x elsif a < 0 then y else false), "wibble"
 }

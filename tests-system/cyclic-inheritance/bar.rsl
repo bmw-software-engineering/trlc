@@ -1,12 +1,9 @@
-  package bar
-
-
+package bar
 
 type MyType2 extends MyType3 {
-	middle String
+    middle  String
 }
 
 type MyType3 extends MyType2 {
-	name String
-
+    name    String
 }

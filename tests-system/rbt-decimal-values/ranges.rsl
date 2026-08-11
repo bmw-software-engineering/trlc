@@ -1,5 +1,5 @@
 package Ranges
 
 type T {
-  d Decimal
+    d   Decimal
 }

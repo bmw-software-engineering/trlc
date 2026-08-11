@@ -1,24 +1,23 @@
 package Example
 
 enum ASIL {
-  QM
-  A
-  B
-  C
-  D
+    QM
+    A
+    B
+    C
+    D
 }
 
 type Requirement {
-  description  String
-  functional   Boolean
-  integrity    optional ASIL
+    description         String
+    functional          Boolean
+    integrity optional  ASIL
 }
 
 checks Requirement {
-  functional implies integrity != null,
-    error "a functional requirement requires an integrity"
-
-  integrity == ASIL.D implies len (description) > 10,
-    warning "this is not very descriptive",
-    description
+    functional implies integrity != null,
+        error "a functional requirement requires an integrity"
+    integrity == ASIL.D implies len(description) > 10,
+        warning "this is not very descriptive",
+        description
 }

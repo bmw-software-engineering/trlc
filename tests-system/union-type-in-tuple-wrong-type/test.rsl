@@ -1,24 +1,24 @@
 package Test
 
 type SystemReq {
-  description String
+    description     String
 }
 
 type AssumedSystemReq {
-  rationale String
+    rationale   String
 }
 
 type OtherReq {
-  text String
+    text    String
 }
 
 tuple SystemLevelReqId {
-  item      [SystemReq, AssumedSystemReq]
-  separator @
-  version   Integer
+    item        [SystemReq, AssumedSystemReq]
+    separator @
+    version     Integer
 }
 
 type FeatReq {
-  description  String
-  derived_from SystemLevelReqId
+    description     String
+    derived_from    SystemLevelReqId
 }

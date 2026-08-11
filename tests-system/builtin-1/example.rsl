@@ -1,10 +1,12 @@
 package Example
 
 type T {
-   str String
-   len Integer
+    str     String
+    len     Integer
 }
 
 checks T {
-   len (str) == len, warning "potato", len
+    len(str) == len,
+        warning "potato",
+        len
 }

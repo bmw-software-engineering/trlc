@@ -1,19 +1,19 @@
 package Test
 
 type AlphaReq {
-  a String
+    a   String
 }
 
 type BetaReq {
-  b String
+    b   String
 }
 
 tuple ReqRef {
-  item    [AlphaReq, BetaReq]
-  version Integer
+    item        [AlphaReq, BetaReq]
+    version     Integer
 }
 
 type Req {
-  description String
-  parent      ReqRef
+    description     String
+    parent          ReqRef
 }

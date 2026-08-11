@@ -1,19 +1,19 @@
 package Test2
 
 T foo {
-  x = 10
+    x = 10
 }
 
 T bar {
-  x = 0
+    x = 0
 }
 
 U passing {
-  ref = foo
+    ref = foo
 }
 
 U bad_score {
-  ref = bar
+    ref = bar
 }
 
 U no_ref {

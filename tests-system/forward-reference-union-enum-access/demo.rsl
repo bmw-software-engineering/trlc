@@ -1,14 +1,14 @@
 package demo
 
 type A {
-  choice [Severity]
+    choice  [Severity]
 }
 
 enum Severity {
-  HIGH
-  LOW
+    HIGH
+    LOW
 }
 
 checks A {
-  choice.foo == 1, "unreachable"
+    choice.foo == 1, "unreachable"
 }

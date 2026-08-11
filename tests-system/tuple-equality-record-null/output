@@ -1,0 +1,5 @@
+Link_Pair null_vs_null_bad {
+          ^^^^^^^^^^^^^^^^ tuple-equality-record-null/test.trlc:16: check error: first and second must be different links
+Link_Pair set_vs_set_bad {
+          ^^^^^^^^^^^^^^ tuple-equality-record-null/test.trlc:21: check error: first and second must be different links
+Processed 1 model and 1 requirement file and found 2 errors

@@ -10,15 +10,13 @@ RE Lion {
 }
 
 Potato Bar {
-  ref = [
-    Tiger,  // R, so allowed
-    Lion    // RE, so also allowed
-  ]
+    ref = [ Tiger, Lion ]
+    // R, so allowed
+    // RE, so also allowed
 }
 
 Kitten Sonic {
-  ref = [
-    Tiger,   // R, so not allowed
-    Lion     // RE, so allowed
-  ]
+    ref = [ Tiger, Lion ]
+    // R, so not allowed
+    // RE, so allowed
 }

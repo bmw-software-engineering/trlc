@@ -1,6 +1,6 @@
 package Foo
 
 type T {
-    a Integer
-    ref T
+    a       Integer
+    ref     T
 }

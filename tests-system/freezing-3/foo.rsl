@@ -1,6 +1,6 @@
 package Foo
 
 type T {
-  n Integer
-  freeze n = 0
+    n   Integer
+    freeze n = 0
 }

@@ -1,13 +1,13 @@
 package Always_True
 
 type T {
-  description optional String
+    description optional    String
 }
 
 type Q extends T {
-  freeze description = "potato"
+    freeze description = "potato"
 }
 
 checks Q {
-  description != null, "description cannot be empty"
+    description != null, "description cannot be empty"
 }

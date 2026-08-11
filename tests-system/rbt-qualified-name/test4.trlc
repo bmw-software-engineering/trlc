@@ -2,4 +2,5 @@ package Test4
 
 import Foo
 
-Foo.T Legal {}
+Foo.T Legal {
+}

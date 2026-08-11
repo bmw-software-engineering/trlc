@@ -1,80 +1,87 @@
 package LRM
 
 type Versioning {
-  major Integer
-  minor Integer
+    major   Integer
+    minor   Integer
 }
 
 type GFDL_License {
-  invariant_sections          String [0 .. *]
-  front_cover        optional String
-  back_cover         optional String
+    invariant_sections      String[0 .. *]
+    front_cover optional    String
+    back_cover optional     String
 }
 
 type Text {
-  text            optional String
-  bullets         optional String [2 .. *]
-  untraced_reason optional String
+    text optional               String
+    bullets optional            String[2 .. *]
+    untraced_reason optional    String
 }
 
 final type Note extends Text {
-  freeze untraced_reason = "Non-normative text"
+    freeze untraced_reason = "Non-normative text"
 }
 
 type Grammar extends Text {
-  bnf String
+    bnf     String
 }
 
 type Terminal extends Text {
-  def      String
-  examples String [1 .. *]
+    def         String
+    examples    String[1 .. *]
 }
 
-type Keywords extends Text {}
+type Keywords extends Text {
+}
 
 checks Keywords {
-  bullets != null, error "You need to give at least one keyword", bullets
+    bullets != null,
+        error "You need to give at least one keyword",
+        bullets
 }
 
-type Punctuation extends Text {}
+type Punctuation extends Text {
+}
 
 checks Punctuation {
-  bullets != null,
-    fatal "You need to provide at least one token", bullets
-  (forall item in bullets => "`" in item),
-    error "You need to use `` to enclose punctuation tokens", bullets
+    bullets != null,
+        fatal "You need to provide at least one token",
+        bullets
+    (forall item in bullets => "`" in item),
+        error "You need to use `` to enclose punctuation tokens",
+        bullets
 }
 
 enum Kind {
-  Static
-  Dynamic
+    Static
+    Dynamic
 }
 
 abstract type Semantics extends Text {
-  kind Kind
+    kind    Kind
 }
 
 type Static_Semantics extends Semantics {
-  freeze kind = Kind.Static
+    freeze kind = Kind.Static
 }
 
 type Dynamic_Semantics extends Semantics {
-  freeze kind = Kind.Dynamic
+    freeze kind = Kind.Dynamic
 }
 
-type Name_Resolution extends Text {}
+type Name_Resolution extends Text {
+}
 
-type Recommendation extends Text {}
+type Recommendation extends Text {
+}
 
 final type Example extends Text {
-  hidden_rsl  optional String
-  rsl         optional String
-  hidden_trlc optional String
-  trlc        optional String
-  freeze untraced_reason = "Non-normative example"
+    hidden_rsl optional     String
+    rsl optional            String
+    hidden_trlc optional    String
+    trlc optional           String
+    freeze untraced_reason = "Non-normative example"
 }
 
 checks Example {
-  rsl != null xor trlc != null,
-    "either RSL or TRLC content must be shown, but not both"
+    rsl != null xor trlc != null, "either RSL or TRLC content must be shown, but not both"
 }

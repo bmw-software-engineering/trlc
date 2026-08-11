@@ -1,3 +1,4 @@
 package outer
 
-type Base {}
+type Base {
+}

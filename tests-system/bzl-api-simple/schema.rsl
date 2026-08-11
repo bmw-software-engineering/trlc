@@ -1,9 +1,9 @@
 package Simple
 
 type Requirement {
-    id          String
-    description String
-    priority    Integer
+    id              String
+    description     String
+    priority        Integer
 }
 
 checks Requirement {

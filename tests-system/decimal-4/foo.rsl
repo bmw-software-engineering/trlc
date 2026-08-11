@@ -1,9 +1,11 @@
 package Foo
 
 type T {
-  D Decimal
+    D   Decimal
 }
 
 checks T {
-  D in 0.0 .. Decimal(10), warning "potato", D
+    D in 0.0 .. Decimal(10),
+        warning "potato",
+        D
 }

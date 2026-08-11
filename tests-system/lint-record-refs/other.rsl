@@ -1,5 +1,5 @@
 package Other
 
 type T {
-  description String
+    description     String
 }

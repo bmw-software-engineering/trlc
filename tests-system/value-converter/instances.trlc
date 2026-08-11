@@ -1,8 +1,9 @@
-         package instances
-	 import bar
+package instances
 
-            bar.MyType SomeThing {
-                quote = "\t\""
-                tick = "\t\'"
-                nonJavaEscape = "\~"
-            }
+import bar
+
+bar.MyType SomeThing {
+    quote = "\t\""
+    tick = "\t\'"
+    nonJavaEscape = "\~"
+}

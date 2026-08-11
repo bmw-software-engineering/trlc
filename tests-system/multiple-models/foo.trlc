@@ -1,10 +1,11 @@
 package Foo
+
 import Bar
 
 Foo.T test1 {
-   name = "wibble"
+    name = "wibble"
 }
 
 Bar.T test2 {
-   name = "wobble"
+    name = "wobble"
 }

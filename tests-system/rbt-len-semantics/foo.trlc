@@ -2,5 +2,5 @@ package Foo
 
 T Bar {
     a = "potato"
-    c = [2,1]
+    c = [ 2, 1 ]
 }

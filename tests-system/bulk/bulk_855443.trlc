@@ -31,7 +31,7 @@ Technical_Requirement RE_NoName_56910 {
 Technical_Requirement RE_NoName_23303 {
     cb_id = 506566
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23304 {
@@ -79,7 +79,7 @@ Technical_Requirement RE_NoName_23310 {
 Technical_Requirement RE_NoName_23311 {
     cb_id = 506558
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23312 {
@@ -109,43 +109,43 @@ Technical_Requirement RE_NoName_23315 {
 Technical_Requirement RE_NoName_23316 {
     cb_id = 506501
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23317 {
     cb_id = 506500
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23318 {
     cb_id = 506499
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23319 {
     cb_id = 506498
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23320 {
     cb_id = 506497
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23321 {
     cb_id = 506496
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23322 {
     cb_id = 506495
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23323 {
@@ -277,7 +277,7 @@ Technical_Requirement RE_NoName_23343 {
 Technical_Requirement RE_NoName_23344 {
     cb_id = 506458
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23345 {
@@ -409,7 +409,7 @@ Technical_Requirement RE_NoName_23361 {
 Technical_Requirement RE_NoName_23362 {
     cb_id = 506433
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_23363 {
@@ -481,7 +481,7 @@ Technical_Requirement RE_NoName_23373 {
 Technical_Requirement RE_NoName_56915 {
     cb_id = 506406
     name = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_56916 {

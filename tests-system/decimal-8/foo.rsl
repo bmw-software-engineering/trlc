@@ -1,10 +1,12 @@
 package Foo
 
 type T {
-  D Decimal
-  I Integer
+    D   Decimal
+    I   Integer
 }
 
 checks T {
-  D == I, warning "not equal", D
+    D == I,
+        warning "not equal",
+        D
 }

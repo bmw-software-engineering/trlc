@@ -1,5 +1,5 @@
 package info
 
 type Metadata {
-  source String
+    source  String
 }

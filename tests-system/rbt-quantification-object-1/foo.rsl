@@ -1,9 +1,10 @@
 package Foo
 
 type Potato {
-    a String
+    a   String
 }
 
 checks Potato {
-    (forall char in a => char != "a"), warning "a should not contain the letter a"
+    (forall char in a => char != "a"),
+        warning "a should not contain the letter a"
 }

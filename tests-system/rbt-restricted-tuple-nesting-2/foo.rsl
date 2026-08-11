@@ -1,17 +1,17 @@
 package Foo
 
 tuple T {
-  x Integer
-  separator @
-  y optional String
+    x           Integer
+    separator @
+    y optional  String
 }
 
 tuple Q {
-  a T
-  separator @
-  b optional T
+    a           T
+    separator @
+    b optional  T
 }
 
 type R {
-  x Q
+    x   Q
 }

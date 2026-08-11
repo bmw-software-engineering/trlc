@@ -1,9 +1,11 @@
 package Foo
 
 type T {
-    c Integer
+    c   Integer
 }
 
 checks T {
-    matches(c, "potato"), warning "a should match with potato", a
+    matches(c, "potato"),
+        warning "a should match with potato",
+        a
 }

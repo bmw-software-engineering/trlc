@@ -1,13 +1,15 @@
 package Test2
 
 type T {
-  x Decimal
-  y Decimal
-  c optional Boolean
+    x           Decimal
+    y           Decimal
+    c optional  Boolean
 }
 
 checks T {
-  y == 30.0, fatal "potato"
-  y == x ** 2, fatal "potato"
-  c, "wibble"
+    y == 30.0,
+        fatal "potato"
+    y == x ** 2,
+        fatal "potato"
+    c, "wibble"
 }

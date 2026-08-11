@@ -1,23 +1,23 @@
 package Test2
 
 T foo {
-  x = 5
+    x = 5
 }
 
 T bar {
-  x = 10
+    x = 10
 }
 
 T baz {
-  x = 20
+    x = 20
 }
 
 U passing {
-  items = [foo, bar]
-  limit = 15
+    items = [ foo, bar ]
+    limit = 15
 }
 
 U failing {
-  items = [foo, bar, baz]
-  limit = 15
+    items = [ foo, bar, baz ]
+    limit = 15
 }

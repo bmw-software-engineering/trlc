@@ -1,13 +1,13 @@
 package Foo
 
 tuple T {
-  a Integer
-  separator x
-  b Integer
+    a   Integer
+    separator x
+    b   Integer
 }
 
 tuple Q {
-  a Integer
-  separator x
-  b String
+    a   Integer
+    separator x
+    b   String
 }

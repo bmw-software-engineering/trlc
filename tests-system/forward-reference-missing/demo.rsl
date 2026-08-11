@@ -1,9 +1,9 @@
 package demo
 
 type A {
-  b B
+    b   B
 }
 
 type C {
-  d Integer
+    d   Integer
 }

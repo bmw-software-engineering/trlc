@@ -1,20 +1,22 @@
 package Foo
 
 tuple Coordinate {
-  x Integer
-  y Integer
+    x   Integer
+    y   Integer
 }
 
 tuple Verified_Coordinate {
-  coord             Coordinate
-  separator verified
-  verified optional Boolean
+    coord               Coordinate
+    separator verified
+    verified optional   Boolean
 }
 
 checks Verified_Coordinate {
-  verified == true implies coord.x == coord.y, warning "potato", verified
+    verified == true implies coord.x == coord.y,
+        warning "potato",
+        verified
 }
 
 type R {
-  c Verified_Coordinate [1 .. *]
+    c   Verified_Coordinate[1 .. *]
 }

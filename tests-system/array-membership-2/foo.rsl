@@ -1,10 +1,11 @@
 package Example
 
 type T {
-  ival Integer
-  arr  String [0 .. *]
+    ival    Integer
+    arr     String[0 .. *]
 }
 
 checks T {
-  ival in arr, warning "potato"
+    ival in arr,
+        warning "potato"
 }

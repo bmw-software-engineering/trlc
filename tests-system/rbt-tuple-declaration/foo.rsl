@@ -1,61 +1,70 @@
 package Example
 
 tuple Dimension {
-  x Integer
-  y Integer
+    x   Integer
+    y   Integer
 }
 
 tuple Codebeamer {
-  item Integer
-  separator @
-  version optional Integer
+    item                Integer
+    separator @
+    version optional    Integer
 }
 
 checks Codebeamer {
-  item >= 1,
-    error "CB Reference must be strictly positive",
-    item
-
-  version != null implies version >= 1,
-    error "CB Version must be strictly positive",
-    version
+    item >= 1,
+        error "CB Reference must be strictly positive",
+        item
+    version != null implies version >= 1,
+        error "CB Version must be strictly positive",
+        version
 }
 
 type Requirement {
-  description String
-  dim         Dimension
-  cb_link     Codebeamer
+    description     String
+    dim             Dimension
+    cb_link         Codebeamer
 }
 
 checks Requirement {
-  cb_link.item >= 10000, warning "CB Item is suspiciously low", cb_link
-  cb_link.version != null, warning "Please link to a specific version", cb_link
+    cb_link.item >= 10000,
+        warning "CB Item is suspiciously low",
+        cb_link
+    cb_link.version != null,
+        warning "Please link to a specific version",
+        cb_link
 }
 
 tuple Doors_Item {
-  module_id Integer
-  separator :
-  item_id   Integer
-  separator @
-  baseline  optional Decimal
+    module_id           Integer
+    separator :
+    item_id             Integer
+    separator @
+    baseline optional   Decimal
 }
 
 checks Doors_Item {
-  module_id >= 1, error "Doors module must be positive", module_id
-  item_id   >= 1, error "Doors item must be positive", item_id
-  baseline  >= 1.0, error "Baseline must be at least 1.0", baseline
+    module_id >= 1,
+        error "Doors module must be positive",
+        module_id
+    item_id >= 1,
+        error "Doors item must be positive",
+        item_id
+    baseline >= 1.0,
+        error "Baseline must be at least 1.0",
+        baseline
 }
 
 type Migrated_Requirement extends Requirement {
-  doors_id Doors_Item
+    doors_id    Doors_Item
 }
 
 tuple Tagged_Requirement {
-  requirement Requirement
-  separator ;
-  tag         optional String
+    requirement     Requirement
+    separator ;
+    tag optional    String
 }
 
 type Potato_Requirement extends Requirement {
-  relations optional Tagged_Requirement [1 .. *]
+    relations optional  Tagged_Requirement[1 .. *]
 }
