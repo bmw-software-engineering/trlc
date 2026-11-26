@@ -1,5 +1,7 @@
-import unittest
+import os
 import re
+import tempfile
+import unittest
 from fractions import Fraction
 
 from trlc.errors import Location, Message_Handler, TRLC_Error, Kind
@@ -319,3 +321,26 @@ class Test_Lexer(unittest.TestCase):
         end = t.location.get_end_location()
         self.assertEqual(end.line_no, 2)
         self.assertEqual(end.col_no, 11)
+
+    def testByteOrderMarkInString(self):
+        # lobster-exclude: api functionality not used inside TRLC
+        with self.assertRaises(TRLC_Error):
+            self.input("\ufefffoo")
+        self.matchError(
+            "unexpected UTF-8 byte order mark (U+FEFF); "
+            "save the file without a byte order mark"
+        )
+
+    def testByteOrderMarkInFile(self):
+        # lobster-trace: LRM.File_Encoding
+        with tempfile.TemporaryDirectory() as tmp:
+            file_name = os.path.join(tmp, "foo.trlc")
+            with open(file_name, "wb") as fd:
+                fd.write(b"\xef\xbb\xbffoo")
+            lexer = TRLC_Lexer(self.mh, file_name)
+            token = lexer.token()
+            self.assertEqual(token.kind, "IDENTIFIER")
+            self.assertEqual(token.value, "foo")
+            self.assertEqual(token.location.col_no, 1)
+            self.assertIsNone(lexer.token())
+        self.tokens = []
