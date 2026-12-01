@@ -942,9 +942,8 @@ class Parser(Parser_Base):
                     continue
 
                 components = list(t.iter_components())
-                if (
-                    isinstance(components[0].n_typ, ast.Record_Type)
-                    and all(component.optional for component in components[1:])
+                if isinstance(components[0].n_typ, ast.Record_Type) and all(
+                    component.optional for component in components[1:]
                 ):
                     self.mh.error(
                         loc,
