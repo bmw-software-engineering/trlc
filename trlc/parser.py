@@ -936,6 +936,27 @@ class Parser(Parser_Base):
             else:
                 seen[fqn] = loc
 
+        if any(isinstance(t, ast.Record_Type) for t, _ in union_type_entries):
+            for t, loc in union_type_entries:
+                if not isinstance(t, ast.Tuple_Type) or not t.has_separators():
+                    continue
+
+                components = list(t.iter_components())
+                if (
+                    isinstance(components[0].n_typ, ast.Record_Type)
+                    and all(component.optional for component in components[1:])
+                ):
+                    self.mh.error(
+                        loc,
+                        f"tuple type {t.name} makes this union ambiguous",
+                        explanation=(
+                            "a plain record reference can also be interpreted as "
+                            "this tuple when its trailing fields are omitted; make "
+                            "a later tuple field mandatory or remove the record "
+                            "type from the union"
+                        ),
+                    )
+
         union_types = [t for t, _ in union_type_entries]
         c_typ = ast.Union_Type(location=t_s_bra.location, types=union_types)
         c_typ.set_ast_link(t_s_bra)

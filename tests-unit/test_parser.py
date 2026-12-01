@@ -449,6 +449,68 @@ class Test_Parser_Forward_References(unittest.TestCase):
             mh.error_messages(),
         )
 
+    def test_union_rejects_optional_separator_tuple_with_record_first_field(self):
+        declarations = {
+            "same_record_type": (
+                "package demo\n"
+                "type Rec {}\n"
+                "tuple T {\n"
+                "  item Rec\n"
+                "  separator @\n"
+                "  version optional Integer\n"
+                "}\n"
+                "type U { value [Rec, T] }\n"
+            ),
+            "different_record_type": (
+                "package demo\n"
+                "type Rec {}\n"
+                "type Other {}\n"
+                "tuple T {\n"
+                "  item Other\n"
+                "  separator @\n"
+                "  version optional Integer\n"
+                "}\n"
+                "type U { value [Rec, T] }\n"
+            ),
+        }
+
+        for case, source in declarations.items():
+            with self.subTest(case=case):
+                sm, mh = make_source_manager()
+                sm.register_rsl_file(self.write("ambiguous_union.rsl", source))
+
+                self.assertIsNone(self.process(sm))
+                self.assertEqual(
+                    mh.error_messages(),
+                    ["tuple type T makes this union ambiguous"],
+                )
+                self.assertEqual(
+                    mh.explanations[0],
+                    "a plain record reference can also be interpreted as this tuple "
+                    "when its trailing fields are omitted; make a later tuple field "
+                    "mandatory or remove the record type from the union",
+                )
+
+    def test_union_allows_separator_tuple_with_required_trailing_field(self):
+        sm, mh = make_source_manager()
+        sm.register_rsl_file(
+            self.write(
+                "required_separator_tuple_union.rsl",
+                "package demo\n"
+                "type Rec {}\n"
+                "type Other {}\n"
+                "tuple T {\n"
+                "  item Other\n"
+                "  separator @\n"
+                "  version Integer\n"
+                "}\n"
+                "type U { value [Rec, T] }\n",
+            )
+        )
+
+        self.assertIsNotNone(self.process(sm))
+        self.assertFalse(mh.has_error(), mh.error_messages())
+
     def test_union_selects_generic_tuple_using_all_field_types(self):
         sm, mh = make_source_manager()
         sm.register_rsl_file(
