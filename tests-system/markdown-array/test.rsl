@@ -1,0 +1,10 @@
+package test
+
+type Item {
+  description String
+}
+
+type RequirementAt {
+  description String
+  refs        Item [1 .. *]
+}
