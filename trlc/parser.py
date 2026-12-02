@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 # TRLC - Treat Requirements Like Code
-# Copyright (C) 2022-2023 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+# Copyright (C) 2022-2026 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
 # Copyright (C) 2025      Florian Schanda
 #
 # This file is part of the TRLC Python Reference Implementation.
@@ -1020,6 +1020,23 @@ class Parser(Parser_Base):
             c_typ.set_ast_link(t_hi)
             c_typ.set_ast_link(t_s_ket)
 
+        c_default = None
+        if self.peek("ASSIGN"):
+            self.match("ASSIGN")
+            t_assign = self.ct
+            if c_optional:
+                self.mh.error(
+                    t_assign.location,
+                    "components with default values cannot be optional",
+                    explanation=(
+                        "remove optional or remove the default value; "
+                        "optional components implicitly default to null"
+                    ),
+                )
+            c_default = self.parse_value(c_typ)
+            if not self.ct.ast_link:
+                c_default.set_ast_link(self.ct)
+
         c_comp = ast.Composite_Component(
             name=c_name.value,
             description=c_descr,
@@ -1027,12 +1044,15 @@ class Parser(Parser_Base):
             member_of=n_record,
             n_typ=c_typ,
             optional=c_optional,
+            default_value=c_default,
         )
         c_comp.set_ast_link(c_name)
         if t_descr:
             c_comp.set_ast_link(t_descr)
         if c_optional:
             c_comp.set_ast_link(t_optional)
+        if c_default:
+            c_comp.set_ast_link(t_assign)
 
         return c_comp
 
@@ -2581,6 +2601,8 @@ class Parser(Parser_Base):
             if isinstance(obj.field[comp.name], ast.Implicit_Null):
                 if r_typ.is_frozen(comp):
                     obj.assign(comp, r_typ.get_freezing_expression(comp))
+                elif comp.default_value is not None:
+                    obj.assign(comp, comp.default_value)
                 elif not comp.optional:
                     self.mh.error(
                         obj.location,

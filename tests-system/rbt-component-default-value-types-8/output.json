@@ -1,0 +1,11 @@
+{
+  "Obj_Defaults": {
+    "a": 5,
+    "b": "hi"
+  },
+  "Obj_Override": {
+    "a": 7,
+    "b": "hi"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

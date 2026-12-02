@@ -1,0 +1,14 @@
+{
+  "Obj_Defaults": {
+    "tags": [
+      "a",
+      "b"
+    ]
+  },
+  "Obj_Override": {
+    "tags": [
+      "x"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

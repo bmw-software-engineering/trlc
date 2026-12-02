@@ -1,0 +1,9 @@
+package demo
+
+/* This test verifies that default array values with too many
+   elements are rejected.
+*/
+
+type T {
+  tags String [1 .. 5] = ["a", "b", "c", "d", "e", "f"]
+}

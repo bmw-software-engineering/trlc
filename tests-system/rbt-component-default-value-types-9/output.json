@@ -1,0 +1,13 @@
+{
+  "Obj_Defaults": {
+    "flag": true,
+    "note": "hello",
+    "ratio": 1.5
+  },
+  "Obj_Override": {
+    "flag": false,
+    "note": "bye",
+    "ratio": 2.75
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

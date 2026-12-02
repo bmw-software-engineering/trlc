@@ -1,0 +1,17 @@
+package demo
+
+/* Negative test: default record references must match the field type.
+   Here OtherObj has type Other, but item expects Ref.
+*/
+
+type Ref {
+  name String
+}
+
+type Other {
+  label String
+}
+
+type Holder {
+  item Ref = OtherObj
+}

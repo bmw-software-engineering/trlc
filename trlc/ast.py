@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
 # TRLC - Treat Requirements Like Code
-# Copyright (C) 2022-2023 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+# Copyright (C) 2022-2026 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
 # Copyright (C) 2024-2025 Florian Schanda
 #
 # This file is part of the TRLC Python Reference Implementation.
@@ -3116,17 +3116,32 @@ class Composite_Component(Typed_Entity):
     :attribute optional: indicates if the component can be null or not (see 3)
     :type: bool
 
+        :attribute default_value: optional default expression used when the
+            component is not assigned in a record object declaration
+        :type: Expression
+
     """
 
-    def __init__(self, name, description, location, member_of, n_typ, optional):
+    def __init__(
+        self,
+        name,
+        description,
+        location,
+        member_of,
+        n_typ,
+        optional,
+        default_value=None,
+    ):
         # lobster-trace: LRM.Described_Name_Description
         super().__init__(name, location, n_typ)
         assert isinstance(description, str) or description is None
         assert isinstance(member_of, Composite_Type)
         assert isinstance(optional, bool)
+        assert isinstance(default_value, Expression) or default_value is None
         self.description = description
         self.member_of = member_of
         self.optional = optional
+        self.default_value = default_value
 
     def dump(self, indent=0):  # pragma: no cover
         # lobster-exclude: Debugging feature
