@@ -29,6 +29,9 @@ generated in the following situations:
 
 * [TRLC] Remove the `--error-on-warnings` option.
 
+* [TRLC] Union types can include previously declared tuple types as
+  alternatives alongside record types.
+
 
 ### 3.1.3
 
