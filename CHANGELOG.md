@@ -29,7 +29,7 @@ generated in the following situations:
 
 * [TRLC] Remove the `--error-on-warnings` option.
 
-* [LRM, TRLC] Union types can include previously declared tuple types as
+* [TRLC] Union types can include previously declared tuple types as
   alternatives alongside record types.
 
 
