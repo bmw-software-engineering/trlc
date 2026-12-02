@@ -1,0 +1,13 @@
+package demo
+
+/* Negative test: assigning a frozen component in an object
+   declaration must be rejected.
+*/
+
+type Base {
+  flag Boolean = false
+}
+
+type Derived extends Base {
+  freeze flag = true
+}

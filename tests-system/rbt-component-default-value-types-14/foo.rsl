@@ -1,0 +1,14 @@
+package demo
+
+/* Negative test: enum defaults must use an enum literal expression,
+   not a string literal, even if the text matches a literal name.
+*/
+
+enum Mode {
+  Auto
+  Manual
+}
+
+type T {
+  mode Mode = "Auto"
+}

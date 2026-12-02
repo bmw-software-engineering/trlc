@@ -130,20 +130,26 @@ type Requirement {
 }
 ```
 
-## No defaults, only freezing
+## Builtin defaults and freezing
 
-It is tempting at this point to want a way to specify the "default"
-for attributes, but this is not supported by design. There are two
-reasons for this:
+For builtin component types, a record declaration may specify a
+default value:
 
-* It is important for requirements to be always readable from just
-  looking at the `.trlc` file.
-* In a safety-critical context, if the default ever changes it would
-  create a very tricky situation when it comes to software
-  traceability.
+```
+type Requirement {
+  description String  = "hi"
+  critical    Boolean = false
+}
+```
 
-However, there is a way to permanently nail down a value using
-`freeze`:
+When a record object omits one of these components, the default is
+used. If the user assigns a value explicitly in the `.trlc` file, that
+explicit value overrides the default.
+
+A component with a default must not be `optional`.
+
+If you want a value that can never be changed by object declarations,
+use `freeze`:
 
 ```
 type Critical_Requirement extends Requirement {

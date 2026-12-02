@@ -1,0 +1,16 @@
+package demo
+
+demo.Ref Seed {
+  name = "seed"
+}
+
+demo.Ref Alt {
+  name = "alt"
+}
+
+demo.Holder Obj_Defaults {
+}
+
+demo.Holder Obj_Override {
+  item = Alt
+}

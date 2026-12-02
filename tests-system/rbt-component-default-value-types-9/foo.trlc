@@ -1,0 +1,10 @@
+package demo
+
+demo.T Obj_Defaults {
+}
+
+demo.T Obj_Override {
+  flag = false
+  ratio = 2.75
+  note = "bye"
+}

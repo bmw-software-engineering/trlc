@@ -1,0 +1,6 @@
+package demo
+
+type T {
+  a Integer = 5
+  b String = "hi"
+}

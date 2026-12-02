@@ -1,0 +1,6 @@
+package demo
+
+type T {
+  tags String [0 .. *] = ["a", "b"]
+}
+

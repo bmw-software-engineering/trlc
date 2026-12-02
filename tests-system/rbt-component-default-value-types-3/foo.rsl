@@ -1,0 +1,5 @@
+package demo
+
+type T {
+  tag String = 1
+}
