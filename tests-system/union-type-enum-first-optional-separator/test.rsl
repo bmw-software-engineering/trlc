@@ -1,0 +1,18 @@
+package Test
+
+type Rec {}
+
+enum Color {
+  red
+  green
+}
+
+tuple T {
+  color Color
+  separator @
+  version optional Integer
+}
+
+type U {
+  value [Rec, T]
+}

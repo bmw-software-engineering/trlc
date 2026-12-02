@@ -449,7 +449,7 @@ class Test_Parser_Forward_References(unittest.TestCase):
             mh.error_messages(),
         )
 
-    def test_union_rejects_optional_separator_tuple_with_record_first_field(self):
+    def test_union_rejects_optional_separator_tuple_with_identifier_first_field(self):
         declarations = {
             "same_record_type": (
                 "package demo\n"
@@ -467,6 +467,29 @@ class Test_Parser_Forward_References(unittest.TestCase):
                 "type Other {}\n"
                 "tuple T {\n"
                 "  item Other\n"
+                "  separator @\n"
+                "  version optional Integer\n"
+                "}\n"
+                "type U { value [Rec, T] }\n"
+            ),
+            "enum_first_field": (
+                "package demo\n"
+                "type Rec {}\n"
+                "enum Color { red green }\n"
+                "tuple T {\n"
+                "  color Color\n"
+                "  separator @\n"
+                "  version optional Integer\n"
+                "}\n"
+                "type U { value [Rec, T] }\n"
+            ),
+            "union_first_field": (
+                "package demo\n"
+                "type Rec {}\n"
+                "type Ra {}\n"
+                "type Rb {}\n"
+                "tuple T {\n"
+                "  item [Ra, Rb]\n"
                 "  separator @\n"
                 "  version optional Integer\n"
                 "}\n"
