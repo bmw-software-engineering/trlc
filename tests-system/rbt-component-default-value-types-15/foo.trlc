@@ -1,0 +1,8 @@
+package demo
+
+demo.Other OtherObj {
+  label = "x"
+}
+
+demo.Holder Obj_Defaults {
+}

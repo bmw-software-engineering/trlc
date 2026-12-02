@@ -1,0 +1,7 @@
+tags String [0 .. 1] = ["a"]
+                  ^ rbt-component-default-value-types-6/foo.rsl:4: issue: do not use an array for 0 to 1 values when default is used [weird_array_types]
+                  | Use one of these alternatives:
+                  | - make the value optional and remove the default
+                  | - keep a default value, but use a non-array type
+                  | In any case, do not use an array for this pattern.
+Processed 1 model and 0 requirement files and found 1 warning

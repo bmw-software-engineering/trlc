@@ -19,6 +19,10 @@ Use these instructions for any work in this repository.
 3. Prefer the target style below, even when surrounding code uses older patterns.
 4. Introduce style migration incrementally in touched areas; avoid
   broad no-op rewrites.
+5. When touching `language-reference-manual/lrm.trlc`, increment the
+  LRM version only if it has not already been incremented since the
+  latest release tag (`trlc-*`); check git tags/history first, then keep
+  related references/docs in sync.
 
 ## Target style migration policy
 
@@ -90,6 +94,12 @@ Repo is migrating Make→Bazel: prefer Bazel; use Make only if no Bazel target e
   - language reference/manual sources in `language-reference-manual/` and/or `documentation/`
   - relevant tests and expected outputs
 - Keep code, docs, and traceability artifacts logically in sync in the same change.
+
+### Traceability naming for system tests
+
+- In `tests-system/`, folder names start with `rbt`.
+- Then use the requirement identifier with `_` replaced by `-`.
+- Additional tests for the same requirement use suffixes `-1`, `-2`, `-3`, ...
 
 ## Guardrails
 

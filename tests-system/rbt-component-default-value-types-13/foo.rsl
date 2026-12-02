@@ -1,0 +1,14 @@
+package demo
+
+/* Negative test: default enum value must be a declared literal.
+   This uses Mode.Invalid (not part of Mode) and should fail.
+*/
+
+enum Mode {
+  Auto
+  Manual
+}
+
+type T {
+  mode Mode = Mode.Invalid
+}

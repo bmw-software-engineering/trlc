@@ -1,0 +1,7 @@
+package demo
+
+type T {
+  flag Boolean = true
+  ratio Decimal = 1.50
+  note Markup_String = "hello"
+}

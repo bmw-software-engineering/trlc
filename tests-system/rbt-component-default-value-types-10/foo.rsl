@@ -1,0 +1,10 @@
+package demo
+
+enum Mode {
+  Auto
+  Manual
+}
+
+type T {
+  mode Mode = Mode.Auto
+}

@@ -1,0 +1,4 @@
+tags String [1 .. 5] = ["a", "b", "c", "d", "e", "f"]
+                                                 ^^^ rbt-component-default-value-types-5/foo.rsl:8: error: this array requires at most 5 elements (6 provided)
+{}
+Processed 1 model and 0 requirement files and found 1 error

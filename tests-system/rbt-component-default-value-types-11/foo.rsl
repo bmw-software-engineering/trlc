@@ -1,0 +1,10 @@
+package demo
+
+tuple Pair {
+  x Integer
+  y Integer
+}
+
+type T {
+  pair Pair = (1, 2)
+}

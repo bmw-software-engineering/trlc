@@ -1,0 +1,9 @@
+package demo
+
+type Ref {
+  name String
+}
+
+type Holder {
+  item Ref = Seed
+}
