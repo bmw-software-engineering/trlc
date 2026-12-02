@@ -1,0 +1,7 @@
+{
+  "FieldTable": {
+    "description": "| Property | Value |\n| type | NotAType |\n| malformed | table | extra column |",
+    "priority": 4
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

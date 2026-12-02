@@ -1,0 +1,4 @@
+</details>
+^ markdown-html-error-recovery/01-error.trlc.md:3: error: closing </details> has no matching <details>
+| Add an opening <details> tag before this closing tag, or remove the closing tag.
+Processed 1 model and 2 requirement files and found 1 error

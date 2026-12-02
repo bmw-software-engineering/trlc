@@ -1,0 +1,6 @@
+package Tags
+
+type Requirement {
+  description String
+  priority Integer
+}
