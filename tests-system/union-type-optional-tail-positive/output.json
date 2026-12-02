@@ -1,0 +1,28 @@
+{
+  "enum_tuple": {
+    "value": {
+      "color": "red",
+      "version": 2
+    }
+  },
+  "forward_record_ref": {
+    "value": "Test.later_obj"
+  },
+  "generic_tuple": {
+    "value": {
+      "item": 3
+    }
+  },
+  "later_obj": {},
+  "record_obj": {},
+  "record_ref": {
+    "value": "Test.record_obj"
+  },
+  "record_tuple": {
+    "value": {
+      "item": "Test.record_obj",
+      "version": 1
+    }
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

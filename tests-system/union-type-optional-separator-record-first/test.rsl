@@ -1,0 +1,14 @@
+package Test
+
+type Rec {}
+type Other {}
+
+tuple T2 {
+  item Other
+  separator @
+  version optional Integer
+}
+
+type U2 {
+  value [Rec, T2]
+}

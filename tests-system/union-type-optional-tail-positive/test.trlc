@@ -1,0 +1,10 @@
+package Test
+
+Rec record_obj {}
+Record_Choice record_ref { value = record_obj }
+Record_Choice record_tuple { value = record_obj@1 }
+Enum_Choice enum_tuple { value = Color.red@2 }
+
+Later_Rec later_obj {}
+Forward_Choice forward_record_ref { value = later_obj }
+Forward_Choice generic_tuple { value = (3) }

@@ -1,0 +1,15 @@
+package Test
+
+type Rec {}
+type Ra {}
+type Rb {}
+
+tuple T {
+  item [Ra, Rb]
+  separator @
+  version optional Integer
+}
+
+type U {
+  value [Rec, T]
+}
