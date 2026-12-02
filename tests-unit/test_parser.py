@@ -534,6 +534,67 @@ class Test_Parser_Forward_References(unittest.TestCase):
         self.assertIsNotNone(self.process(sm))
         self.assertFalse(mh.has_error(), mh.error_messages())
 
+    def test_union_allows_identifier_first_tuples_with_required_tail(self):
+        sm, mh = make_source_manager()
+        sm.register_rsl_file(
+            self.write(
+                "required_identifier_first_tuple_union.rsl",
+                "package demo\n"
+                "type Rec {}\n"
+                "enum Color { red green }\n"
+                "tuple Record_First {\n"
+                "  item Rec\n"
+                "  separator @\n"
+                "  version Integer\n"
+                "}\n"
+                "tuple Enum_First {\n"
+                "  color Color\n"
+                "  separator @\n"
+                "  version Integer\n"
+                "}\n"
+                "type Record_Choice { value [Rec, Record_First] }\n"
+                "type Enum_Choice { value [Rec, Enum_First] }\n"
+                "tuple Generic { item Integer }\n"
+                "type Forward_Choice { value [Later_Rec, Generic] }\n"
+                "type Later_Rec {}\n",
+            )
+        )
+        sm.register_trlc_file(
+            self.write(
+                "required_identifier_first_tuple_union.trlc",
+                "package demo\n"
+                "Rec record_obj {}\n"
+                "Record_Choice record_ref { value = record_obj }\n"
+                "Record_Choice record_tuple { value = record_obj@1 }\n"
+                "Enum_Choice enum_tuple { value = Color.red@2 }\n"
+                "Later_Rec later_obj {}\n"
+                "Forward_Choice forward_record_ref { value = later_obj }\n",
+            )
+        )
+
+        stab = self.process(sm)
+        self.assertIsNotNone(stab, mh.error_messages())
+        self.assertFalse(mh.has_error(), mh.error_messages())
+
+        pkg = stab.lookup_assuming(mh, "demo", ast.Package)
+        record_ref = pkg.symbols.lookup_assuming(
+            mh, "record_ref", ast.Record_Object
+        ).field["value"]
+        record_tuple = pkg.symbols.lookup_assuming(
+            mh, "record_tuple", ast.Record_Object
+        ).field["value"]
+        enum_tuple = pkg.symbols.lookup_assuming(
+            mh, "enum_tuple", ast.Record_Object
+        ).field["value"]
+        forward_record_ref = pkg.symbols.lookup_assuming(
+            mh, "forward_record_ref", ast.Record_Object
+        ).field["value"]
+
+        self.assertIsInstance(record_ref, ast.Record_Reference)
+        self.assertIsInstance(record_tuple, ast.Tuple_Aggregate)
+        self.assertIsInstance(enum_tuple, ast.Tuple_Aggregate)
+        self.assertIsInstance(forward_record_ref, ast.Record_Reference)
+
     def test_union_selects_generic_tuple_using_all_field_types(self):
         sm, mh = make_source_manager()
         sm.register_rsl_file(

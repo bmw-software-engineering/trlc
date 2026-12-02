@@ -1,0 +1,37 @@
+package Test
+
+type Rec {}
+enum Color {
+  red
+  green
+}
+
+tuple Record_First {
+  item Rec
+  separator @
+  version Integer
+}
+
+tuple Enum_First {
+  color Color
+  separator @
+  version Integer
+}
+
+tuple Generic {
+  item Integer
+}
+
+type Record_Choice {
+  value [Rec, Record_First]
+}
+
+type Enum_Choice {
+  value [Rec, Enum_First]
+}
+
+type Forward_Choice {
+  value [Later_Rec, Generic]
+}
+
+type Later_Rec {}
