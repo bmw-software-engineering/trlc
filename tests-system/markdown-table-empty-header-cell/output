@@ -1,0 +1,3 @@
+markdown-table-empty-header-cell/requirements.trlc.md:3:1: error: property table must start with a two-column header
+| Start the table with '| Property | Value |', then '| --- | --- |', followed by property rows.
+Processed 1 model and 1 requirement file and found 1 error

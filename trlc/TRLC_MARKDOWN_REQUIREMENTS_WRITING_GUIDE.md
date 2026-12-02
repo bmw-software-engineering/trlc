@@ -44,6 +44,7 @@ You can continue writing text on multiple lines.
 | `### FieldName` + multi-line block   | Field assignment (string block)            | Preserves raw paragraph/list/table/link content as one string block; trims only leading/trailing blank lines.                                         | Useful for long-form fields such as descriptions.                                                                                                                                                   |
 | `<hr>`                                | Visual separator                           | No parsing effect.                                                                                                                                    | Improves readability only.                                                                                                                                                                          |
 | `<hr><br><hr>`                        | Visual separator between requirements      | No parsing effect.                                                                                                                                    | Improves readability only.                                                                                                                                                                          |
+| `<details>` and `</details>`           | Collapsible content                        | Ignored within a requirement; their contents are parsed normally. Escaped tags are preserved as text.                                                 | A `<summary>...</summary>` block is ignored and must have a closing tag.                                                                                                                            |
 | Anchors and URLs                      | Plain string content                       | Preserves full literal text exactly.                                                                                                                  | Link syntax is stored as literal text; URLs are not resolved or validated by parser logic.                                                                                                          |
 
 ## Packages and Imports
@@ -93,10 +94,21 @@ declared before `ns.app` can be used.
 - Use identifier-safe names for `#`, `##`, and `###` headings.
 - A `#` heading may additionally contain `.` to name a nested package.
 - Always include a requirement property table under each `##` record.
+- Use a two-column header followed immediately by a separator row such as
+  `| --- | --- |`, then two-column property rows. Each separator cell requires
+  at least three hyphens; optional colons specify column alignment.
 - Always include a `type` row in that table.
+- Place the record property table before any `###` field headings. Tables under
+  `###` are field content, even if they contain a `type` row; they cannot supply
+  the record's required type or other record attributes.
 - A property can be defined either in the property table (`| key | value |`) or using a `### FieldName` block.
 - Keep the first table row as a header row (`Property | Value`).
 - Use `<hr>` and `<hr><br><hr>` for readability; `<br>` is also accepted as a line-break for import statements.
+- Recognized paired tags (`details` and `summary`) must have matching opening
+  and closing tags within the same requirement. Details blocks may be nested.
+  Missing opening or closing tags produce an error. Escaped tags and tags
+  inside HTML comments do not count as opening or closing tags. Content inside
+  a summary block is ignored.
 
 ## Tuple-Reference Arrays
 

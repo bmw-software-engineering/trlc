@@ -102,6 +102,7 @@ class Source_Manager:
         self.dep_graph = {}
 
         self.files_with_preamble_errors = set()
+        self.files_with_markdown_errors = set()
 
         self.lint_mode = lint_mode
         self.parse_trlc = parse_trlc
@@ -601,7 +602,10 @@ class Source_Manager:
         # Then actually parse
         for name in sorted(self.trlc_files):
             parser = self.trlc_files[name]
-            if name in self.files_with_preamble_errors:
+            if (
+                name in self.files_with_preamble_errors
+                or name in self.files_with_markdown_errors
+            ):
                 continue
             if not (parser.primary or parser.secondary):
                 continue
@@ -778,9 +782,13 @@ class Source_Manager:
                 continue
             _md_lexer = getattr(_md_parser, "lexer", None)
             if isinstance(_md_lexer, MD_Lexer):
-                _md_lexer.prepare_phase2(self.stab)  # Rebuild tokens with types
-                _md_parser.ct = None  # Reset parser cursor
-                _md_parser.advance()  # Prime first body token
+                try:
+                    _md_lexer.prepare_phase2(self.stab)  # Rebuild tokens with types
+                    _md_parser.ct = None  # Reset parser cursor
+                    _md_parser.advance()  # Prime first body token
+                except TRLC_Error:
+                    self.files_with_markdown_errors.add(_md_fname)
+                    ok = False
 
         # Perform sanity checks (enabled by default). We only do this
         # if there were no errors so far.

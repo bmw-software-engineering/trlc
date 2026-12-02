@@ -113,6 +113,9 @@ class MD_Lexer(TRLC_Lexer):
     # Boolean / null keywords  (mirrors TRLC_Lexer.KEYWORDS)
     KEYWORDS = frozenset(["true", "false", "null", "#", "import"])
 
+    _TAGS_REQUIRING_CLOSING = frozenset({"details", "summary"})
+    _IGNORED_TAG_CONTENTS = frozenset({"summary"})
+
     # Matches a genuine HTML line-break tag (``<br>``, ``<br/>``, ``<BR>``,
     # ``<Br  >``, ...). Used to recognize break tags as separators without
     # also treating arbitrary ``<...>`` text the same way.
@@ -547,13 +550,9 @@ class MD_Lexer(TRLC_Lexer):
     @staticmethod
     def _is_separator_row(row):
         """Return True if *row* is a Markdown table separator (``|---|``)."""
-        stripped = row.strip()
-        if not stripped.startswith("|"):
-            return False
-        for c in stripped:
-            if c not in "|-: ":
-                return False
-        return True
+        return re.fullmatch(
+            r"\|\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|", row.strip()
+        ) is not None
 
     @staticmethod
     def _parse_table_row(row):
@@ -1234,6 +1233,7 @@ class MD_Lexer(TRLC_Lexer):
         pending_props = []  # [(key, value, line_no)] before "type" row
         record_type_found = False
         props_first_row = False  # True while we should skip the header row
+        props_header_location = None
 
         # ── String-field tracking ─────────────────────────────────────── #
         in_string_field = False
@@ -1246,8 +1246,39 @@ class MD_Lexer(TRLC_Lexer):
         # emitted inside the record after C_BRA (mirrors pending_props).
         # Tuple: (name, loc, text, emit_as_scalar, is_array, is_bracket)
         pending_string_fields = []
+        in_record_section = False
+        open_tags = []
+        in_html_comment = False
+        tag_names = "|".join(
+            re.escape(name) for name in sorted(self._TAGS_REQUIRING_CLOSING)
+        )
+        tag_pattern = re.compile(
+            rf"(?<!\\)(?:\\\\)*(<!--|-->|</?(?:{tag_names})>)"
+        )
 
         # ── Helpers (closures) ────────────────────────────────────────── #
+
+        def ignoring_tag_content():
+            return bool(open_tags and open_tags[-1][0] in self._IGNORED_TAG_CONTENTS)
+
+        def report_unclosed_tag():
+            tag_name, opening_location = open_tags[-1]
+            self.mh.error(
+                opening_location,
+                f"opening <{tag_name}> has no matching </{tag_name}>",
+                explanation=(
+                    f"Add a closing </{tag_name}> tag for this {tag_name} block."
+                ),
+            )
+
+        def report_missing_table_separator():
+            self.mh.error(
+                props_header_location,
+                "property table header must be followed by a Markdown separator row",
+                explanation="Add '| --- | --- |' immediately below the two-column "
+                "header. Each separator cell needs at least three hyphens; "
+                "optional colons specify alignment.",
+            )
 
         def flush_string_field():
             nonlocal in_string_field, str_field_name, str_field_lines
@@ -1319,6 +1350,11 @@ class MD_Lexer(TRLC_Lexer):
                         pending_name_loc,
                         f"record heading '{pending_name}' has no 'type' property"
                         " in its property table; record will be skipped",
+                        explanation=(
+                            "Add a table containing the 'type' property directly "
+                            "under the '##' record heading, before any '###' "
+                            "field headings."
+                        ),
                         fatal=False,
                     )
                 pending_name = None
@@ -1341,7 +1377,67 @@ class MD_Lexer(TRLC_Lexer):
         for i, line in enumerate(lines):
             line_no = i + 1
             loc = self._loc(line_no)
+            if MD_Lexer._parse_heading(line)[0] == 2 and not ignoring_tag_content():
+                if open_tags:
+                    report_unclosed_tag()
+                in_record_section = True
+
+            if in_record_section:
+                original_line = line
+                fragments = []
+                position = 0
+                for match in tag_pattern.finditer(line):
+                    tag = match.group(1)
+                    tag_start = match.start(1)
+                    if tag == "<!--" and not in_html_comment:
+                        in_html_comment = True
+                        continue
+                    if tag == "-->" and in_html_comment:
+                        in_html_comment = False
+                        continue
+                    if in_html_comment or tag == "-->":
+                        continue
+                    closing = tag.startswith("</")
+                    tag_name = tag[2:-1] if closing else tag[1:-1]
+                    if ignoring_tag_content() and tag_name != open_tags[-1][0]:
+                        continue
+                    if not ignoring_tag_content():
+                        fragments.append(line[position:tag_start])
+                    if closing:
+                        if not open_tags or open_tags[-1][0] != tag_name:
+                            if any(name == tag_name for name, _ in open_tags):
+                                report_unclosed_tag()
+                            self.mh.error(
+                                self._source_ref(line_no, tag_start + 1, original_line),
+                                f"closing </{tag_name}> has no matching <{tag_name}>",
+                                explanation=(
+                                    f"Add an opening <{tag_name}> tag before this "
+                                    "closing tag, or remove the closing tag."
+                                ),
+                            )
+                        open_tags.pop()
+                    else:
+                        if ignoring_tag_content():
+                            report_unclosed_tag()
+                        open_tags.append(
+                            (
+                                tag_name,
+                                self._source_ref(line_no, tag_start + 1, original_line),
+                            )
+                        )
+                    position = match.end()
+                if not ignoring_tag_content():
+                    fragments.append(line[position:])
+                line = "".join(fragments)
+                if not line.strip() and (
+                    original_line.strip() or ignoring_tag_content()
+                ):
+                    continue
+
             stripped = line.strip()
+
+            if props_header_location is not None and not stripped.startswith("|"):
+                report_missing_table_separator()
 
             # ── While inside a string field, only headings / <hr> break out ─
 
@@ -1350,13 +1446,6 @@ class MD_Lexer(TRLC_Lexer):
                 if level in (2, 3) or MD_Lexer._is_hr(stripped):
                     flush_string_field()
                     # fall through so the line is processed normally
-                elif not in_record and stripped.startswith("|"):
-                    # A property table row arrived while collecting a ###
-                    # string field but before "type" is known. Close the
-                    # string field (buffering its content) so the table row
-                    # is processed normally below.
-                    flush_string_field()
-                    # fall through to table-row handling
                 else:
                     if str_field_first_content_line is None and stripped:
                         line_stripped = line.lstrip()
@@ -1430,13 +1519,31 @@ class MD_Lexer(TRLC_Lexer):
             # ── Table rows ───────────────────────────────────────────────
 
             if stripped.startswith("|") and pending_name is not None:
-                # Skip the column-header row (first row after ###)
+                if not stripped.endswith("|") or len(stripped.split("|")) != 4:
+                    self.mh.error(
+                        loc,
+                        "property table rows must have exactly two columns",
+                        explanation="Use '| property | value |' with a leading and "
+                        "trailing pipe and exactly two cells.",
+                    )
                 if props_first_row:
                     props_first_row = False
+                    if self._is_separator_row(stripped) or not all(
+                        cell.strip() for cell in stripped.split("|")[1:-1]
+                    ):
+                        self.mh.error(
+                            loc,
+                            "property table must start with a two-column header",
+                            explanation="Start the table with '| Property | Value |', "
+                            "then '| --- | --- |', followed by property rows.",
+                        )
+                    props_header_location = loc
                     continue
 
-                # Skip Markdown separator rows (|---|---|)
-                if self._is_separator_row(stripped):
+                if props_header_location is not None:
+                    if not self._is_separator_row(stripped):
+                        report_missing_table_separator()
+                    props_header_location = None
                     continue
 
                 row = self._parse_table_row(stripped)
@@ -1561,5 +1668,9 @@ class MD_Lexer(TRLC_Lexer):
 
         # ── End-of-file cleanup ──────────────────────────────────────────
 
+        if open_tags:
+            report_unclosed_tag()
+        if props_header_location is not None:
+            report_missing_table_separator()
         eof_loc = self._loc(total_lines + 1)
         flush_record(eof_loc)
