@@ -785,6 +785,7 @@ class Parser(Parser_Base):
                     ),
                 )
             if union_use is not None:
+                # lobster-trace: LRM.Union_Type_Tuple_Members_Declared_First
                 self.mh.error(
                     union_use,
                     f"Tuple_Type {name.value} must be declared before its use "
@@ -888,7 +889,7 @@ class Parser(Parser_Base):
         """
         # lobster-trace: LRM.union_type
         # lobster-trace: LRM.Union_Type_No_Duplicates
-        # lobster-trace: LRM.Union_Type_Record_Types_Only
+        # lobster-trace: LRM.Union_Type_Valid_Member_Types
         self.match("S_BRA")
         t_s_bra = self.ct
 
@@ -946,6 +947,7 @@ class Parser(Parser_Base):
                     components[0].n_typ,
                     (ast.Record_Type, ast.Enumeration_Type, ast.Union_Type),
                 ) and all(component.optional for component in components[1:]):
+                    # lobster-trace: LRM.Union_Type_Identifier_Start_Ambiguity
                     self.mh.error(
                         loc,
                         f"tuple type {t.name} makes this union ambiguous",
@@ -2287,6 +2289,7 @@ class Parser(Parser_Base):
 
     def select_union_tuple_type(self, union_type):
         """Identify a tuple alternative from its tuple literal syntax."""
+        # lobster-trace: LRM.Union_Type_Tuple_Value_Selection
         tuple_types = union_type.tuple_members()
         if not tuple_types:
             return None
