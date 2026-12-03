@@ -1,0 +1,27 @@
+package demo
+
+enum Mode {
+  Auto
+  Manual
+}
+
+tuple Pair {
+  x Integer
+  y Integer
+}
+
+type Ref {
+  name String
+}
+
+type T {
+  number Integer = null
+  text String = null
+  flag Boolean = null
+  ratio Decimal = null
+  note Markup_String = null
+  mode Mode = null
+  pair Pair = null
+  item Ref = null
+  tags String [0 .. *] = null
+}
