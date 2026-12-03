@@ -1348,7 +1348,7 @@ class MD_Lexer(TRLC_Lexer):
                     self.mh.error(
                         pending_name_loc,
                         f"record heading '{pending_name}' has no 'type' property"
-                        " in its property table; record will be skipped",
+                        " in its property table.",
                         explanation=(
                             "Add a table containing the 'type' property directly "
                             "under the '##' record heading, before any '###' "
