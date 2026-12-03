@@ -25,6 +25,12 @@ py_test(
 )
 
 py_test(
+    name = "test_vcg_counterexample",
+    srcs = ["test_vcg_counterexample.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
     name = "test_lexer_base",
     srcs = ["test_lexer_base.py"],
     deps = ["//trlc"],
