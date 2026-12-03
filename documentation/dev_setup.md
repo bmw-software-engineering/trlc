@@ -81,7 +81,13 @@ the latest GNU make version.
 * `make tracing` to build just the LOBSTER report.
 
 * `make docs` to build all the documentation (including the LRM and
-  the LOBSTER report).
+  the LOBSTER report). It generates `docs/lrm-versions.html` from the
+  current development manual and the released manuals in Git tags.
+  The index also maps each tool release to the LRM included in its tag;
+  this association is not a certification of implementation conformance.
+  The latest release is available as `docs/lrm-latest.html` and the
+  unpublished manual as `docs/lrm-dev.html`. A complete set of release
+  tags is required.
 
 ## Code Formatting
 

@@ -22,12 +22,12 @@
 # pylint: disable=invalid-name
 
 import argparse
-import glob
 import hashlib
 import html
 import os
 import re
 import shutil
+import subprocess
 import sys
 
 from collections import OrderedDict
@@ -36,6 +36,7 @@ from trlc.errors import Message_Handler, TRLC_Error
 from trlc.lexer import Source_Reference, TRLC_Lexer
 from trlc.parser import Parser
 from trlc.trlc import Source_Manager
+from trlc.version import TRLC_VERSION
 from trlc import ast
 
 BMW_BLUE_1 = "#0066B1"
@@ -49,6 +50,9 @@ CODE_BG = "#f6f8fa"
 EMACS_STRING = "#8d2153"
 
 URL_BASE = "https://bmw-software-engineering.github.io/trlc"
+TAG_PREFIX = "trlc-"
+HISTORICAL_MARKDOWN_PATH = "language-reference-manual/README.md"
+HISTORICAL_MARKDOWN_URL_BASE = "https://github.com/bmw-software-engineering/trlc/blob"
 
 
 class BNF_Token:
@@ -628,13 +632,13 @@ def write_heading(fd, name, depth, anchor=None):
     fd.write("</h%u>\n" % depth)
 
 
-def write_header(fd, obj_version, obj_license):
+def write_header(fd, obj_version, obj_license, unpublished=False):
     ver = obj_version.to_python_dict()
-    title = "TRLC Language Reference Manual, Version %u.%u" % (
-        ver["major"],
-        ver["minor"],
-    )
-    short_title = "TRLC %u.%u LRM" % (ver["major"], ver["minor"])
+    version = f"{ver['major']}.{ver['minor']}"
+    if unpublished:
+        version += " (unpublished)"
+    title = f"TRLC Language Reference Manual, Version {version}"
+    short_title = f"TRLC {version} LRM"
 
     fd.write("<!DOCTYPE html>\n")
     fd.write('<html lang="en">\n')
@@ -1266,13 +1270,134 @@ def write_toc(fd, pkg_lrm):
     write_toc_section(fd, tree, 1)
 
 
+def release_tag_version(tag):
+    return tuple(map(int, tag.removeprefix(TAG_PREFIX).split(".")))
+
+
+def get_historical_tool_releases():
+    cp = subprocess.run(
+        ["git", "tag", "--list", f"{TAG_PREFIX}*"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    releases = {}
+    for tag in cp.stdout.splitlines():
+        if release_tag_version(tag) >= (1, 0, 9):
+            continue
+        manual = subprocess.run(
+            ["git", "show", f"{tag}:{HISTORICAL_MARKDOWN_PATH}"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        match = re.search(r"TRLC ([0-9]+)\.([0-9]+) language", manual.stdout)
+        if match is None:
+            raise ValueError(f"Cannot determine the LRM version in {tag}")
+        releases[tag] = tuple(map(int, match.groups()))
+    return releases
+
+
+def historical_manual_tags(tool_releases):
+    manuals = {}
+    for tag in sorted(tool_releases, key=release_tag_version):
+        manuals[tool_releases[tag]] = tag
+    return manuals
+
+
+def versioned_manual_link(major, minor, historical_releases):
+    tag = historical_releases.get((major, minor))
+    if tag is not None:
+        return (
+            f"{HISTORICAL_MARKDOWN_URL_BASE}/{tag}/{HISTORICAL_MARKDOWN_PATH}",
+            "markdown",
+        )
+    return f"{URL_BASE}/lrm-{major}.{minor}.html", "html"
+
+
+def write_version_index(
+    fd, current_version, releases, historical_releases, tool_releases
+):
+    current_major = current_version["major"]
+    current_minor = current_version["minor"]
+    development_href = html.escape(f"{URL_BASE}/lrm-dev.html", quote=True)
+
+    fd.write("<!DOCTYPE html>\n")
+    fd.write("<html lang='en'>\n")
+    fd.write("<head>\n")
+    fd.write("  <meta charset='utf-8'>\n")
+    fd.write("  <meta name='viewport' content='width=device-width, initial-scale=1'>\n")
+    fd.write("  <title>TRLC LRM Versions</title>\n")
+    fd.write("</head>\n")
+    fd.write("<body>\n")
+    fd.write("  <h1>TRLC LRM Versions</h1>\n")
+    fd.write("  <ul>\n")
+    fd.write(
+        "    <li>"
+        f"<a href='{development_href}'>Version {current_major}.{current_minor}</a> "
+        "(next release, currently under development)"
+        "</li>\n"
+    )
+    for major, minor in reversed(sorted(releases | historical_releases.keys())):
+        href, manual_kind = versioned_manual_link(
+            major,
+            minor,
+            historical_releases,
+        )
+        suffix = " (Markdown)" if manual_kind == "markdown" else ""
+        escaped_href = html.escape(href, quote=True)
+        fd.write(
+            "    <li>"
+            f"<a href='{escaped_href}'>Version {major}.{minor}</a>{suffix}"
+            "</li>\n"
+        )
+    fd.write("  </ul>\n")
+    fd.write("  <h2 id='tool-lrm-mapping'>TRLC releases and associated LRMs</h2>\n")
+    fd.write(
+        "  <p>Each association identifies the manual included in the tool's "
+        "release tag.</p>\n"
+    )
+    fd.write("  <table>\n")
+    fd.write(
+        "    <thead><tr><th scope='col'>TRLC release</th>"
+        "<th scope='col'>Associated LRM version</th></tr></thead>\n"
+        "    <tbody>\n"
+    )
+    fd.write(
+        f"      <tr><td>{html.escape(TRLC_VERSION)} (development)</td>"
+        f"<td><a href='{development_href}'>Version {current_major}.{current_minor}</a>"
+        " (unpublished)</td></tr>\n"
+    )
+    for tag in sorted(tool_releases, key=release_tag_version, reverse=True):
+        major, minor = tool_releases[tag]
+        href, _ = versioned_manual_link(major, minor, historical_releases)
+        fd.write(
+            "      <tr><td><a href='https://github.com/bmw-software-engineering/"
+            f"trlc/releases/tag/{html.escape(tag, quote=True)}'>"
+            f"{html.escape(tag.removeprefix(TAG_PREFIX))}</a></td>"
+            f"<td><a href='{html.escape(href, quote=True)}'>"
+            f"Version {major}.{minor}</a></td></tr>\n"
+        )
+    fd.write("    </tbody>\n  </table>\n")
+    fd.write("</body>\n")
+    fd.write("</html>\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", action="store_true", default=False)
     ap.add_argument("--update-index", action="store_true", default=False)
     ap.add_argument("--lrm_dir", default="language-reference-manual")
+    ap.add_argument("--release-versions", help="file containing released LRM versions")
+    ap.add_argument("--release-tag", help="TRLC release tag for this manual")
 
     options = ap.parse_args()
+    if options.update_index and not options.release_versions:
+        ap.error("--update-index requires --release-versions")
+    if options.update_index and options.tag:
+        ap.error("--update-index cannot be combined with --tag")
+    if options.tag and options.release_versions and not options.release_tag:
+        ap.error("--tag with --release-versions requires --release-tag")
 
     mh = Message_Handler()
     sm = Source_Manager(mh)
@@ -1298,41 +1423,45 @@ def main():
             try:
                 parser.parse(obj)
             except TRLC_Error:
-                return
+                sys.exit(1)
         elif obj.n_typ.is_subclass_of(typ_kword):
             for kwobj in obj.field["bullets"].value:
                 try:
                     parser.register_terminal(kwobj)
                 except TRLC_Error:
-                    return
+                    sys.exit(1)
         elif obj.n_typ.is_subclass_of(typ_punct):
             for kwobj in obj.field["bullets"].value:
                 try:
                     parser.register_backtick_terminals(kwobj)
                 except TRLC_Error:
-                    return
+                    sys.exit(1)
         elif obj.n_typ.is_subclass_of(typ_terminal):
             try:
                 parser.register_token(obj.field["def"], obj.field["examples"])
             except TRLC_Error:
-                return
+                sys.exit(1)
     try:
         parser.sem()
     except TRLC_Error:
-        return
+        sys.exit(1)
 
     version = obj_version.to_python_dict()
     context = {"old_section": None, "in_grammar": False}
 
-    with open("docs/lrm.html", "w", encoding="UTF-8") as fd:
-        write_header(fd, obj_version, obj_license)
+    if options.tag:
+        output_path = f"docs/lrm-{version['major']}.{version['minor']}.html"
+    else:
+        output_path = "docs/lrm-dev.html"
+    with open(output_path, "w", encoding="UTF-8") as fd:
+        write_header(fd, obj_version, obj_license, unpublished=not options.tag)
         write_toc(fd, pkg_lrm)
         for obj in pkg_lrm.symbols.iter_record_objects():
             if obj.n_typ.is_subclass_of(typ_text):
                 try:
                     write_text_object(fd, mh, obj, context, parser)
                 except TRLC_Error:
-                    return
+                    sys.exit(1)
         if context["in_grammar"]:
             context["in_grammar"] = False
             fd.write("</pre>\n")
@@ -1341,40 +1470,36 @@ def main():
         write_footer(fd, os.path.relpath(__file__))
 
     if options.tag:
-        shutil.copyfile(
-            "docs/lrm.html",
-            "docs/lrm-%u.%u.html" % (version["major"], version["minor"]),
-        )
+        if options.release_versions:
+            with open(options.release_versions, "a", encoding="UTF-8") as fd:
+                fd.write(
+                    f"{options.release_tag}\t{version['major']}.{version['minor']}\n"
+                )
 
     if not options.update_index:
         return
 
-    lrm_versions = [
-        tuple(
-            map(int, re.match(r"docs/lrm-([0-9]+)\.([0-9]+)\.html", filename).groups())
+    with open(options.release_versions, encoding="UTF-8") as fd:
+        tool_releases = {}
+        for line in fd:
+            tag, lrm_version = line.strip().split("\t")
+            tool_releases[tag] = tuple(map(int, lrm_version.split(".")))
+    releases = set(tool_releases.values())
+    if not releases:
+        ap.error("no released LRM versions found; fetch the release tags")
+    latest_major, latest_minor = max(releases)
+    shutil.copyfile(
+        f"docs/lrm-{latest_major}.{latest_minor}.html", "docs/lrm-latest.html"
+    )
+    historical_tools = get_historical_tool_releases()
+    with open("docs/lrm-versions.html", "w", encoding="UTF-8") as fd:
+        write_version_index(
+            fd,
+            version,
+            releases,
+            historical_manual_tags(historical_tools),
+            tool_releases | historical_tools,
         )
-        for filename in glob.glob("docs/lrm-*.*.html")
-    ]
-
-    with open("documentation/LRM.md", "w", encoding="UTF-8") as fd:
-        fd.write("# TRLC LRM\n\n")
-        first = True
-        for major, minor in reversed(sorted(lrm_versions)):
-            if first and (major != version["major"] or minor != version["minor"]):
-                if not options.tag:
-                    fd.write(
-                        "* [Version %u.%u](%s/lrm.html) (Development)\n"
-                        % (version["major"], version["minor"], URL_BASE)
-                    )
-
-            fd.write(
-                "* [Version %u.%u](%s/lrm-%u.%u.html)"
-                % ((major, minor, URL_BASE, major, minor))
-            )
-            if first:
-                fd.write(" (Current Stable)")
-                first = False
-            fd.write("\n")
 
 
 if __name__ == "__main__":

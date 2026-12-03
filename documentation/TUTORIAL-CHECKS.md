@@ -158,7 +158,7 @@ A ** 2 + B ** 2 == C ** 2
 ```
 
 For a full reference, please see section "Expressions" in the
-[language reference manual](https://bmw-software-engineering.github.io/trlc/lrm.html).
+[language reference manual](https://bmw-software-engineering.github.io/trlc/lrm-latest.html).
 
 ## Null
 
