@@ -10,6 +10,7 @@ py_console_script_binary(
         "@trlc_dev_dependencies//astroid:pkg",
         "@trlc_dev_dependencies//dill:pkg",
         "@trlc_dev_dependencies//isort:pkg",
+        "@trlc_dev_dependencies//jinja2:pkg",
         "@trlc_dev_dependencies//mccabe:pkg",
         "@trlc_dev_dependencies//platformdirs:pkg",
         "@trlc_dev_dependencies//tomlkit:pkg",

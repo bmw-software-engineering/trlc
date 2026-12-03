@@ -84,5 +84,8 @@ py_library(
             "trlc.py",
         ],
     ),
-    deps = ["//trlc"],
+    deps = [
+        "//trlc",
+        "@trlc_dev_dependencies//jinja2:pkg",
+    ],
 )

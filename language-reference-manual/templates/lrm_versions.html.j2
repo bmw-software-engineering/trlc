@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>TRLC LRM Versions</title>
+  <style>
+{% include "lrm_versions.css" %}
+  </style>
+</head>
+<body>
+  <main class='page-shell'>
+    <header class='page-header'>
+      <p class='eyebrow'>TRLC · Language reference</p>
+      <h1>TRLC LRM Versions</h1>
+      <p class='intro'>Browse current and previous language reference manuals, or find the LRM associated with a TRLC release.</p>
+    </header>
+    <section aria-labelledby='manual-versions'>
+      <h2 id='manual-versions'>Language reference manuals</h2>
+      <ul class='version-list'>
+        <li class='version-card version-card-current'><a href='{{ context.development_href }}'>Version {{ context.current_major }}.{{ context.current_minor }}</a> <span class='badge badge-development'>In development</span><p>Next release, currently under development.</p></li>
+{% for manual in context.manual_versions %}
+        <li class='version-card'><a href='{{ manual.href }}'>Version {{ manual.major }}.{{ manual.minor }}</a>{% if manual.manual_kind == "markdown" %}<span class='badge'>Markdown</span>{% endif %}</li>
+{% endfor %}
+      </ul>
+    </section>
+    <section aria-labelledby='tool-lrm-mapping'>
+      <h2 id='tool-lrm-mapping'>TRLC releases and associated LRMs</h2>
+      <p class='section-description'>Each association identifies the manual included in the tool's release tag.</p>
+      <div class='table-scroll'>
+        <table>
+          <thead><tr><th scope='col'>TRLC release</th><th scope='col'>Associated LRM version</th></tr></thead>
+          <tbody>
+            <tr><td>{{ context.development_release_label }}</td><td><a href='{{ context.development_href }}'>Version {{ context.current_major }}.{{ context.current_minor }}</a> (unpublished)</td></tr>
+{% for row in context.tool_release_rows %}
+            <tr><td><a href='{{ row.release_href }}'>{{ row.release_label }}</a></td><td><a href='{{ row.manual_href }}'>{{ row.manual_label }}</a></td></tr>
+{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

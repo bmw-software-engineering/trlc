@@ -88,6 +88,11 @@ the latest GNU make version.
   The latest release is available as `docs/lrm-latest.html` and the
   unpublished manual as `docs/lrm-dev.html`. A complete set of release
   tags is required.
+  The version index HTML template and stylesheet source are in
+  `language-reference-manual/templates/lrm_versions.html.j2` and
+  `language-reference-manual/templates/lrm_versions.css`; update those
+  sources and rerun `make docs` (or `./trlc-lrm-generator.py --update-index
+  --release-versions <file>`) to regenerate `docs/lrm-versions.html`.
 
 ## Code Formatting
 
