@@ -591,7 +591,7 @@ class TestLexerMd(unittest.TestCase):
         )
         self.assertEqual(
             self.mh.pop_message()[2],
-            "record heading 'Bad_Req' has no 'type' property in its property table; record will be skipped",
+            "record heading 'Bad_Req' has no 'type' property in its property table.",
         )
 
     def test_two_valid_records_are_separated_by_second_record_heading(self):
