@@ -27,6 +27,11 @@ generated in the following situations:
 
 ### 3.1.4-dev
 
+* [TRLC] Validate matching opening and closing `<details>` and `<summary>`
+  tags in `.trlc.md` files, ignoring tag-like text inside HTML comments.
+  Record property tables must have a two-column Markdown header and separator
+  row.
+
 * [TRLC] Remove the `--error-on-warnings` option.
 
 * [TRLC] Union types can include previously declared tuple types as
