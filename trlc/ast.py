@@ -2780,7 +2780,7 @@ class Array_Type(Type):
 class Union_Type(Type):
     # lobster-trace: LRM.union_type
     # lobster-trace: LRM.Union_Type_Minimum_Members
-    # lobster-trace: LRM.Union_Type_Valid_Member_Types
+    # lobster-trace: LRM.Union_Type_Record_Types_Only
     """Anonymous union type for record references and tuple values.
 
     These are declared implicitly when a record component specifies
