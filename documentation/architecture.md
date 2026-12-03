@@ -247,7 +247,7 @@ want to use a generated parser like PLY or AntLR because:
 Parsing is a bit weird for `.rsl` and `.trlc` files due to the import
 mechanism. When the `Source_Manager` first registers a `.rsl` file we
 immediately parse the
-[file_preamble](https://bmw-software-engineering.github.io/trlc/lrm.html#lrm-Preamble)
+[file_preamble](https://bmw-software-engineering.github.io/trlc/lrm-dev.html#lrm-Preamble)
 to understand dependencies and determine a parse order. When we parse
 the `.trlc` files we again parse them in two parts: first we pre-parse
 the preamble for all files; and then in a second step we parse the
@@ -719,7 +719,7 @@ are through this:
 * The warning is not raised
   * (2) `a <= 17` (in which case we do not care about the rest, as the
     and operator has [short-cut
-    semantics](https://bmw-software-engineering.github.io/trlc/lrm.html#lrm-Shortcut_Logical_Operators).
+    semantics](https://bmw-software-engineering.github.io/trlc/lrm-dev.html#lrm-Shortcut_Logical_Operators).
   * (3) `a > 17` and `100 / (a + b * c)` is false
 
 So here only path (1) and (3) is exciting, since those are the paths
@@ -1296,7 +1296,7 @@ language), and instead wrote something new
 First, quantifiers and validity checks work differently. We decided to
 over-approximate how they work in order to keep things sane, as the
 [LRM
-suggests](https://bmw-software-engineering.github.io/trlc/lrm.html#lrm-Quantification_Short_Circuit_Evaluation).
+suggests](https://bmw-software-engineering.github.io/trlc/lrm-dev.html#lrm-Quantification_Short_Circuit_Evaluation).
 
 For the validity checks in quantifiers we perform a quantifier
 elimination: we create a new free variable that represents an

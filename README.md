@@ -5,8 +5,9 @@ linking) requirements with meta-data.
 The repository contains:
 
 * The [language reference
-  manual](https://bmw-software-engineering.github.io/trlc/lrm.html)
-  for TRLC. [Previous versions](documentation/LRM.md) are also available.
+  manual](https://bmw-software-engineering.github.io/trlc/lrm-latest.html)
+  for TRLC. [All versions](https://bmw-software-engineering.github.io/trlc/lrm-versions.html)
+  are also available.
 
 * A pure Python reference implementation of TRLC.
 
@@ -106,8 +107,10 @@ The Python implementation can be used for several purposes:
 
 ### For advanced users
 
-* [Language Reference Manual](https://bmw-software-engineering.github.io/trlc/lrm.html)
+* [Language Reference Manual](https://bmw-software-engineering.github.io/trlc/lrm-latest.html)
   (for language lawyers)
+* [Language Reference Manual Versions](https://bmw-software-engineering.github.io/trlc/lrm-versions.html)
+  (released versions plus the in-development manual plus mapping to TRLC tool releases)
 * [Python API Documentation](https://bmw-software-engineering.github.io/trlc/)
   (API reference for end-users)
 * [AST Hierarchy](https://bmw-software-engineering.github.io/trlc/ast_hierarchy.svg)
