@@ -27,10 +27,10 @@ generated in the following situations:
 
 ### 3.1.4-dev
 
-* [TRLC] Remove the `--error-on-warnings` option.
+* [TRLC] Union fields now accept values from previously declared tuple types
+  as well as references to listed record types.
 
-* [TRLC] Union types can include previously declared tuple types as
-  alternatives alongside record types.
+* [TRLC] Remove the `--error-on-warnings` option.
 
 
 ### 3.1.3
