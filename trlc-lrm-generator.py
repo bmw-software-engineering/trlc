@@ -22,6 +22,7 @@
 # pylint: disable=invalid-name
 
 import argparse
+from dataclasses import dataclass
 import hashlib
 import html
 import os
@@ -31,6 +32,9 @@ import subprocess
 import sys
 
 from collections import OrderedDict
+from typing import Dict, List, Set, Tuple
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
 from trlc.errors import Message_Handler, TRLC_Error
 from trlc.lexer import Source_Reference, TRLC_Lexer
@@ -53,6 +57,51 @@ URL_BASE = "https://bmw-software-engineering.github.io/trlc"
 TAG_PREFIX = "trlc-"
 HISTORICAL_MARKDOWN_PATH = "language-reference-manual/README.md"
 HISTORICAL_MARKDOWN_URL_BASE = "https://github.com/bmw-software-engineering/trlc/blob"
+VERSION_INDEX_TEMPLATE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "language-reference-manual",
+    "templates",
+)
+
+
+@dataclass(frozen=True)
+class ManualVersionEntry:
+    major: int
+    minor: int
+    href: str
+    manual_kind: str
+
+
+@dataclass(frozen=True)
+class ToolReleaseEntry:
+    release_label: str
+    release_href: str
+    manual_label: str
+    manual_href: str
+
+
+@dataclass(frozen=True)
+class VersionIndexRenderContext:
+    current_major: int
+    current_minor: int
+    development_href: str
+    development_release_label: str
+    manual_versions: List[ManualVersionEntry]
+    tool_release_rows: List[ToolReleaseEntry]
+
+
+def _create_version_index_template_env():
+    return Environment(
+        loader=FileSystemLoader(VERSION_INDEX_TEMPLATE_PATH),
+        autoescape=select_autoescape(
+            enabled_extensions=("html", "xml", "j2"),
+            default=True,
+            default_for_string=True,
+        ),
+        undefined=StrictUndefined,
+        newline_sequence="\n",
+        keep_trailing_newline=True,
+    )
 
 
 class BNF_Token:
@@ -1315,230 +1364,84 @@ def versioned_manual_link(major, minor, historical_releases):
     return f"{URL_BASE}/lrm-{major}.{minor}.html", "html"
 
 
-def write_version_index(
-    fd, current_version, releases, historical_releases, tool_releases
-):
+def build_version_index_context(
+    current_version: Dict[str, int],
+    releases: Set[Tuple[int, int]],
+    historical_releases: Dict[Tuple[int, int], str],
+    tool_releases: Dict[str, Tuple[int, int]],
+) -> VersionIndexRenderContext:
     current_major = current_version["major"]
     current_minor = current_version["minor"]
-    development_href = html.escape(f"{URL_BASE}/lrm-dev.html", quote=True)
+    development_href = f"{URL_BASE}/lrm-dev.html"
 
-    fd.write("<!DOCTYPE html>\n")
-    fd.write("<html lang='en'>\n")
-    fd.write("<head>\n")
-    fd.write("  <meta charset='utf-8'>\n")
-    fd.write("  <meta name='viewport' content='width=device-width, initial-scale=1'>\n")
-    fd.write("  <title>TRLC LRM Versions</title>\n")
-    fd.write("  <style>\n")
-    fd.write("    :root {\n")
-    fd.write("      color-scheme: light;\n")
-    fd.write("      --blue-deep: %s;\n" % BMW_BLUE_2)
-    fd.write("      --blue: %s;\n" % BMW_BLUE_1)
-    fd.write("      --red: %s;\n" % BMW_RED)
-    fd.write("      --ink: #1c2733;\n")
-    fd.write("      --muted: #596877;\n")
-    fd.write("      --line: #d7e0e8;\n")
-    fd.write("      --surface: #ffffff;\n")
-    fd.write("      --canvas: #f3f6f9;\n")
-    fd.write("    }\n")
-    fd.write("    * { box-sizing: border-box; }\n")
-    fd.write("    body {\n")
-    fd.write("      margin: 0;\n")
-    fd.write("      background: var(--canvas);\n")
-    fd.write("      color: var(--ink);\n")
-    fd.write(
-        "      font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "
-        "'Segoe UI', sans-serif;\n"
-    )
-    fd.write("    }\n")
-    fd.write("    .page-shell {\n")
-    fd.write("      width: min(100% - 2rem, 72rem);\n")
-    fd.write("      margin: 0 auto;\n")
-    fd.write("      padding: 3rem 0 4rem;\n")
-    fd.write("    }\n")
-    fd.write("    .page-header { margin-bottom: 2rem; }\n")
-    fd.write("    .eyebrow {\n")
-    fd.write("      margin: 0 0 0.4rem;\n")
-    fd.write("      color: var(--blue);\n")
-    fd.write("      font-size: 0.78rem;\n")
-    fd.write("      font-weight: 750;\n")
-    fd.write("      letter-spacing: 0.12em;\n")
-    fd.write("      text-transform: uppercase;\n")
-    fd.write("    }\n")
-    fd.write("    h1, h2 { color: var(--blue-deep); line-height: 1.2; }\n")
-    fd.write("    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }\n")
-    fd.write("    h2 { margin: 0 0 1rem; font-size: 1.4rem; }\n")
-    fd.write("    .intro, .section-description { color: var(--muted); }\n")
-    fd.write("    .intro { max-width: 46rem; margin: 0.75rem 0 0; }\n")
-    fd.write("    section {\n")
-    fd.write("      margin-top: 2rem;\n")
-    fd.write("      padding: 1.5rem;\n")
-    fd.write("      border: 1px solid var(--line);\n")
-    fd.write("      border-radius: 0.9rem;\n")
-    fd.write("      background: var(--surface);\n")
-    fd.write("      box-shadow: 0 0.4rem 1.4rem rgb(20 45 70 / 5%);\n")
-    fd.write("    }\n")
-    fd.write("    .version-list {\n")
-    fd.write("      display: grid;\n")
-    fd.write("      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));\n")
-    fd.write("      gap: 0.7rem;\n")
-    fd.write("      margin: 0;\n")
-    fd.write("      padding: 0;\n")
-    fd.write("      list-style: none;\n")
-    fd.write("    }\n")
-    fd.write("    .version-card {\n")
-    fd.write("      display: flex;\n")
-    fd.write("      min-height: 4.2rem;\n")
-    fd.write("      align-items: center;\n")
-    fd.write("      justify-content: space-between;\n")
-    fd.write("      gap: 0.6rem;\n")
-    fd.write("      padding: 0.8rem 0.9rem;\n")
-    fd.write("      border: 1px solid var(--line);\n")
-    fd.write("      border-radius: 0.6rem;\n")
-    fd.write("      background: #fff;\n")
-    fd.write("    }\n")
-    fd.write("    .version-card a {\n")
-    fd.write("      color: var(--blue-deep);\n")
-    fd.write("      font-weight: 700;\n")
-    fd.write("      text-decoration-thickness: 0.08em;\n")
-    fd.write("      text-underline-offset: 0.18em;\n")
-    fd.write("    }\n")
-    fd.write("    .version-card-current {\n")
-    fd.write("      grid-column: 1 / -1;\n")
-    fd.write("      flex-wrap: wrap;\n")
-    fd.write("      border-color: var(--blue);\n")
-    fd.write("      border-left: 0.3rem solid var(--blue);\n")
-    fd.write("      background: #f2f8fc;\n")
-    fd.write("    }\n")
-    fd.write("    .version-card-current p {\n")
-    fd.write("      flex-basis: 100%;\n")
-    fd.write("      margin: -0.3rem 0 0;\n")
-    fd.write("      color: var(--muted);\n")
-    fd.write("      font-size: 0.9rem;\n")
-    fd.write("    }\n")
-    fd.write("    .badge {\n")
-    fd.write("      display: inline-block;\n")
-    fd.write("      padding: 0.12rem 0.5rem;\n")
-    fd.write("      border-radius: 999px;\n")
-    fd.write("      background: #e7f1f8;\n")
-    fd.write("      color: var(--blue-deep);\n")
-    fd.write("      font-size: 0.72rem;\n")
-    fd.write("      font-weight: 700;\n")
-    fd.write("      line-height: 1.5;\n")
-    fd.write("      white-space: nowrap;\n")
-    fd.write("    }\n")
-    fd.write("    .badge-development { background: #fff0ee; color: #a71c12; }\n")
-    fd.write("    .section-description { margin: -0.4rem 0 1rem; }\n")
-    fd.write("    .table-scroll { overflow-x: auto; }\n")
-    fd.write("    table { width: 100%; border-collapse: collapse; }\n")
-    fd.write("    th, td {\n")
-    fd.write("      padding: 0.72rem 0.9rem;\n")
-    fd.write("      border-bottom: 1px solid var(--line);\n")
-    fd.write("      text-align: left;\n")
-    fd.write("      vertical-align: top;\n")
-    fd.write("    }\n")
-    fd.write(
-        "    th { background: var(--blue-deep); color: #fff; "
-        "font-size: 0.88rem; font-weight: 700; }\n"
-    )
-    fd.write("    th:first-child { border-radius: 0.45rem 0 0; }\n")
-    fd.write("    th:last-child { border-radius: 0 0.45rem 0 0; }\n")
-    fd.write("    tbody tr:nth-child(even) { background: #f5f8fa; }\n")
-    fd.write("    tbody tr:last-child td { border-bottom: 0; }\n")
-    fd.write("    td a { color: var(--blue); }\n")
-    fd.write("    a:hover { color: var(--blue-deep); }\n")
-    fd.write("    a:focus-visible {\n")
-    fd.write("      outline: 3px solid var(--red);\n")
-    fd.write("      outline-offset: 3px;\n")
-    fd.write("      border-radius: 2px;\n")
-    fd.write("    }\n")
-    fd.write("    @media (max-width: 40rem) {\n")
-    fd.write(
-        "      .page-shell { width: min(100% - 1.25rem, 72rem); "
-        "padding-top: 1.75rem; }\n"
-    )
-    fd.write("      section { padding: 1rem; }\n")
-    fd.write(
-        "      .version-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n"
-    )
-    fd.write(
-        "      .version-card { align-items: flex-start; flex-direction: column; }\n"
-    )
-    fd.write("      .version-card-current { flex-direction: row; }\n")
-    fd.write("      .version-card-current p { flex-basis: 100%; }\n")
-    fd.write("      table { min-width: 30rem; }\n")
-    fd.write("    }\n")
-    fd.write("  </style>\n")
-    fd.write("</head>\n")
-    fd.write("<body>\n")
-    fd.write("  <main class='page-shell'>\n")
-    fd.write("    <header class='page-header'>\n")
-    fd.write("      <p class='eyebrow'>TRLC · Language reference</p>\n")
-    fd.write("      <h1>TRLC LRM Versions</h1>\n")
-    fd.write(
-        "      <p class='intro'>Browse current and previous language reference "
-        "manuals, or find the LRM associated with a TRLC release.</p>\n"
-    )
-    fd.write("    </header>\n")
-    fd.write("    <section aria-labelledby='manual-versions'>\n")
-    fd.write("      <h2 id='manual-versions'>Language reference manuals</h2>\n")
-    fd.write("      <ul class='version-list'>\n")
-    fd.write(
-        "        <li class='version-card version-card-current'>"
-        f"<a href='{development_href}'>Version {current_major}.{current_minor}</a> "
-        "<span class='badge badge-development'>In development</span>"
-        "<p>Next release, currently under development.</p>"
-        "</li>\n"
-    )
+    manual_versions = []
     for major, minor in reversed(sorted(releases | historical_releases.keys())):
         href, manual_kind = versioned_manual_link(
             major,
             minor,
             historical_releases,
         )
-        escaped_href = html.escape(href, quote=True)
-        badge = (
-            "<span class='badge'>Markdown</span>" if manual_kind == "markdown" else ""
+        manual_versions.append(
+            ManualVersionEntry(
+                major=major,
+                minor=minor,
+                href=href,
+                manual_kind=manual_kind,
+            )
         )
-        fd.write(
-            "        <li class='version-card'>"
-            f"<a href='{escaped_href}'>Version {major}.{minor}</a>{badge}"
-            "</li>\n"
-        )
-    fd.write("      </ul>\n")
-    fd.write("    </section>\n")
-    fd.write("    <section aria-labelledby='tool-lrm-mapping'>\n")
-    fd.write("      <h2 id='tool-lrm-mapping'>TRLC releases and associated LRMs</h2>\n")
-    fd.write(
-        "      <p class='section-description'>Each association identifies the manual included in the tool's "
-        "release tag.</p>\n"
-    )
-    fd.write("      <div class='table-scroll'>\n")
-    fd.write("        <table>\n")
-    fd.write(
-        "          <thead><tr><th scope='col'>TRLC release</th>"
-        "<th scope='col'>Associated LRM version</th></tr></thead>\n"
-        "          <tbody>\n"
-    )
-    fd.write(
-        f"            <tr><td>{html.escape(TRLC_VERSION)} (development)</td>"
-        f"<td><a href='{development_href}'>Version {current_major}.{current_minor}</a>"
-        " (unpublished)</td></tr>\n"
-    )
+
+    tool_release_rows = []
     for tag in sorted(tool_releases, key=release_tag_version, reverse=True):
         major, minor = tool_releases[tag]
-        href, _ = versioned_manual_link(major, minor, historical_releases)
-        fd.write(
-            "            <tr><td><a href='https://github.com/bmw-software-engineering/"
-            f"trlc/releases/tag/{html.escape(tag, quote=True)}'>"
-            f"{html.escape(tag.removeprefix(TAG_PREFIX))}</a></td>"
-            f"<td><a href='{html.escape(href, quote=True)}'>"
-            f"Version {major}.{minor}</a></td></tr>\n"
+        manual_href, _ = versioned_manual_link(major, minor, historical_releases)
+        tool_release_rows.append(
+            ToolReleaseEntry(
+                release_label=tag.removeprefix(TAG_PREFIX),
+                release_href="https://github.com/bmw-software-engineering/trlc/"
+                f"releases/tag/{tag}",
+                manual_label=f"Version {major}.{minor}",
+                manual_href=manual_href,
+            )
         )
-    fd.write("          </tbody>\n        </table>\n      </div>\n")
-    fd.write("    </section>\n")
-    fd.write("  </main>\n")
-    fd.write("</body>\n")
-    fd.write("</html>\n")
+
+    return VersionIndexRenderContext(
+        current_major=current_major,
+        current_minor=current_minor,
+        development_href=development_href,
+        development_release_label=f"{TRLC_VERSION} (development)",
+        manual_versions=manual_versions,
+        tool_release_rows=tool_release_rows,
+    )
+
+
+def render_version_index(
+    current_version: Dict[str, int],
+    releases: Set[Tuple[int, int]],
+    historical_releases: Dict[Tuple[int, int], str],
+    tool_releases: Dict[str, Tuple[int, int]],
+) -> str:
+    context = build_version_index_context(
+        current_version,
+        releases,
+        historical_releases,
+        tool_releases,
+    )
+    env = _create_version_index_template_env()
+    template = env.get_template("lrm_versions.html.j2")
+    return template.render(context=context)
+
+
+def write_version_index(
+    fd, current_version, releases, historical_releases, tool_releases
+):
+    fd.write(
+        render_version_index(
+            current_version=current_version,
+            releases=releases,
+            historical_releases=historical_releases,
+            tool_releases=tool_releases,
+        )
+    )
 
 
 def main():
@@ -1650,7 +1553,7 @@ def main():
         f"docs/lrm-{latest_major}.{latest_minor}.html", "docs/lrm-latest.html"
     )
     historical_tools = get_historical_tool_releases()
-    with open("docs/lrm-versions.html", "w", encoding="UTF-8") as fd:
+    with open("docs/lrm-versions.html", "w", encoding="UTF-8", newline="\n") as fd:
         write_version_index(
             fd,
             version,
