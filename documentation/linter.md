@@ -182,10 +182,14 @@ x Integer [1 .. 1]
                 | An array with a fixed size of 1 should not
                 | be an array at all.
 y Integer [0 .. 1]
-                ^ weird_array_types.rsl:5: issue: consider making this array an optional Integer [weird_array_types]
-                | An array with 0 to 1 components should just
-                | be an optional Integer instead.
+                ^ weird_array_types.rsl:5: issue: do not use an array with bounds [0 .. 1]; use a non-array component with a default value [weird_array_types]
+                | Declare the component using the array's element type.
+                | Use `optional` or `= null` when absence is meaningful, or provide a non-null default value.
+                | Do not combine `optional` with an explicit default.
 ```
+
+The recommendation for `[0 .. 1]` is the same whether the array has no
+default, a null default, or a non-null default.
 
 ### TRLC static analyser checks
 

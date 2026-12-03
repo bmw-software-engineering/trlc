@@ -11,7 +11,7 @@ separator x
 x Integer [1 .. 1]
                 ^ lint-ug-examples/weird_array_types.rsl:4: issue: array of fixed size 1 should not be an array [weird_array_types]
 y Integer [0 .. 1]
-                ^ lint-ug-examples/weird_array_types.rsl:5: issue: consider making this array an optional Integer [weird_array_types]
+                ^ lint-ug-examples/weird_array_types.rsl:5: issue: do not use an array with bounds [0 .. 1]; use a non-array component with a default value [weird_array_types]
 abstract type T {
               ^ lint-ug-examples/abstract_leaf_types.rsl:3: issue: abstract type T does not have any extensions [abstract_leaf_types]
 {}

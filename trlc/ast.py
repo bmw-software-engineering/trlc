@@ -667,9 +667,11 @@ class Expression(Node, metaclass=ABCMeta):
 class Implicit_Null(Expression):
     """Synthesised null values
 
-    When a record object or tuple aggregate is declared and an
-    optional component or field is not specified, we synthesise an
-    implicit null expression for this.
+    Record objects and tuple aggregates initialise their components
+    with implicit null expressions. For an omitted optional component
+    or field, this expression remains its value. This also represents
+    a record component's null default, whether written explicitly or
+    implied by ``optional``.
 
     For example given this TRLC type::
 
@@ -686,8 +688,8 @@ class Implicit_Null(Expression):
       {x: Implicit_Null}
 
     Each field will get its own implicit null. Further note that this
-    implicit null is distinct from the explicit :class:`Null_Literal`
-    that can appear in check expressions.
+    implicit null is distinct from the :class:`Null_Literal` used in
+    component declarations and check expressions.
 
     """
 
@@ -738,7 +740,7 @@ class Null_Literal(Literal):
     # lobster-trace: LRM.Primary
     """The null literal
 
-    This can appear in check expressions::
+    This can appear as a record component default or in check expressions::
 
       a /= null implies a > 5
            ^^^^
@@ -3113,12 +3115,15 @@ class Composite_Component(Typed_Entity):
     for inherited fields this refers back to the original base record type
     :type: Composite_Type
 
-    :attribute optional: indicates if the component can be null or not (see 3)
+    :attribute optional: read-only property indicating whether default_value
+        is a Null_Literal
     :type: bool
 
-        :attribute default_value: optional default expression used when the
-            component is not assigned in a record object declaration
-        :type: Expression
+    :attribute default_value: default expression used when a record component
+        or tuple field is omitted, or None if no default is declared.
+        Optional components and fields have a Null_Literal default; tuple
+        fields do not support explicit default syntax.
+    :type: Expression
 
     """
 
@@ -3129,19 +3134,20 @@ class Composite_Component(Typed_Entity):
         location,
         member_of,
         n_typ,
-        optional,
         default_value=None,
     ):
         # lobster-trace: LRM.Described_Name_Description
         super().__init__(name, location, n_typ)
         assert isinstance(description, str) or description is None
         assert isinstance(member_of, Composite_Type)
-        assert isinstance(optional, bool)
         assert isinstance(default_value, Expression) or default_value is None
         self.description = description
         self.member_of = member_of
-        self.optional = optional
         self.default_value = default_value
+
+    @property
+    def optional(self) -> bool:
+        return isinstance(self.default_value, Null_Literal)
 
     def dump(self, indent=0):  # pragma: no cover
         # lobster-exclude: Debugging feature

@@ -77,7 +77,6 @@ def make_record_type(record_name="ReqType"):
         Location("test"),
         record_type,
         trlc_ast.Builtin_String(),
-        False,
     )
 
     tuple_type = trlc_ast.Tuple_Type(
@@ -100,7 +99,6 @@ def make_record_type(record_name="ReqType"):
         Location("test"),
         record_type,
         array_type,
-        False,
     )
 
     package.symbols.table[trlc_ast.Symbol_Table.simplified_name(record_name)] = (
@@ -284,7 +282,6 @@ class TestLexerMd(unittest.TestCase):
                 Location("test"),
                 tuple_type,
                 trlc_ast.Builtin_Integer(),
-                False,
             )
             if index == 0:
                 tuple_type.add_separator(
@@ -304,7 +301,6 @@ class TestLexerMd(unittest.TestCase):
             Location("test"),
             record_type,
             array_type,
-            False,
         )
 
         lexer = MD_Lexer(self.mh, "test", "")
@@ -535,7 +531,6 @@ class TestLexerMd(unittest.TestCase):
             Location("test"),
             record_type,
             trlc_ast.Builtin_Integer(),
-            False,
         )
         record_type.components.table["notes"] = trlc_ast.Composite_Component(
             "notes",
@@ -543,7 +538,6 @@ class TestLexerMd(unittest.TestCase):
             Location("test"),
             record_type,
             trlc_ast.Builtin_String(),
-            False,
         )
 
         content = "\n".join(
@@ -617,7 +611,6 @@ class TestLexerMd(unittest.TestCase):
                 Location("test"),
                 record_type,
                 trlc_ast.Builtin_Integer(),
-                False,
             )
             record_type.components.table["notes"] = trlc_ast.Composite_Component(
                 "notes",
@@ -625,7 +618,6 @@ class TestLexerMd(unittest.TestCase):
                 Location("test"),
                 record_type,
                 trlc_ast.Builtin_String(),
-                False,
             )
 
         content = "\n".join(
@@ -753,7 +745,6 @@ class TestLexerMd(unittest.TestCase):
                 Location("test"),
                 record_type,
                 array_type,
-                False,
             )
 
         package.symbols.table[trlc_ast.Symbol_Table.simplified_name("Requirement")] = (
