@@ -27,6 +27,10 @@ generated in the following situations:
 
 ### 3.1.4-dev
 
+* TRLC source files (RSL, TRLC and Markdown) may now start with a UTF-8
+  byte order mark. It is ignored instead of being rejected with an
+  error.
+
 * [TRLC] Remove the `--error-on-warnings` option.
 
 * [TRLC] Union types can include previously declared tuple types as

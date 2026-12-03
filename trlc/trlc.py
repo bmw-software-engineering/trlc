@@ -163,6 +163,9 @@ class Source_Manager:
         assert isinstance(file_content, str) or file_content is None
         assert isinstance(primary_file, bool)
 
+        if file_content is not None:
+            file_content = file_content.removeprefix("\ufeff")
+
         if file_name.endswith(MARKDOWN_EXTENSION):
             lexer = MD_Lexer(self.mh, file_name, file_content)
             return TrlcMarkdownParser(
