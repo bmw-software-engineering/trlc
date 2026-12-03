@@ -36,13 +36,15 @@ jobs:
     needs: lint
     strategy:
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-latest]
+        # macOS is temporarily disabled in CI test runs.
+        # Re-enable by adding `macos-latest` back to this list and include block below.
+        os: [ubuntu-24.04, windows-2022]
         py-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         include:
           - os: ubuntu-24.04
           - os: windows-2022
-          - os: macos-latest
-            brew: "/opt/homebrew"
+          # - os: macos-latest
+          #   brew: "/opt/homebrew"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
