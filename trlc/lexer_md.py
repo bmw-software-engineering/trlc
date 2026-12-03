@@ -550,9 +550,10 @@ class MD_Lexer(TRLC_Lexer):
     @staticmethod
     def _is_separator_row(row):
         """Return True if *row* is a Markdown table separator (``|---|``)."""
-        return re.fullmatch(
-            r"\|\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|", row.strip()
-        ) is not None
+        return (
+            re.fullmatch(r"\|\s*:?-{3,}:?\s*\|\s*:?-{3,}:?\s*\|", row.strip())
+            is not None
+        )
 
     @staticmethod
     def _parse_table_row(row):
@@ -1252,9 +1253,7 @@ class MD_Lexer(TRLC_Lexer):
         tag_names = "|".join(
             re.escape(name) for name in sorted(self._TAGS_REQUIRING_CLOSING)
         )
-        tag_pattern = re.compile(
-            rf"(?<!\\)(?:\\\\)*(<!--|-->|</?(?:{tag_names})>)"
-        )
+        tag_pattern = re.compile(rf"(?<!\\)(?:\\\\)*(<!--|-->|</?(?:{tag_names})>)")
 
         # ── Helpers (closures) ────────────────────────────────────────── #
 

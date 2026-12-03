@@ -1,0 +1,8 @@
+markdown-table-type-in-description/requirements.trlc.md:2:1: error: record heading 'TypeInDescription' has no 'type' property in its property table; record will be skipped
+| Add a table containing the 'type' property directly under the '##' record heading, before any '###' field headings.
+{
+  "ValidAfterBadRecord": {
+    "description": "Valid record after the missing-type error."
+  }
+}
+Processed 1 model and 1 requirement file and found 1 error
