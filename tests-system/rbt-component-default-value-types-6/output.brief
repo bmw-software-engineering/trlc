@@ -1,2 +1,2 @@
-rbt-component-default-value-types-6/foo.rsl:4:21: trlc issue: do not use an array for 0 to 1 values when default is used [weird_array_types]
+rbt-component-default-value-types-6/foo.rsl:4:21: trlc issue: do not use an array with bounds [0 .. 1]; use a non-array component with a default value [weird_array_types]
 Processed 1 model and 0 requirement files and found 1 warning

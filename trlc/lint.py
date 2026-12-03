@@ -62,10 +62,9 @@ class Linter:
 
         return ok
 
-    def verify_type(self, n_typ, has_default=False):
+    def verify_type(self, n_typ):
         # lobster-exclude: Not safety relevant
         assert isinstance(n_typ, ast.Type)
-        assert isinstance(has_default, bool)
 
         if n_typ in self.checked_types:
             return
@@ -79,7 +78,7 @@ class Linter:
             self.verify_tuple_type(n_typ)
 
         elif isinstance(n_typ, ast.Array_Type):
-            self.verify_array_type(n_typ, has_default=has_default)
+            self.verify_array_type(n_typ)
 
         elif isinstance(n_typ, ast.Union_Type):
             invalid_members = [
@@ -211,20 +210,16 @@ class Linter:
 
         # Walk over components
         for n_component in n_record_type.components.values():
-            self.verify_type(
-                n_component.n_typ,
-                has_default=n_component.default_value is not None,
-            )
+            self.verify_type(n_component.n_typ)
 
         # Verify checks
         if self.verify_checks:
             vcg = VCG(mh=self.mh, n_ctyp=n_record_type, debug=self.debug_vcg)
             vcg.analyze()
 
-    def verify_array_type(self, n_typ, has_default=False):
+    def verify_array_type(self, n_typ):
         # lobster-exclude: Not safety relevant
         assert isinstance(n_typ, ast.Array_Type)
-        assert isinstance(has_default, bool)
 
         if n_typ.upper_bound is None:
             pass
@@ -246,25 +241,15 @@ class Linter:
                 "An array with a fixed size of 1 should not\nbe an array at all.",
             )
         elif n_typ.upper_bound == 1 and n_typ.lower_bound == 0:
-            if has_default:
-                self.mh.check(
-                    n_typ.loc_upper,
-                    "do not use an array for 0 to 1 values when default is used",
-                    "weird_array_types",
-                    "Use one of these alternatives:\n"
-                    "- make the value optional and remove the default\n"
-                    "- keep a default value, but use a non-array type\n"
-                    "In any case, do not use an array for this pattern.",
-                )
-            else:
-                self.mh.check(
-                    n_typ.loc_upper,
-                    "consider making this array an optional %s"
-                    % n_typ.element_type.name,
-                    "weird_array_types",
-                    "An array with 0 to 1 components should just\n"
-                    "be an optional %s instead." % n_typ.element_type.name,
-                )
+            self.mh.check(
+                n_typ.loc_upper,
+                "do not use an array with bounds [0 .. 1]; "
+                "use a non-array component with a default value",
+                "weird_array_types",
+                "Declare the component using the array's element type.\n"
+                "Use `optional` or `= null` when absence is meaningful, "
+                "or provide a non-null default value.\n",
+            )
 
     def _find_import_location(self, cu, name, is_wildcard):
         # lobster-exclude: Utility function

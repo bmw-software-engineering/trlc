@@ -1,8 +1,6 @@
 tags String [0 .. 1] = ["a"]
-                  ^ rbt-component-default-value-types-6/foo.rsl:4: issue: do not use an array for 0 to 1 values when default is used [weird_array_types]
-                  | Use one of these alternatives:
-                  | - make the value optional and remove the default
-                  | - keep a default value, but use a non-array type
-                  | In any case, do not use an array for this pattern.
+                  ^ rbt-component-default-value-types-6/foo.rsl:4: issue: do not use an array with bounds [0 .. 1]; use a non-array component with a default value [weird_array_types]
+                  | Declare the component using the array's element type.
+                  | Use `optional` or `= null` when absence is meaningful, or provide a non-null default value.
 {}
 Processed 1 model and 0 requirement files and found 1 warning

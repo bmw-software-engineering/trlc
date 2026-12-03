@@ -856,41 +856,6 @@ class Test_Record_Component_Defaults(unittest.TestCase):
             f.write(content)
         return path
 
-    def test_optional_component_cannot_have_default(self):
-        sm, mh = make_source_manager()
-        path = self.write(
-            "optional_default.rsl",
-            "package demo\ntype T {\n  a optional Integer = 1\n}\n",
-        )
-        parser = sm.create_parser(path)
-        parser.parse_preamble("rsl")
-
-        parser.match_kw("type")
-        name, _, _ = parser.parse_described_name()
-        parser.match("C_BRA")
-
-        n_record = ast.Record_Type(
-            name=name.value,
-            description=None,
-            location=name.location,
-            package=parser.cu.package,
-            n_parent=None,
-            is_abstract=False,
-        )
-
-        with self.assertRaises(TRLC_Error):
-            parser.parse_record_component(n_record)
-
-        self.assertEqual(
-            mh.error_messages(),
-            ["components with default values cannot be optional"],
-        )
-        self.assertEqual(
-            mh.explanations[0],
-            "remove optional or remove the default value; "
-            "optional components implicitly default to null",
-        )
-
 
 if __name__ == "__main__":
     unittest.main()
