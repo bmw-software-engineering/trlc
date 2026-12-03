@@ -729,7 +729,7 @@ section "Type declarations" {
         [ array_declaration ]
         [ component_default ]
 
-      component_default ::= '=' value
+      component_default ::= '=' ( value | 'null' )
 
       union_type ::= '[' qualified_name_RECORD_TYPE
                      { ',' qualified_name_RECORD_TYPE } ']'
@@ -777,17 +777,23 @@ section "Type declarations" {
     }
 
     Static_Semantics Optional_Component_Defaults {
-      text = '''A component declaration shall not specify both `optional`
-              and a default value.'''
+      text = '''In a record component declaration, `optional` is syntactic
+              sugar for a default value of `null`. Conversely, a component
+              with an explicit default value of `null` is optional.
+              A component declaration shall not specify both `optional`
+              and an explicit default value, including `= null`.'''
     }
 
     Static_Semantics Component_Default_Value_Types {
-          text = '''If a component declaration specifies a default value,
-            the default value shall match the component's effective
-            type. The effective type is the declared component type,
-            wrapped as an anonymous array type when an
-            `array_declaration` is present. It is a static error if
-            the default value does not match that effective type.'''
+      text = '''If a component declaration specifies a non-null default
+              value, the default value shall match the component's
+              effective type. The effective type is the declared
+              component type, wrapped as an anonymous array type when an
+              `array_declaration` is present. It is a static error if the
+              non-null default value does not match that effective type.
+              A default value of `null` is permitted for any component
+              type, including arrays; it applies to the whole component,
+              not to individual array elements or tuple fields.'''
     }
 
     Recommendation Union_Type_Minimum_Members {
@@ -1956,15 +1962,26 @@ section "Record object declarations" {
   }
 
   Static_Semantics Mandatory_Components {
-    text = '''It is an error to not provide a value for a non-optional
-              component that has neither a frozen value nor a
-              declared default value.'''
+    text = '''It is an error to omit a component that has neither a
+              frozen value nor a default value. '''
+  }
+
+  Text Omit_Optional_Components {
+    text = '''The null default implied
+              by `optional` satisfies this requirement.'''
   }
 
   Dynamic_Semantics Component_Default_Values {
     text = '''If a record object declaration omits a component with a
-              declared default value, then that default value is assigned
-              to the component.'''
+              default value and no frozen value, then that default value
+              is assigned to the component. This includes null defaults
+              written explicitly or implied by `optional`. An explicit
+              component association overrides the default value.'''
+  }
+
+  Dynamic_Semantics Precedence_Freeze_Over_Default {
+    text = '''If a component has both a frozen value and a default value,
+              the frozen value takes precedence over the default value.'''
   }
 
   Example Component_Default_Values_Example {
@@ -1973,6 +1990,7 @@ section "Record object declarations" {
       type Requirement {
         summary String = "TBD"
         criticality Integer = 3
+        reviewer String = null
       }
     '''
     hidden_trlc = '''package Example'''
@@ -1982,6 +2000,7 @@ section "Record object declarations" {
 
       Requirement Overridden {
         summary = "Braking shall be available"
+        reviewer = "Alice"
       }
     '''
   }
@@ -2200,8 +2219,11 @@ section "Null Values" {
 
   Static_Semantics Restricted_Null {
     text = '''The literal null value is only permitted to appear in
-              an equality or inequality. Any other context (such as
-              `(if a then null else b)` is rejected statically.'''
+              an equality or inequality, or as the entire default value
+              of a record component declaration. Any other context
+              (such as `(if a then null else b)`, a component association
+              in a record object, or an array or tuple aggregate) is
+              rejected statically.'''
   }
 
   Static_Semantics Null_Equivalence {
@@ -2209,8 +2231,9 @@ section "Null Values" {
   }
 
   Dynamic_Semantics Unspecified_Optional_Components {
-    text = '''The value of an optional component or field that is
-              not specified is `null`.'''
+    text = '''The value of an unspecified optional record component is
+              its frozen value, if any, or its null default. The value
+              of an unspecified optional tuple field is `null`.'''
   }
 
   Dynamic_Semantics Null_Is_Invalid {

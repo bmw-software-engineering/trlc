@@ -709,11 +709,9 @@ class Parser(Parser_Base):
         if optional_required or self.peek_kw("optional"):
             self.match_kw("optional")
             t_optional = self.ct
-            field_is_optional = True
             if not optional_allowed:
                 self.mh.error(self.ct.location, optional_reason)
         else:
-            field_is_optional = False
             t_optional = None
 
         # lobster-trace: LRM.Tuple_Field_Types
@@ -727,18 +725,23 @@ class Parser(Parser_Base):
             )
             if isinstance(field_type, ast.Record_Type) and field_type.is_forward_decl():
                 field_type.set_forward_decl_context("tuple_field")
+        field_default = None
+        if t_optional is not None:
+            field_default = ast.Null_Literal(
+                Token(t_optional.location, "KEYWORD", "null")
+            )
         comp = ast.Composite_Component(
             name=field_name.value,
             description=field_description,
             location=field_name.location,
             member_of=n_tuple,
             n_typ=field_type,
-            optional=field_is_optional,
+            default_value=field_default,
         )
         comp.set_ast_link(field_name)
         if t_descr:
             comp.set_ast_link(t_descr)
-        if field_is_optional:
+        if t_optional is not None:
             comp.set_ast_link(t_optional)
 
         return comp
@@ -1017,22 +1020,31 @@ class Parser(Parser_Base):
             c_typ.set_ast_link(t_hi)
             c_typ.set_ast_link(t_s_ket)
 
+        # lobster-trace: LRM.Optional_Component_Defaults
+        # lobster-trace: LRM.Component_Default_Value_Types
         c_default = None
+        t_assign = None
         if self.peek("ASSIGN"):
             self.match("ASSIGN")
             t_assign = self.ct
             if c_optional:
                 self.mh.error(
                     t_assign.location,
-                    "components with default values cannot be optional",
+                    "optional components cannot have an explicit default value",
                     explanation=(
-                        "remove optional or remove the default value; "
-                        "optional components implicitly default to null"
+                        "optional already implies a null default; remove optional "
+                        "to specify a default value, or remove the explicit default"
                     ),
                 )
-            c_default = self.parse_value(c_typ)
+            if self.peek_kw("null"):
+                self.match_kw("null")
+                c_default = ast.Null_Literal(self.ct)
+            else:
+                c_default = self.parse_value(c_typ)
             if not self.ct.ast_link:
                 c_default.set_ast_link(self.ct)
+        elif t_optional is not None:
+            c_default = ast.Null_Literal(Token(t_optional.location, "KEYWORD", "null"))
 
         c_comp = ast.Composite_Component(
             name=c_name.value,
@@ -1040,15 +1052,14 @@ class Parser(Parser_Base):
             location=c_name.location,
             member_of=n_record,
             n_typ=c_typ,
-            optional=c_optional,
             default_value=c_default,
         )
         c_comp.set_ast_link(c_name)
         if t_descr:
             c_comp.set_ast_link(t_descr)
-        if c_optional:
+        if t_optional is not None:
             c_comp.set_ast_link(t_optional)
-        if c_default:
+        if t_assign is not None:
             c_comp.set_ast_link(t_assign)
 
         return c_comp
@@ -2547,6 +2558,7 @@ class Parser(Parser_Base):
         # lobster-trace: LRM.Valid_Components
         # lobster-trace: LRM.Valid_Enumeration_Literals
         # lobster-trace: LRM.Mandatory_Components
+        # lobster-trace: LRM.Component_Default_Values
         # lobster-trace: LRM.Evaluation_Of_Checks
         # lobster-trace: LRM.Single_Value_Assignment
 
@@ -2599,7 +2611,9 @@ class Parser(Parser_Base):
                 if r_typ.is_frozen(comp):
                     obj.assign(comp, r_typ.get_freezing_expression(comp))
                 elif comp.default_value is not None:
-                    obj.assign(comp, comp.default_value)
+                    # Keep null defaults as per-object implicit nulls.
+                    if not isinstance(comp.default_value, ast.Null_Literal):
+                        obj.assign(comp, comp.default_value)
                 elif not comp.optional:
                     self.mh.error(
                         obj.location,

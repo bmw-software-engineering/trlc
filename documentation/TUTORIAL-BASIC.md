@@ -117,23 +117,25 @@ Requirement fuel {
 In this case the problem is that the required field critical has not
 been provided.
 
-## Optional attributes
+## Default values
 
-One way to fix this, is of course to add the missing attribute. But
-that may not be reasonable or desired in all cases, and so TRLC allows
-you to make an attribute optional. We can change the model like this:
+One way to fix this is to provide `critical` in every requirement. If
+omitting it should be allowed, declare an explicit default value in the
+model. Use `null` when an omitted value should mean "not specified":
 
 ```
 type Requirement {
-  description          String
-  critical    optional Boolean
+  description String
+  critical Boolean = null
 }
 ```
 
-## Builtin defaults and freezing
+Now the `fuel` requirement can omit `critical`, and its value will be
+`null`. An explicit Boolean assignment in the `.trlc` file overrides the
+default.
 
-For builtin component types, a record declaration may specify a
-default value:
+Alternatively, use a non-null default when omission should supply a
+specific value. Non-null defaults must match the component's type:
 
 ```
 type Requirement {
@@ -142,11 +144,20 @@ type Requirement {
 }
 ```
 
-When a record object omits one of these components, the default is
-used. If the user assigns a value explicitly in the `.trlc` file, that
-explicit value overrides the default.
+With this model, an omitted `description` becomes `"hi"` and an omitted
+`critical` becomes `false`. Explicit assignments still override these
+defaults. A component without a default remains required unless it is
+frozen.
 
-A component with a default must not be `optional`.
+Null defaults are supported for every record component type, including
+arrays. The literal `null` is allowed as the whole component default, not
+as an explicit object assignment or inside an array or tuple aggregate.
+
+As a shorthand, `critical optional Boolean` means the same as
+`critical Boolean = null`. Do not combine `optional` with an explicit
+default, including `= null`.
+
+## Freezing
 
 If you want a value that can never be changed by object declarations,
 use `freeze`:
