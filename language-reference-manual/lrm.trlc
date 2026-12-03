@@ -727,8 +727,11 @@ section "Type declarations" {
         described_name [ 'optional' ]
         ( qualified_name_COMPONENT_TYPE | union_type ) [ array_declaration ]
 
-      union_type ::= '[' qualified_name_RECORD_TYPE
-                     { ',' qualified_name_RECORD_TYPE } ']'
+      union_type ::= '[' union_member_type
+                     { ',' union_member_type } ']'
+
+      union_member_type ::= qualified_name_RECORD_TYPE
+                          | qualified_name_TUPLE_TYPE
 
       array_declaration ::= '[' INTEGER_lower '..' '*' ']'
                           | '[' INTEGER_lower '..' INTEGER_upper ']'
@@ -774,12 +777,13 @@ section "Type declarations" {
 
     Recommendation Union_Type_Minimum_Members {
       text = '''It is recommended to warn when a union type lists only a
-              single record type, as this is equivalent to a plain
-              record reference and the bracket syntax adds no value.'''
+              single member type, as this is equivalent to a plain
+              record reference or tuple value and the bracket syntax adds
+              no value.'''
     }
 
     Static_Semantics Union_Type_No_Duplicates {
-      text = '''Each record type in a union type shall appear at most once.
+      text = '''Each type in a union type shall appear at most once.
               It is an error to list the same type more than once.'''
     }
 
@@ -790,10 +794,77 @@ section "Type declarations" {
               gives a false impression of independent alternatives.'''
     }
 
-    Static_Semantics Union_Type_Record_Types_Only {
-      text = '''All types listed in a union type shall be record types.
-              Builtin types, enumeration types, tuple types, and array
+    Static_Semantics Union_Type_Valid_Member_Types {
+      text = '''All types listed in a union type shall be record types or
+              tuple types. Builtin types, enumeration types, and array
               types may not appear in a union type.'''
+    }
+
+    Static_Semantics Union_Type_Tuple_Members_Declared_First {
+      text = '''A tuple type listed in a union type shall be declared
+              before the declaration that uses the union type. Record
+              types retain their usual forward-reference behavior.'''
+    }
+
+    Static_Semantics Union_Type_Tuple_Value_Selection {
+      text = '''A value written using tuple syntax for a union-typed
+              component is matched against the tuple members of that
+              union. If exactly one tuple member accepts the value, that
+              member is selected. If more than one tuple member accepts
+              the value, it is ambiguous and shall be rejected.'''
+    }
+
+    Static_Semantics Union_Type_Identifier_Start_Ambiguity {
+      text = '''A union type shall not combine a record member with a
+              separator tuple whose first field has a record,
+              enumeration, or union type and whose remaining fields are
+              all optional. Such a tuple can be written with only its
+              first field, so a value beginning with an identifier could
+              be parsed either as that tuple or as a record reference.
+              Make a later tuple field mandatory or remove the record
+              member from the union.'''
+    }
+
+    Example Union_Type_Tuple_Members_Example {
+      hidden_rsl = '''package Example'''
+      rsl = '''
+      type Requirement {}
+
+      tuple Requirement_Id {
+        item Integer
+        separator @
+        version Integer
+      }
+
+      type Requirement_Link {
+        target [Requirement, Requirement_Id]
+      }
+      '''
+    }
+
+    Example Union_Type_Tuple_Member_Values_Example {
+      hidden_rsl = '''
+      package Example
+      type Requirement {}
+      tuple Requirement_Id {
+        item Integer
+        separator @
+        version Integer
+      }
+      type Requirement_Link {
+        target [Requirement, Requirement_Id]
+      }
+      '''
+      hidden_trlc = '''package Example'''
+      trlc = '''
+      Requirement existing {}
+      Requirement_Link by_reference {
+        target = existing
+      }
+      Requirement_Link by_tuple {
+        target = 123@1
+      }
+      '''
     }
 
     Static_Semantics Union_Type_Field_Access_Validity {
