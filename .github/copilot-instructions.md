@@ -18,11 +18,24 @@ Use these instructions for any work in this repository.
 2. Prefer small, focused patches that solve root causes.
 3. Prefer the target style below, even when surrounding code uses older patterns.
 4. Introduce style migration incrementally in touched areas; avoid
-  broad no-op rewrites.
+   broad no-op rewrites.
 5. When touching `language-reference-manual/lrm.trlc`, increment the
-  LRM version only if it has not already been incremented since the
-  latest release tag (`trlc-*`); check git tags/history first, then keep
-  related references/docs in sync.
+   LRM version only if it has not already been incremented since the
+   latest release tag (`trlc-*`); check git tags/history first, then keep
+   related references/docs in sync.
+6. Update `CHANGELOG.md` for every user-facing change intended for the next TRLC
+   release.
+   This includes changes to the TRLC tool and the TRLC language reference manual.
+   Use the latest `trlc-*` release tag as the baseline for identifying changes to
+   include, and follow the existing changelog format.
+   Do not repeat information that is already captured in other user-facing documentation,
+   but provide references to it where appropriate.
+   Do not include internal-only changes that are not relevant to end users, such as:
+   - internal refactoring that does not affect user-facing behavior,
+   - changes to development tooling or build scripts,
+   - test additions, removals, or changes.
+   Do not mention tests in `CHANGELOG.md`, even when they accompany a user-facing change.
+   Describe only the user-facing feature or behavior change.
 
 ## Target style migration policy
 
