@@ -55,7 +55,12 @@ Repo is migrating Make→Bazel: prefer Bazel; use Make only if no Bazel target e
 
 ### Python implementation (`trlc/`, `trlc.py`, utilities)
 
-- Add or update tests for behavior changes (unit and/or system tests as appropriate).
+- For behavior changes, prefer system tests. Use unit tests only when
+  surrounding classes can be mocked; do not generate RSL/TRLC files or
+  construct large object graphs in unit tests. Prefer refactoring production
+  assertions into explicit validation to enable mocking over copying legacy test
+  patterns.
+  It is a long-term refactoring effort to gradually replace runtime `assert` checks with explicit validation.
 - Preserve existing public API and CLI semantics unless task explicitly
   requires a breaking change.
 - Keep error messages and diagnostics stable where feasible (many tests assert exact output).
