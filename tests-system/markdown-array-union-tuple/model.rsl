@@ -1,0 +1,16 @@
+package MdUnionTupleTest
+
+type Item {
+  description String
+}
+
+tuple Item_Version {
+  item Integer
+  separator @
+  version Integer
+}
+
+type Requirement {
+  description String
+  targets     [Item, Item_Version] [1 .. *]
+}
