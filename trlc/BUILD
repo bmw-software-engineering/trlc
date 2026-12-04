@@ -6,6 +6,7 @@ py_library(
     srcs = [
         "__init__.py",
         "__main__.py",
+        "_ast_node.py",
         "ast.py",
         "errors.py",
         "lexer.py",

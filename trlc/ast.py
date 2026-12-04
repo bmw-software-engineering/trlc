@@ -31,6 +31,7 @@ from fractions import Fraction
 from trlc.errors import TRLC_Error, Kind, Location, Message_Handler
 from trlc.lexer import Token
 from trlc import math
+from trlc._ast_node import Node
 
 #
 # This module defines the AST and related object for the TRLC
@@ -107,76 +108,6 @@ class Value:
 ##############################################################################
 # AST Nodes
 ##############################################################################
-
-
-class Node(metaclass=ABCMeta):
-    """Base class for all AST items.
-
-    :attribute location: source location
-    :type: Location
-    """
-
-    def __init__(self, location):
-        # lobster-exclude: Constructor only declares variables
-        assert isinstance(location, Location)
-        self.location = location
-
-    def set_ast_link(self, tok):
-        assert isinstance(tok, Token)
-        tok.ast_link = self
-
-    def write_indent(self, indent, message):  # pragma: no cover
-        # lobster-exclude: Debugging feature
-        assert isinstance(indent, int)
-        assert indent >= 0
-        assert isinstance(message, str)
-        print(" " * (3 * indent) + message)
-
-    @abstractmethod
-    def dump(self, indent=0):  # pragma: no cover
-        """Visualise the parse tree.
-
-        This can be called for any :class:`Node` or
-        :class:`Symbol_Table`, and can be very helpful for debugging
-        or understanding the parse tree. The dump method will produce
-        output like this::
-
-            Symbol_Table
-               Builtin_Boolean
-               Builtin_Integer
-               Builtin_Decimal
-               Builtin_String
-               Builtin_Markup_String
-               Package bar
-                  Symbol_Table
-                     Record_Type MyType
-                        Composite_Component name
-                           Optional: False
-                           Type: String
-                        Checks
-                           Error 'description is too short'
-                              Anchor: description
-                              Binary Binary_Operator.COMP_GT Expression
-                                 Type: Boolean
-                                 Unary Unary_Operator.STRING_LENGTH Expression
-                                    Type: Integer
-                                    Name Reference to description
-                                 Integer Literal 10
-               Package instances
-                  Symbol_Table
-                     Record_Object SomeThing
-                        Type: MyType
-                        Field description: "Potato"
-               Builtin_Function endswith
-               Builtin_Function len
-               Builtin_Function matches
-               Builtin_Function startswith
-               Builtin_Function oneof
-
-        """
-        assert isinstance(indent, int) and indent >= 0
-        assert False, f"dump not implemented for {self.__class__.__name__}"
-        # lobster-exclude: Debugging feature
 
 
 class Check_Block(Node):
