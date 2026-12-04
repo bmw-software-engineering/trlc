@@ -58,8 +58,10 @@ The main files are:
   lexer for the TRLC language.
 * [parser.py](../trlc/parser.py) Implements parsers for the TRLC
   language and the Markup_String embedded language.
-* [ast.py](../trlc/ast.py) Defines the AST. Refer to
-  [ast_hierarchy](ast_hierarchy.svg) for a visual overview of this.
+* [ast.py](../trlc/ast.py) Defines the AST classes and imports `Node`
+  from [\_ast_node.py](../trlc/_ast_node.py), keeping it available as
+  `trlc.ast.Node`. Refer to [ast_hierarchy](ast_hierarchy.svg) for a
+  visual overview of the AST.
 * [lint.py](../trlc/lint.py) Implements a linter operating on the TRLC
   AST.
 * [vcg.py](../trlc/vcg.py) Used by the linter to prove absence of
