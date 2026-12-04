@@ -4,6 +4,9 @@ htmlcov
 .coverage*
 *.lobster
 
+# Ignore Copilot prompt files
+.github/prompts/
+
 # Python ignores
 *.pyc
 __pycache__
