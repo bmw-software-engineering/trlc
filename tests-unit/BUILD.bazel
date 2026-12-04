@@ -7,6 +7,12 @@ py_test(
 )
 
 py_test(
+    name = "test_ast_enumeration_example_value",
+    srcs = ["test_ast_enumeration_example_value.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
     name = "test_exclude",
     srcs = ["test_exclude.py"],
     deps = ["//trlc"],
@@ -46,6 +52,7 @@ test_suite(
     name = "unit_tests",
     tests = [
         ":test_ast_bysection",
+        ":test_ast_enumeration_example_value",
         ":test_exclude",
         ":test_lexer",
         ":test_lexer_base",
