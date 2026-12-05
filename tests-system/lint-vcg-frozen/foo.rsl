@@ -10,5 +10,5 @@ type Q extends T {
 }
 
 checks Q {
-  b != null implies a > b, "foo"
+  b != null implies 42 / b > 0, "foo"
 }
