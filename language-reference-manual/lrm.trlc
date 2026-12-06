@@ -192,11 +192,12 @@ section "Lexing" {
     Static_Semantics Complex_String_Value {
       text = '''The value of a triple quoted string is the whitespace
                 trimmed string of characters between the triple quotes
-                (including the line breaks), The common whitespace at
-                the beginning of each line (ignoring blank lines) starting
-                at the second is removed. The trailing whitespace on
-                every line is removed. There is no escaping in a triple
-                quoted string.'''
+                (including the line breaks). The text on the same line
+                as the opening quotes is not considered when determining
+                the common whitespace. The common whitespace at the
+                beginning of each remaining line (ignoring blank lines)
+                is removed. The trailing whitespace on every line is
+                removed. There is no escaping in a triple quoted string.'''
     }
   }
 
