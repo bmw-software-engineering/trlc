@@ -2486,7 +2486,7 @@ class Quantified_Expression(Expression):
                 rv = False
                 loc = binding.location
                 break
-            elif not self.universal and result.value:
+            if not self.universal and result.value:
                 rv = True
                 loc = binding.location
                 break

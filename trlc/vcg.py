@@ -601,7 +601,7 @@ class VCG:
                 ]
                 if len(consequences) == 0:
                     break
-                elif len(consequences) == 1:
+                if len(consequences) == 1:
                     consequence = consequences[0]
                 else:
                     consequence = smt.Conjunction(*consequences)
