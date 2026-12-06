@@ -16,7 +16,7 @@ include = ["lobster-trlc-system-test.py"]
 unresolved-import = "ignore"
 
 # ---------------------------------------------------------------------------
-# Pylint — migrated from pylint3.cfg
+# Shared Pylint configuration for Make and Bazel lint targets
 # ---------------------------------------------------------------------------
 [tool.pylint.main]
 persistent = false
