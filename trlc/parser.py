@@ -2750,7 +2750,7 @@ class Parser(Parser_Base):
                 while not self.peek_eof():
                     if self.peek_kw("section"):
                         break
-                    elif not self.peek("IDENTIFIER"):
+                    if not self.peek("IDENTIFIER"):
                         pass
                     elif self.stab.contains(self.nt.value):
                         n_sym = self.stab.lookup_assuming(self.mh, self.nt.value)
