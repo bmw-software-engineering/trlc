@@ -2,7 +2,7 @@
 
 # bazel equivalent: bazel build --config=lint //trlc //:trlc_binary //:root_scripts_lib
 lint: style
-	@python3 -m pylint --rcfile=pylint3.cfg \
+	@python3 -m pylint --rcfile=pyproject.toml \
 		--reports=no \
 		trlc trlc*.py lobster-*.py
 
