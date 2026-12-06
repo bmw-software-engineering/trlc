@@ -18,6 +18,7 @@
 # You should have received a copy of the GNU General Public License
 # along with TRLC. If not, see <https://www.gnu.org/licenses/>.
 
+import os
 from fractions import Fraction
 from abc import ABCMeta, abstractmethod
 
@@ -31,39 +32,34 @@ def triple_quoted_string_value(raw_value):
     assert raw_value.startswith("'''") or raw_value.startswith('"""')
     assert raw_value[:3] == raw_value[-3:]
 
-    lines = raw_value[3:-3].strip().splitlines()
+    lines = raw_value[3:-3].splitlines()
     if not lines:
         return ""
 
-    non_empty_lines = [line for line in lines if line.strip()]
+    # The text on the same line as the opening quotes is not part of
+    # the common whitespace calculation, only the lines after it are.
+    head = lines[0].strip()
+    tail = lines[1:]
 
-    value = lines[0]
-    common_ws = ""
     common_len = 0
-    if len(non_empty_lines) >= 2:
-        # The loop below cannot complete by construction
-        for c in non_empty_lines[1]:  # pragma: no cover
-            if c not in (" \t"):
-                break
-            common_ws += c
-            common_len += 1
-    else:
-        return value
+    non_empty_lines = [line for line in tail if line.strip()]
+    if non_empty_lines:
+        leading_ws = []
+        for line in non_empty_lines:
+            leading_ws.append(line[: len(line) - len(line.lstrip())])
+        common_len = len(os.path.commonprefix(leading_ws))
 
-    for line in lines[2:]:
-        if not line.strip():
-            continue
-        for idx in range(common_len):
-            if idx < len(line) and line[idx] == common_ws[idx]:
-                pass
-            else:
-                common_len = idx
-                break
+    result = [line[common_len:].rstrip() if line.strip() else "" for line in tail]
+    if head:
+        result.insert(0, head)
 
-    for line in lines[1:]:
-        value += "\n" + line[common_len:].rstrip()
+    # Remove leading and trailing blank lines
+    while result and not result[0]:
+        result.pop(0)
+    while result and not result[-1]:
+        result.pop()
 
-    return value
+    return "\n".join(result)
 
 
 class Source_Reference(Location):

@@ -258,6 +258,16 @@ class Test_Lexer(unittest.TestCase):
         """)
         self.match("STRING", "This is a\n  * complex\n  * string\nPotato.")
 
+    def testStrings2_first_line_indent(self):
+        # lobster-trace: LRM.Complex_String_Value
+        self.input("""
+          '''
+            foo ::= bar
+                    { wibble }
+          '''
+        """)
+        self.match("STRING", "foo ::= bar\n        { wibble }")
+
     def testStrings3(self):
         # lobster-trace: LRM.Strings
         with self.assertRaises(TRLC_Error):
