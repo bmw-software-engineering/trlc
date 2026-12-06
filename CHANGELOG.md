@@ -57,6 +57,11 @@ generated in the following situations:
 * [TRLC, LRM] Union types can include previously declared tuple types as
   alternatives alongside record types.
 
+* [TRLC, LRM] Triple quoted strings that start on a new line keep the
+  relative indentation of their first line. The text on the line with the
+  opening quotes no longer affects the common whitespace removed from the
+  following lines.
+
 * [TRLC] Removed the `--error-on-warnings` option.
 
 
