@@ -319,3 +319,7 @@ class Test_Lexer(unittest.TestCase):
         end = t.location.get_end_location()
         self.assertEqual(end.line_no, 2)
         self.assertEqual(end.col_no, 11)
+
+
+if __name__ == "__main__":
+    unittest.main()

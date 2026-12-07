@@ -66,3 +66,7 @@ class Test_Lexer_Base(unittest.TestCase):
                 self.lexer.is_alnum(c),
                 "mismatch for codepoint %u (%s)" % (i, repr(c)),
             )
+
+
+if __name__ == "__main__":
+    unittest.main()
