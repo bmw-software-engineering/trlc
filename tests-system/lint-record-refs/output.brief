@@ -1,1 +1,2 @@
-Processed 4 models and 0 requirement files and found no issues
+lint-record-refs/test2.rsl:3:6: trlc issue: record type T has a non-optional self-reference [non_optional_recursion]
+Processed 4 models and 0 requirement files and found 1 warning

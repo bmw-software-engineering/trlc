@@ -1,2 +1,4 @@
+vcg-field-access-basic/test2.rsl:3:6: trlc issue: record type T has a non-optional self-reference [non_optional_recursion]
+vcg-field-access-basic/test3.rsl:3:6: trlc issue: record type T has a non-optional self-reference [non_optional_recursion]
 vcg-field-access-basic/test3.trlc:9:3: trlc check error: potato
-Processed 3 models and 1 requirement file and found 1 error
+Processed 3 models and 1 requirement file and found 2 warnings and 1 error

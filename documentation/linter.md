@@ -191,6 +191,50 @@ y Integer [0 .. 1]
 The recommendation for `[0 .. 1]` is the same whether the array has no
 default, a null default, or a non-null default.
 
+#### non_optional_recursion
+
+Record types with a non-optional self-reference or a mutual recursion cycle
+where all links are non-optional cannot be instantiated without circular
+references.
+
+```trlc
+package Non_Optional_Recursion
+
+type Requirement {
+  derived_from Requirement
+}
+
+type System_Req {
+  sw Sw_Req
+}
+
+type Sw_Req {
+  sys System_Req
+}
+```
+
+Generates:
+
+```plain
+type Requirement {
+     ^^^^^^^^^^^ non_optional_recursion.rsl:3: issue: record type Requirement has a non-optional self-reference [non_optional_recursion]
+                 | Component derived_from requires a non-optional reference to Requirement.
+                 | Without an optional reference or an array with lower bound 0,
+                 | instances of Requirement can only be created with circular references.
+                 | Consider marking derived_from as optional (or using = null).
+type System_Req {
+     ^^^^^^^^^^ non_optional_recursion.rsl:7: issue: non-optional mutual recursion between System_Req and Sw_Req [non_optional_recursion]
+                | Cycle: System_Req.sw -> Sw_Req.sys -> System_Req
+                | Sw_Req is declared at non_optional_recursion.rsl:11.
+                | Without an optional reference or an array with lower bound 0,
+                | instances of these types can only be created with circular references.
+                | Consider marking at least one component in the cycle as optional (or using = null).
+```
+
+To break the recursion, mark at least one reference in the cycle as `optional`
+(or give it a `= null` default), use an array with lower bound `0`, or provide
+a non-recursive alternative in a union or subtype hierarchy.
+
 ### TRLC static analyser checks
 
 #### vcg-evaluation-of-null
