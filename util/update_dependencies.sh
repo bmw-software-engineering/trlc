@@ -1,4 +1,5 @@
-set -e
+#!/usr/bin/env bash
+set -euo pipefail
 
 # Bazel commands may also update MODULE.bazel.lock.
 
