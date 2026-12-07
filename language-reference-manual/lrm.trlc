@@ -830,7 +830,7 @@ section "Type declarations" {
               types retain their usual forward-reference behavior.'''
     }
 
-    Static_Semantics Union_Type_Tuple_Value_Selection {
+    If no tuple member accepts the value, the value shall be rejected as invalid for the union.”
       text = '''A value written using tuple syntax for a union-typed
               component is matched against the tuple members of that
               union. If exactly one tuple member accepts the value, that
