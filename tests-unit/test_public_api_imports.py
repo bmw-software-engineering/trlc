@@ -62,3 +62,7 @@ class TestPublicApiImports(unittest.TestCase):
         for name in PUBLIC_AST_CLASSES:
             with self.subTest(name=name):
                 self.assertIsInstance(getattr(trlc_ast, name), type)
+
+
+if __name__ == "__main__":
+    unittest.main()
