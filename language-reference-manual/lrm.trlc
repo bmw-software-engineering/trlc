@@ -807,8 +807,12 @@ section "Type declarations" {
     }
 
     Static_Semantics Union_Type_No_Duplicates {
-      text = '''Type declarations with the same visible name are prohibited independently of this rule, regardless of their type kinds"
-              It is an error to list the same type more than once.'''
+      text = '''Each member type shall appear at most once in a union
+              declaration. It is an error to list the same type more
+              than once, regardless of whether it is a record or tuple
+              type. This restriction applies to types in the declaration,
+              not to values: it does not prohibit using the same value
+              more than once where otherwise permitted.'''
     }
 
     Recommendation Union_Type_No_Subtype_Relations {
@@ -818,6 +822,16 @@ section "Type declarations" {
               gives a false impression of independent alternatives.'''
     }
 
+    Static_Semantics Union_Type_Record_Member_Compatibility {
+      text = '''A record-reference value is compatible with a union type
+              if its concrete record type is the same as or extends at
+              least one record member type. The value retains its concrete
+              record type; the union does not select or tag it as one
+              particular member. Therefore, a value whose concrete type is
+              a listed subtype is compatible with both that subtype and
+              any listed supertype.'''
+    }
+
     Static_Semantics Union_Type_Valid_Member_Types {
       text = '''All types listed in a union type shall be record types or
               tuple types. Builtin types, enumeration types, and array
@@ -825,12 +839,15 @@ section "Type declarations" {
     }
 
     Static_Semantics Union_Type_Tuple_Members_Declared_First {
-      text = '''A tuple type listed in a union type shall be declared
-              before the declaration that uses the union type. Record
-              types retain their usual forward-reference behavior.'''
+      text = '''A tuple type listed as a union member shall be declared
+              before the union declaration. This restriction applies to
+              the tuple type itself; record types listed in a union retain
+              their usual forward-reference behavior, and tuple fields may
+              refer to record types declared later (see
+              Forward_Declaration_Tuple_Types).'''
     }
 
-    If no tuple member accepts the value, the value shall be rejected as invalid for the union.”
+    Static_Semantics Union_Type_Tuple_Value_Selection {
       text = '''A value written using tuple syntax for a union-typed
               component is matched against the tuple members of that
               union. If exactly one tuple member accepts the value, that
