@@ -807,7 +807,7 @@ section "Type declarations" {
     }
 
     Static_Semantics Union_Type_No_Duplicates {
-      text = '''Each type in a union type shall appear at most once.
+      text = '''Type declarations with the same visible name are prohibited independently of this rule, regardless of their type kinds"
               It is an error to list the same type more than once.'''
     }
 
