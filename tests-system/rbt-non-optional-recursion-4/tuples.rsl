@@ -1,0 +1,53 @@
+package TupleRec
+
+// Self-reference via tuple -> warn
+type Req {
+  parent ReqRef
+}
+
+tuple ReqRef {
+  item Req
+  separator @
+  version optional Integer
+}
+
+// Self-reference via nested tuples -> warn
+tuple Inner {
+  target Deep
+  code Integer
+}
+
+tuple Outer {
+  inner Inner
+  tag String
+}
+
+type Deep {
+  link Outer
+}
+
+// Mutual recursion via tuple -> warn
+type Left {
+  ref RightRef
+}
+
+tuple RightRef {
+  target Right
+  separator @
+  rev Integer
+}
+
+type Right {
+  back Left
+}
+
+// Tuple with optional record reference breaks cycle -> no warning
+type SafeReq {
+  parent SafeReqRef
+}
+
+tuple SafeReqRef {
+  version Integer
+  separator @
+  item optional SafeReq
+}

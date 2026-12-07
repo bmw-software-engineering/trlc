@@ -1,0 +1,17 @@
+type A {
+     ^ rbt-non-optional-recursion-2/mutual.rsl:4: issue: non-optional mutual recursion between A and B [non_optional_recursion]
+     | Cycle: A.b -> B.a -> A
+     | B is declared at mutual.rsl:8.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of these types can only be created with circular references.
+     | Consider marking at least one component in the cycle as optional (or using = null).
+type X {
+     ^ rbt-non-optional-recursion-2/mutual.rsl:13: issue: non-optional mutual recursion between X, Y, and Z [non_optional_recursion]
+     | Cycle: X.y -> Y.z -> Z.x -> X
+     | Y is declared at mutual.rsl:17.
+     | Z is declared at mutual.rsl:21.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of these types can only be created with circular references.
+     | Consider marking at least one component in the cycle as optional (or using = null).
+{}
+Processed 1 model and 0 requirement files and found 2 warnings

@@ -1,0 +1,46 @@
+package UnionRec
+
+type Leaf {
+  value Integer
+}
+
+tuple LeafTuple {
+  value Integer
+  tag String
+}
+
+// Union with grounded record member breaks cycle -> no warning
+type Tree {
+  child [Tree, Leaf]
+}
+
+// Union with grounded tuple member breaks cycle -> no warning
+type TaggedTree {
+  child [TaggedTree, LeafTuple]
+}
+
+// Union where all members are recursive -> warn
+type LoopA {
+  next [LoopA, LoopB]
+}
+
+type LoopB {
+  back LoopA
+}
+
+// Union of self and recursive tuple -> warn
+tuple SelfTuple {
+  back SelfUnion
+  id Integer
+}
+
+type SelfUnion {
+  next [SelfUnion, SelfTuple]
+}
+
+// Record with both a grounded union and a separate non-optional self-ref:
+// must blame only bad_ref, not safe_union.
+type Mixed {
+  safe_union [Mixed, Leaf]
+  bad_ref Mixed
+}

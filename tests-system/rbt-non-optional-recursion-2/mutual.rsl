@@ -1,0 +1,50 @@
+package MutualRec
+
+// 2-cycle without optional -> warn
+type A {
+  b B
+}
+
+type B {
+  a A
+}
+
+// 3-cycle without optional -> warn
+type X {
+  y Y
+}
+
+type Y {
+  z Z
+}
+
+type Z {
+  x X
+}
+
+// 2-cycle broken by optional -> no warning
+type SafeA {
+  b SafeB
+}
+
+type SafeB {
+  a optional SafeA
+}
+
+// 2-cycle broken by = null default -> no warning
+type NullA {
+  b NullB
+}
+
+type NullB {
+  a NullA = null
+}
+
+// 2-cycle broken by [0 .. *] array -> no warning
+type ArrA {
+  b ArrB [0 .. *]
+}
+
+type ArrB {
+  a ArrA
+}
