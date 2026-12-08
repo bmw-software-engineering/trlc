@@ -26,6 +26,10 @@ generated in the following situations:
 
 ## Changelog
 
+### 4.0.1-dev
+
+
+
 ### 4.0.0
 
 * [TRLC] Removed the `--no-lint` option. Lint checks are always enabled.
