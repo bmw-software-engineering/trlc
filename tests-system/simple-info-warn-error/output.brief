@@ -1,13 +1,13 @@
-simple-info-warn-error/instances.trlc:5:24: trlc check error: name must start with D
-simple-info-warn-error/instances.trlc:5:24: trlc check error: name must start with E
-simple-info-warn-error/instances.trlc:5:24: trlc check warning: name must start with W
-simple-info-warn-error/instances.trlc:5:24: trlc check warning: name must start with I
-simple-info-warn-error/instances.trlc:9:24: trlc check error: name must start with D
-simple-info-warn-error/instances.trlc:9:24: trlc check error: name must start with E
-simple-info-warn-error/instances.trlc:9:24: trlc check warning: name must start with W
-simple-info-warn-error/instances.trlc:9:24: trlc check warning: name must start with I
-simple-info-warn-error/instances.trlc:13:24: trlc check error: name must start with D
-simple-info-warn-error/instances.trlc:13:24: trlc check error: name must start with E
-simple-info-warn-error/instances.trlc:13:24: trlc check warning: name must start with W
-simple-info-warn-error/instances.trlc:13:24: trlc check warning: name must start with I
+simple-info-warn-error/instances.trlc:6:12: trlc check error: name must start with D
+simple-info-warn-error/instances.trlc:6:12: trlc check error: name must start with E
+simple-info-warn-error/instances.trlc:6:12: trlc check warning: name must start with W
+simple-info-warn-error/instances.trlc:6:12: trlc check warning: name must start with I
+simple-info-warn-error/instances.trlc:11:12: trlc check error: name must start with D
+simple-info-warn-error/instances.trlc:11:12: trlc check error: name must start with E
+simple-info-warn-error/instances.trlc:11:12: trlc check warning: name must start with W
+simple-info-warn-error/instances.trlc:11:12: trlc check warning: name must start with I
+simple-info-warn-error/instances.trlc:15:12: trlc check error: name must start with D
+simple-info-warn-error/instances.trlc:15:12: trlc check error: name must start with E
+simple-info-warn-error/instances.trlc:15:12: trlc check warning: name must start with W
+simple-info-warn-error/instances.trlc:15:12: trlc check warning: name must start with I
 Processed 1 model and 1 requirement file and found 6 warnings and 6 errors

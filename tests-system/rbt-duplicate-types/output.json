@@ -1,7 +1,7 @@
 type T {
-     ^ rbt-duplicate-types/foo.rsl:7: error: duplicate definition, previous definition at foo.rsl:3
+     ^ rbt-duplicate-types/foo.rsl:14: error: duplicate definition, previous definition at foo.rsl:3
 enum E {
-     ^ rbt-duplicate-types/foo.rsl:10: error: duplicate definition, previous definition at foo.rsl:4
+     ^ rbt-duplicate-types/foo.rsl:17: error: duplicate definition, previous definition at foo.rsl:6
 tuple Q {
-      ^ rbt-duplicate-types/foo.rsl:14: error: duplicate definition, previous definition at foo.rsl:5
+      ^ rbt-duplicate-types/foo.rsl:21: error: duplicate definition, previous definition at foo.rsl:10
 Processed 1 model and 0 requirement files and found 3 errors

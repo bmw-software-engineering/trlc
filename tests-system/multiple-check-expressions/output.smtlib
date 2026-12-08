@@ -1,5 +1,5 @@
 name = "Aberx"
-       ^^^^^^^ multiple-check-expressions/instances.trlc:5: check error: name must start with Q
+       ^^^^^^^ multiple-check-expressions/instances.trlc:6: check error: name must start with Q
 name = "Aberx"
-       ^^^^^^^ multiple-check-expressions/instances.trlc:5: check error: name must end with t
+       ^^^^^^^ multiple-check-expressions/instances.trlc:6: check error: name must end with t
 Processed 1 model and 1 requirement file and found 2 errors

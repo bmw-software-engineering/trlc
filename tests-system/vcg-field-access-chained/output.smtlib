@@ -1,5 +1,5 @@
 c, "potato"
-^ vcg-field-access-chained/test1.rsl:20: issue: expression could be null [vcg-evaluation-of-null]
+^ vcg-field-access-chained/test1.rsl:21: issue: expression could be null [vcg-evaluation-of-null]
 | example record_type triggering error:
 |   T3 bad_potato {
 |     mid = T2_instance_0

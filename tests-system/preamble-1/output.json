@@ -1,8 +1,8 @@
 import Potato
 ^^^^^^ preamble-1/bar.rsl:1: error: expected keyword package, encountered keyword import instead
 import Baz
-       ^^^ preamble-1/baz.rsl:2: error: package Baz cannot import itself
+       ^^^ preamble-1/baz.rsl:3: error: package Baz cannot import itself
          | a package always has access to its own types and objects; remove this import statement
-type T {}
+type T {
 ^^^^ preamble-1/foo.rsl:1: error: expected keyword package, encountered keyword type instead
 Processed 3 models and 0 requirement files and found 3 errors

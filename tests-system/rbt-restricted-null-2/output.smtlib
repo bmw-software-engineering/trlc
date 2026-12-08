@@ -1,5 +1,5 @@
-(a + b) > null, "(a+b) < null", a
+(a + b) > null,
           ^^^^ rbt-restricted-null-2/foo.rsl:14: error: null is not permitted here
 d == (if c then null else d), "not permitted"
-                ^^^^ rbt-restricted-null-2/foo.rsl:18: error: null is not permitted here
+                ^^^^ rbt-restricted-null-2/foo.rsl:20: error: null is not permitted here
 Processed 1 model and 1 requirement file and found 2 errors

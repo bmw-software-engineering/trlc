@@ -1,2 +1,2 @@
-nested-packages-parent-import-no-child/data.trlc:4:5: trlc error: package must be imported before use
+nested-packages-parent-import-no-child/data.trlc:5:5: trlc error: package must be imported before use
 Processed 2 models and 1 requirement file and found 1 error
