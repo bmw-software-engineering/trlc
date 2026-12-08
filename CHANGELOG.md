@@ -26,7 +26,7 @@ generated in the following situations:
 
 ## Changelog
 
-### 4.0.0-dev
+### 4.0.0
 
 * [LRM, TRLC] Added the `non_optional_recursion` linter check to warn when
   record types form a self-reference or mutual recursion cycle without an
@@ -42,10 +42,10 @@ generated in the following situations:
   Record property tables must have a two-column Markdown header and separator
   row.
 
-* [TRLC] Removed the `--error-on-warnings` option.
-
-* [TRLC] Union types can include previously declared tuple types as
+* [TRLC, LRM] Union types can include previously declared tuple types as
   alternatives alongside record types.
+
+* [TRLC] Removed the `--error-on-warnings` option.
 
 
 ### 3.1.3
@@ -720,7 +720,7 @@ changes. These have been tagged in the changelog.
 * [LRM] The LRM for TRLC is [now written in
   TRLC](https://github.com/bmw-software-engineering/trlc/tree/main/language-reference-manual). There
   is also an [HTML
-  version](https://bmw-software-engineering.github.io/trlc/lrm-latest.html)
+  version](https://bmw-software-engineering.github.io/trlc/lrm.html)
   available for easier reading. During conversion, we fixed a number of
   issues in the LRM (missing keywords, etc.) and made a few cleanups
   and simplifications; however the language and its semantics have not

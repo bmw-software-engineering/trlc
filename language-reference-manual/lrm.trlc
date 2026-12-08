@@ -731,8 +731,11 @@ section "Type declarations" {
 
       component_default ::= '=' ( value | 'null' )
 
-      union_type ::= '[' qualified_name_RECORD_TYPE
-                     { ',' qualified_name_RECORD_TYPE } ']'
+      union_type ::= '[' union_member_type
+                     { ',' union_member_type } ']'
+
+      union_member_type ::= qualified_name_RECORD_TYPE
+                          | qualified_name_TUPLE_TYPE
 
       array_declaration ::= '[' INTEGER_lower '..' '*' ']'
                           | '[' INTEGER_lower '..' INTEGER_upper ']'
@@ -798,13 +801,18 @@ section "Type declarations" {
 
     Recommendation Union_Type_Minimum_Members {
       text = '''It is recommended to warn when a union type lists only a
-              single record type, as this is equivalent to a plain
-              record reference and the bracket syntax adds no value.'''
+              single member type, as this is equivalent to a plain
+              record reference or tuple value and the bracket syntax adds
+              no value.'''
     }
 
     Static_Semantics Union_Type_No_Duplicates {
-      text = '''Each record type in a union type shall appear at most once.
-              It is an error to list the same type more than once.'''
+      text = '''Each member type shall appear at most once in a union
+              declaration. It is an error to list the same type more
+              than once, regardless of whether it is a record or tuple
+              type. This restriction applies to types in the declaration,
+              not to values: it does not prohibit using the same value
+              more than once where otherwise permitted.'''
     }
 
     Recommendation Union_Type_No_Subtype_Relations {
@@ -814,10 +822,90 @@ section "Type declarations" {
               gives a false impression of independent alternatives.'''
     }
 
-    Static_Semantics Union_Type_Record_Types_Only {
-      text = '''All types listed in a union type shall be record types.
-              Builtin types, enumeration types, tuple types, and array
+    Static_Semantics Union_Type_Record_Member_Compatibility {
+      text = '''A record-reference value is compatible with a union type
+              if its concrete record type is the same as or extends at
+              least one record member type. The value retains its concrete
+              record type; the union does not select or tag it as one
+              particular member. Therefore, a value whose concrete type is
+              a listed subtype is compatible with both that subtype and
+              any listed supertype.'''
+    }
+
+    Static_Semantics Union_Type_Valid_Member_Types {
+      text = '''All types listed in a union type shall be record types or
+              tuple types. Builtin types, enumeration types, and array
               types may not appear in a union type.'''
+    }
+
+    Static_Semantics Union_Type_Tuple_Members_Declared_First {
+      text = '''A tuple type listed as a union member shall be declared
+              before the union declaration. This restriction applies to
+              the tuple type itself; record types listed in a union retain
+              their usual forward-reference behavior, and tuple fields may
+              refer to record types declared later (see
+              Forward_Declaration_Tuple_Types).'''
+    }
+
+    Static_Semantics Union_Type_Tuple_Value_Selection {
+      text = '''A value written using tuple syntax for a union-typed
+              component is matched against the tuple members of that
+              union. If exactly one tuple member accepts the value, that
+              member is selected. If more than one tuple member accepts
+              the value, it is ambiguous and shall be rejected.'''
+    }
+
+    Static_Semantics Union_Type_Identifier_Start_Ambiguity {
+      text = '''A union type shall not combine a record member with a
+              separator tuple whose first field has a record,
+              enumeration, or union type and whose remaining fields are
+              all optional. Such a tuple can be written with only its
+              first field, so a value beginning with an identifier could
+              be parsed either as that tuple or as a record reference.
+              Make a later tuple field mandatory or remove the record
+              member from the union.'''
+    }
+
+    Example Union_Type_Tuple_Members_Example {
+      hidden_rsl = '''package Example'''
+      rsl = '''
+      type Requirement {}
+
+      tuple Requirement_Id {
+        item Integer
+        separator @
+        version Integer
+      }
+
+      type Requirement_Link {
+        target [Requirement, Requirement_Id]
+      }
+      '''
+    }
+
+    Example Union_Type_Tuple_Member_Values_Example {
+      hidden_rsl = '''
+      package Example
+      type Requirement {}
+      tuple Requirement_Id {
+        item Integer
+        separator @
+        version Integer
+      }
+      type Requirement_Link {
+        target [Requirement, Requirement_Id]
+      }
+      '''
+      hidden_trlc = '''package Example'''
+      trlc = '''
+      Requirement existing {}
+      Requirement_Link by_reference {
+        target = existing
+      }
+      Requirement_Link by_tuple {
+        target = 123@1
+      }
+      '''
     }
 
     Static_Semantics Union_Type_Field_Access_Validity {
@@ -854,34 +942,38 @@ section "Type declarations" {
     Dynamic_Semantics Union_Type_Partial_Field_Null {
       text = '''When a field access is performed on a union-typed
               component and the field does not exist in the concrete
-              type of the referenced record object, the expression
+              record or tuple type of its value, the expression
               evaluates to null. This null is typeless (consistent
               with the Restricted_Null design: there is no polymorphic
               null literal). The Dereference rule applies only to the
               prefix of the dot operator (the union-typed component
               itself must be non-null); it does not apply to the
               presence or absence of the field in the concrete type.
-              When the prefix is non-null but the concrete type lacks
-              the field, no Dereference error is raised.'''
+              When the prefix is non-null but the concrete record or
+              tuple type lacks the field, no Dereference error is raised.'''
     }
 
     Static_Semantics Union_Type_Equality {
       text = '''Equality comparisons on union-typed components follow the
-              same semantics as equality on ordinary record references:
-              two union-typed values are equal iff they both refer to
-              the same named record object *(i.e. identity, not
-              structural equality)*.'''
+              equality semantics of their values. Two record-reference
+              values are equal if they refer to the same named record
+              object *(identity, not structural equality)*. Two tuple
+              values are equal if they contain the same values for all
+              their components (see Equality_On_Tuples). Values of
+              different kinds, such as a record reference and a tuple,
+              are not equal.'''
     }
 
     Static_Semantics Union_Type_Equality_Domain {
-      text = '''An equality or inequality operator applied to a union-typed
-              component requires the other operand to have a compatible
-              type. An operand type T is compatible with a union type U
-              if T is one of the member types of U, or T is a (transitive)
-              extension of a member type of U, or one of the member types
-              of U is a (transitive) extension of T. If no such
-              compatibility exists between the two operands, it is a
-              static error.'''
+      text = '''For non-null operands, equality or inequality involving a
+              union type is permitted if at least one pair of member
+              types can contain values of compatible types. Two record
+              member types are compatible if they are the same type or
+              one is a (transitive) extension of the other. Two tuple
+              member types are compatible only if they are the same
+              declared tuple type. A non-union operand is treated as
+              having one member type: itself. If no compatible pair
+              exists, the comparison is a static error.'''
     }
 
     Static_Semantics Anonymous_Arrays {
@@ -1386,15 +1478,16 @@ section "Names" {
 
   Dynamic_Semantics Dereference {
     text = '''Evaluating the dot (`.`) operator to access a
-              field of a referenced record requires the
+              field of a referenced record or tuple value requires the
               prefix (the expression to the left of the dot) to be
               not null. Dereferencing null is undefined behaviour
               and is a run-time error. Note: for union-typed
               components the prefix null check still applies, but
               once the prefix is non-null a further check is made
-              whether the concrete type of the record object declares
-              the accessed field; if it does not, the result is null
-              rather than an error (see Union_Type_Partial_Field_Null).'''
+              whether the concrete record or tuple type of the value
+              declares the accessed field; if it does not, the result
+              is null rather than an error (see
+              Union_Type_Partial_Field_Null).'''
   }
 
   Dynamic_Semantics Len_Semantics {
@@ -2291,7 +2384,9 @@ section "Forward declarations in '.rsl' file" {
   Static_Semantics Forward_Declaration_Union_Types {
     text = '''It is allowed for a union type to refer to a record type
               declared later in the same `.rsl` file, regardless of the
-              order in which types are declared.'''
+              order in which types are declared. Tuple members are the
+              exception: they shall be declared before the union that
+              lists them (see Union_Type_Tuple_Members_Declared_First).'''
   }  
 
   Static_Semantics Forward_Declaration_Checks {

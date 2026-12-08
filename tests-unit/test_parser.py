@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 from trlc import ast
-from trlc.errors import Kind, Location, Message_Handler, TRLC_Error
+from trlc.errors import Kind, Message_Handler, TRLC_Error
 from trlc.trlc import Source_Manager
 
 
