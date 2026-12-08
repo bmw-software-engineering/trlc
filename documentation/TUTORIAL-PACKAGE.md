@@ -197,7 +197,7 @@ Often when running TRLC you are not really interested in the entire
 repository, but only one or two files.
 
 **If** you have sectioned everything nicely with packages (i.e. not
-just have one giganting package with 100k requirements) then TRLC
+just have one gigantic package with 100k requirements) then TRLC
 offers an alternative way of running it with the `-I` switch.
 
 For example:

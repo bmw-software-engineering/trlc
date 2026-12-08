@@ -193,7 +193,7 @@ the `Source_Manager`.
 
 ### Lexer and Parser overview
 
-The class hierarch for the lexer and parser is a bit more complex:
+The class hierarchy for the lexer and parser is a bit more complex:
 
 ![Lexer/Parser Overview](https://bmw-software-engineering.github.io/trlc/parser_hierarchy.svg)
 

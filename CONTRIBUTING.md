@@ -34,7 +34,7 @@ issues. Instead use the
   
 * Make sure that any new features are also reflected in the LRM. The commit
   has to be atomic - LRM changes, code changes, doc changes, test changes,
-  and tracability updates should be in a single commit.
+  and traceability updates should be in a single commit.
 
 * Please separate refactoring / code quality changes from feature changes
   (separate PRs).
