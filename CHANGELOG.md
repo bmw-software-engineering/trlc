@@ -26,7 +26,7 @@ generated in the following situations:
 
 ## Changelog
 
-### 4.0.0-dev
+### 4.0.0
 
 * [TRLC] Removed the `--no-lint` option. Lint checks are always enabled.
 
@@ -38,10 +38,10 @@ generated in the following situations:
   Record property tables must have a two-column Markdown header and separator
   row.
 
-* [TRLC] Removed the `--error-on-warnings` option.
-
-* [TRLC] Union types can include previously declared tuple types as
+* [TRLC, LRM] Union types can include previously declared tuple types as
   alternatives alongside record types.
+
+* [TRLC] Removed the `--error-on-warnings` option.
 
 
 ### 3.1.3
