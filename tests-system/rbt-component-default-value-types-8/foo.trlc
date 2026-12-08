@@ -4,5 +4,5 @@ demo.T Obj_Defaults {
 }
 
 demo.T Obj_Override {
-  a = 7
+    a = 7
 }

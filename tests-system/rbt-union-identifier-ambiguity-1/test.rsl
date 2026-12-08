@@ -1,18 +1,19 @@
 package Test
 
-type Rec {}
+type Rec {
+}
 
 enum Color {
-  red
-  green
+    red
+    green
 }
 
 tuple T {
-  color Color
-  separator @
-  version optional Integer
+    color               Color
+    separator @
+    version optional    Integer
 }
 
 type U {
-  value [Rec, T]
+    value   [Rec, T]
 }

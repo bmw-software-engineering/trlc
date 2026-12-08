@@ -1,6 +1,6 @@
 package Tags
 
 type Requirement {
-  description String
-  priority Integer
+    description     String
+    priority        Integer
 }

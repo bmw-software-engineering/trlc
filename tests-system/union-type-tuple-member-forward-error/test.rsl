@@ -1,13 +1,13 @@
 package Test
 
 type Record_A {
-  version Integer
+    version     Integer
 }
 
 type Selection {
-  choice [Later_Tuple, Record_A]
+    choice  [Later_Tuple, Record_A]
 }
 
 tuple Later_Tuple {
-  item Integer
+    item    Integer
 }

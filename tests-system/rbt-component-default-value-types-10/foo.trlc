@@ -4,5 +4,5 @@ demo.T Obj_Defaults {
 }
 
 demo.T Obj_Override {
-  mode = Mode.Manual
+    mode = Mode.Manual
 }

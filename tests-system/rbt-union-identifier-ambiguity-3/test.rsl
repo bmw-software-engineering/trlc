@@ -1,13 +1,14 @@
 package Test
 
-type Rec {}
+type Rec {
+}
 
 tuple T1 {
-  item Rec
-  separator @
-  version optional Integer
+    item                Rec
+    separator @
+    version optional    Integer
 }
 
 type U1 {
-  value [Rec, T1]
+    value   [Rec, T1]
 }

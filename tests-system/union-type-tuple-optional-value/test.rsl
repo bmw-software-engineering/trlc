@@ -1,13 +1,14 @@
 package Test
 
-type Requirement {}
+type Requirement {
+}
 
 tuple Codebeamer_ID {
-  id Integer
-  separator @
-  version optional Integer
+    id                  Integer
+    separator @
+    version optional    Integer
 }
 
 type With_Union {
-  value [Requirement, Codebeamer_ID]
+    value   [Requirement, Codebeamer_ID]
 }

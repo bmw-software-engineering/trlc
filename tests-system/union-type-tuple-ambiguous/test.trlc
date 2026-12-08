@@ -1,5 +1,5 @@
 package Test
 
 Selection choice_value {
-  choice = (1, 2)
+    choice = (1, 2)
 }
