@@ -1,19 +1,19 @@
 package Test
 
 type TypeA {
-  x Integer
+    x   Integer
 }
 
 type TypeB {
-  y Integer
+    y   Integer
 }
 
 type Req {
-  description String
-  left        [TypeA, TypeB]
-  right       [TypeA, TypeB]
+    description     String
+    left            [TypeA, TypeB]
+    right           [TypeA, TypeB]
 }
 
 checks Req {
-  left == right, "left and right must be equal"
+    left == right, "left and right must be equal"
 }

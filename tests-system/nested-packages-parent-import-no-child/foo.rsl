@@ -1,3 +1,4 @@
 package foo
 
-type Dummy {}
+type Dummy {
+}

@@ -1,10 +1,12 @@
 package Foo
 
 type T {
-   a          Integer
-   b optional Integer
+    a           Integer
+    b optional  Integer
 }
 
 checks T {
-   b != null implies a < b, "a must be less than b", a
+    b != null implies a < b,
+        "a must be less than b",
+        a
 }

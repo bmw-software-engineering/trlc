@@ -1,4 +1,4 @@
-value [Rec, T1]
-            ^^ rbt-union-identifier-ambiguity-3/test.rsl:12: error: tuple type T1 makes this union ambiguous
-             | a plain record reference can also be interpreted as this tuple when its trailing fields are omitted; make a later tuple field mandatory or remove the record type from the union
+value   [Rec, T1]
+              ^^ rbt-union-identifier-ambiguity-3/test.rsl:13: error: tuple type T1 makes this union ambiguous
+               | a plain record reference can also be interpreted as this tuple when its trailing fields are omitted; make a later tuple field mandatory or remove the record type from the union
 Processed 1 model and 1 requirement file and found 1 error

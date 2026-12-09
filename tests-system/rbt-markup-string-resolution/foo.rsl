@@ -1,5 +1,5 @@
 package Foo
 
 type T {
-    a Markup_String
+    a   Markup_String
 }

@@ -1,14 +1,16 @@
-         package instances
-	 import bar
+package instances
 
-            bar.MyType SomeThing {
-                name = "Qbert" // does start with Q
-            }
+import bar
 
-                        bar.MyType SomeThing2 {
-                name = "Abert"
-            }
+bar.MyType SomeThing {
+    name = "Qbert"
+    // does start with Q
+}
 
-                        bar.MyType SomeThing3 {
-                name = "BBert"
-            }
+bar.MyType SomeThing2 {
+    name = "Abert"
+}
+
+bar.MyType SomeThing3 {
+    name = "BBert"
+}

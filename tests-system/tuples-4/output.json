@@ -1,5 +1,5 @@
 t = potato
-    ^^^^^^ tuples-4/foo.trlc:6: error: lhs of check f2 >= 0 (foo.rsl:12) must not be null
-t = potato@-42
-           ^ tuples-4/foo.trlc:14: check warning: potato2
+    ^^^^^^ tuples-4/foo.trlc:7: error: lhs of check f2 >= 0 (foo.rsl:13) must not be null
+t = potato@- 42
+           ^ tuples-4/foo.trlc:15: check warning: potato2
 Processed 1 model and 1 requirement file and found 1 warning and 1 error

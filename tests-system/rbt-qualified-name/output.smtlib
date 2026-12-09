@@ -1,8 +1,8 @@
-T Illegal {}
+T Illegal {
 ^ rbt-qualified-name/test1.trlc:4: error: unknown symbol T
-Foo.T Illegal {}
+Foo.T Illegal {
 ^^^ rbt-qualified-name/test2.trlc:4: error: package must be imported before use
   | add 'import Foo' to the preamble of this file
-Bar.T Illegal {}
+Bar.T Illegal {
 ^^^ rbt-qualified-name/test3.trlc:4: error: unknown symbol Bar
 Processed 1 model and 6 requirement files and found 3 errors

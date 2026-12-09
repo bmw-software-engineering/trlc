@@ -1,8 +1,8 @@
 package Foo
 
 type T {
-    a String
-    b Integer
+    a   String
+    b   Integer
 }
 
 checks T {

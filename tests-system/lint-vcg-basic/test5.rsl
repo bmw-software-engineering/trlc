@@ -1,13 +1,14 @@
 package Test5
 
 type T {
-  a Integer
-  b Integer
-  c Integer
-  d Integer
+    a   Integer
+    b   Integer
+    c   Integer
+    d   Integer
 }
 
 checks T {
-  10 <= c and c <= 20, fatal "potato"
-  a == b / (c + d * 2), "potato"
+    10 <= c and c <= 20,
+        fatal "potato"
+    a == b / (c + d * 2), "potato"
 }

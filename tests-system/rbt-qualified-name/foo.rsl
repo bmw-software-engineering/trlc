@@ -1,5 +1,5 @@
 package Foo
 
 type T {
-  ref optional T
+    ref optional    T
 }

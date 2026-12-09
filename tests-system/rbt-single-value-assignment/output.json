@@ -1,4 +1,4 @@
-critical    = true
+critical = true
 ^^^^^^^^ rbt-single-value-assignment/foo.trlc:6: error: component 'critical' already assigned at line 4
 description = "This is not fine anymore"
 ^^^^^^^^^^^ rbt-single-value-assignment/foo.trlc:12: error: component 'description' already assigned at line 10

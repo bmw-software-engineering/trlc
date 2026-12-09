@@ -7,5 +7,5 @@ enum Enum {
 }
 
 type T {
-    en Enum
+    en  Enum
 }

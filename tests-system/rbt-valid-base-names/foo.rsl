@@ -1,5 +1,5 @@
 package Foo
 
 type T {
-    a Integer
+    a   Integer
 }

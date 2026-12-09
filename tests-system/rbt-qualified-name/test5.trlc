@@ -4,5 +4,5 @@ import Foo
 import Test4
 
 Foo.T Legal {
-  ref = Test4.Legal
+    ref = Test4.Legal
 }

@@ -1,18 +1,20 @@
 package Test1
 
 type T {
-  ref   T
-  x     Integer
+    ref     T
+    x       Integer
 }
 
 checks T {
-  ref.x >= 0, fatal "potato"
+    ref.x >= 0,
+        fatal "potato"
 }
 
 type T_Ext extends T {
-  extra Integer
+    extra   Integer
 }
 
 checks T_Ext {
-  extra > 0, fatal "potato"
+    extra > 0,
+        fatal "potato"
 }

@@ -1,6 +1,6 @@
-         package instances
-	 import bar
+package instances
 
-        bar.BaseRequirement SomeThing {
+import bar
 
-        }
+bar.BaseRequirement SomeThing {
+}

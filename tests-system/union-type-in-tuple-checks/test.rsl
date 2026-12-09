@@ -1,24 +1,26 @@
 package Test
 
 type SystemReq {
-  description String
+    description     String
 }
 
 type AssumedReq {
-  rationale String
+    rationale   String
 }
 
 tuple LevelRef {
-  item      [SystemReq, AssumedReq]
-  separator @
-  version   Integer
+    item        [SystemReq, AssumedReq]
+    separator @
+    version     Integer
 }
 
 checks LevelRef {
-  version > 0, error "version must be positive", version
+    version > 0,
+        error "version must be positive",
+        version
 }
 
 type FeatReq {
-  description  String
-  derived_from LevelRef
+    description     String
+    derived_from    LevelRef
 }

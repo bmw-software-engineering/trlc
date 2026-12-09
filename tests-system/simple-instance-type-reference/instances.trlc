@@ -1,6 +1,6 @@
-         package instances
-	 import bar
+package instances
 
-            bar.MyType SomeThing {
+import bar
 
-            }
+bar.MyType SomeThing {
+}

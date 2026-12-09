@@ -1,3 +1,4 @@
 package Bar
-import Foo
+
 import Baz
+import Foo

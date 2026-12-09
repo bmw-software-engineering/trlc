@@ -1,13 +1,13 @@
 package Test
 
 tuple Item {
-  value Integer
+    value   Integer
 }
 
 tuple Other {
-  value String
+    value   String
 }
 
 type Selection {
-  choice [Item, Other, Item]
+    choice  [Item, Other, Item]
 }

@@ -1,18 +1,19 @@
 package Test1
 
 type T1 {
-  x Integer
+    x   Integer
 }
 
 type T2 {
-  x Integer
+    x   Integer
 }
 
 type U {
-  ref optional [T1, T2]
+    ref optional    [T1, T2]
 }
 
 checks U {
-  ref != null, fatal "potato"
-  ref.x > 0, "wibble"
+    ref != null,
+        fatal "potato"
+    ref.x > 0, "wibble"
 }

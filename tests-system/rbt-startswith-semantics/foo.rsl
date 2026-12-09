@@ -1,9 +1,11 @@
 package Foo
 
 type T {
-    a String
+    a   String
 }
 
 checks T {
-    startswith(a, "p"), warning "a should start with p", a
+    startswith(a, "p"),
+        warning "a should start with p",
+        a
 }

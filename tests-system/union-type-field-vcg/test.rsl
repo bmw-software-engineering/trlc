@@ -1,17 +1,17 @@
 package Test
 
 type TypeA {
-  x Integer
+    x   Integer
 }
 
 type TypeB {
-  x Integer
+    x   Integer
 }
 
 type Req {
-  parent [TypeA, TypeB]
+    parent  [TypeA, TypeB]
 }
 
 checks Req {
-  parent != null and parent.x == parent.x, "always true"
+    parent != null and parent.x == parent.x, "always true"
 }

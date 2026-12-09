@@ -1,10 +1,12 @@
 package Foo
 
 type T {
-   txt String
-   len Integer
+    txt     String
+    len     Integer
 }
 
 checks T {
-   len (txt) == len, warning "length is not as expected", len
+    len(txt) == len,
+        warning "length is not as expected",
+        len
 }

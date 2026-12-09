@@ -1,5 +1,5 @@
 package ns
 
 type T {
-  x String
+    x   String
 }

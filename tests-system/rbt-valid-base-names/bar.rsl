@@ -1,5 +1,5 @@
 package Bar
 
 type D {
-    a Integer
+    a   Integer
 }

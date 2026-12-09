@@ -2,20 +2,22 @@ package Foo
 
 section "Section 1" {
 
-   T Test_1 {}
+    T Test_1 {
+    }
+    section "Secton 1.1" {
 
-   section "Secton 1.1" {
+        T Test_2 {
+        }
 
-      T Test_2 {}
+    }
+    section "Secton 1.1" {
 
-   }
+        T Test_3 {
+        }
 
-   section "Secton 1.1" {
-
-      T Test_3 {}
-
-   }
+    }
 
 }
 
-T Test_4 {}
+T Test_4 {
+}

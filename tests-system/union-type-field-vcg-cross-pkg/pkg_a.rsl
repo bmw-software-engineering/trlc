@@ -1,5 +1,5 @@
 package PkgA
 
 type Item {
-  value Integer
+    value   Integer
 }

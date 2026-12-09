@@ -1,5 +1,5 @@
 package T
 
 type Requirement {
-    description Markup_String
+    description     Markup_String
 }

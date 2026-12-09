@@ -1,6 +1,6 @@
 package DepsBase
 
 type Component {
-    name        String
-    description String
+    name            String
+    description     String
 }

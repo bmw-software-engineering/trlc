@@ -1,8 +1,9 @@
 package Foo
 
-type T {}
+type T {
+}
 
 checks T {
-  true, """this
+    true, """this
            is bad"""
 }

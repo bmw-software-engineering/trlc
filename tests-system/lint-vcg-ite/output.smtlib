@@ -1,4 +1,4 @@
-(if a > 0 then x
+(if a > 0 then x elsif a < 0 then y else false), "wibble"
                ^ lint-vcg-ite/test1.rsl:10: issue: expression could be null [vcg-evaluation-of-null]
                | example record_type triggering error:
                |   T bad_potato {
@@ -6,12 +6,12 @@
                |     /* x is null */
                |     /* y is null */
                |   }
-elsif a < 0 then y
-                 ^ lint-vcg-ite/test1.rsl:11: issue: expression could be null [vcg-evaluation-of-null]
-                 | example record_type triggering error:
-                 |   T bad_potato {
-                 |     a = -1
-                 |     /* x is null */
-                 |     /* y is null */
-                 |   }
+(if a > 0 then x elsif a < 0 then y else false), "wibble"
+                                  ^ lint-vcg-ite/test1.rsl:10: issue: expression could be null [vcg-evaluation-of-null]
+                                  | example record_type triggering error:
+                                  |   T bad_potato {
+                                  |     a = -1
+                                  |     /* x is null */
+                                  |     /* y is null */
+                                  |   }
 Processed 1 model and 0 requirement files and found 2 warnings

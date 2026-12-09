@@ -1,6 +1,6 @@
 package Example
 
 type Requirement {
-  description String
-  critical    Boolean
+    description     String
+    critical        Boolean
 }

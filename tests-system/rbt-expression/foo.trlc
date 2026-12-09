@@ -1,12 +1,12 @@
 package Foo
 
 T Test {
-   ione = 1
-   itwo = 2
-   done = 1.0
-   dtwo = 2.0
-   yay = true
-   nay = false
-   foo = "foo"
-   foobar = "foobar"
+    ione = 1
+    itwo = 2
+    done = 1.0
+    dtwo = 2.0
+    yay = true
+    nay = false
+    foo = "foo"
+    foobar = "foobar"
 }

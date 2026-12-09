@@ -1,3 +1,5 @@
 package foo
 
-T test1 { v = 5_ }
+T test1 {
+    v = 5_
+}

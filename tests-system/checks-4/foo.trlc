@@ -1,10 +1,10 @@
 package Foo
 
 T Test_1 {
-   foo = "kitten"
+    foo = "kitten"
 }
 
 T Test_2 {
-   foo = "kitten"
-   values = ["x", "kitten", "z"]
+    foo = "kitten"
+    values = [ "x", "kitten", "z" ]
 }

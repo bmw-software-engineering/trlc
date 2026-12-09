@@ -1,9 +1,11 @@
 package Foo
 
 type T {
-    b String
+    b   String
 }
 
 checks T {
-    endswith(b, "en"), warning "b should end with en", b
+    endswith(b, "en"),
+        warning "b should end with en",
+        b
 }

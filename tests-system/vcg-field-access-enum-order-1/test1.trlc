@@ -1,9 +1,9 @@
 package Test1
 
 Item a {
-  colors = [Color.Green]
+    colors = [ Color.Green ]
 }
 
 Container c {
-  items = [a]
+    items = [ a ]
 }

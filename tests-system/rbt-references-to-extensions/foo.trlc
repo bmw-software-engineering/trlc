@@ -10,9 +10,9 @@ RE Lion {
 }
 
 Potato Bar {
-    ref = [Tiger, Lion]
+    ref = [ Tiger, Lion ]
 }
 
 Kitten Sonic {
-    ref = [Tiger, Lion]
+    ref = [ Tiger, Lion ]
 }

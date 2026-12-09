@@ -1,10 +1,14 @@
 package bar
 
 type MyType {
-  name String
+    name    String
 }
 
 checks MyType {
-  startswith(name, "Q"), "name must start with Q", name
-  endswith(name, "t"), "name must end with t", name
+    startswith(name, "Q"),
+        "name must start with Q",
+        name
+    endswith(name, "t"),
+        "name must end with t",
+        name
 }

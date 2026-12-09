@@ -1,9 +1,11 @@
 package bar
 
 type MyType {
-  name String
+    name    String
 }
 
 checks MyType {
-  1 == 2, "Must fail", name
+    1 == 2,
+        "Must fail",
+        name
 }

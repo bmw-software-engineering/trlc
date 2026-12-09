@@ -1,16 +1,17 @@
 package Test2
 
 type T {
-  x   Integer
+    x   Integer
 }
 
 type U {
-  c   optional Boolean
-  ref optional T
+    c optional      Boolean
+    ref optional    T
 }
 
 checks U {
-  ref != null, fatal "potato"
-  ref.x > 0, "wibble"
-  c, "potato"
+    ref != null,
+        fatal "potato"
+    ref.x > 0, "wibble"
+    c, "potato"
 }

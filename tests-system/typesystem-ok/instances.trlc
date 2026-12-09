@@ -1,7 +1,8 @@
-         package instances
-	 import bar
+package instances
 
-            bar.MyType SomeThing {
-                name = "String"
-                intvalue = 12
-            }
+import bar
+
+bar.MyType SomeThing {
+    name = "String"
+    intvalue = 12
+}

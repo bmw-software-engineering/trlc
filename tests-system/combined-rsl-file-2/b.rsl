@@ -1,5 +1,6 @@
 package Example
 
 checks T {
-   a < b, error "blah"
+    a < b,
+        error "blah"
 }

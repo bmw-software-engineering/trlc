@@ -1,7 +1,7 @@
 Foo.T test1 {
-      ^^^^^ multiple-models/foo.trlc:4: check error: this is not a good name
+      ^^^^^ multiple-models/foo.trlc:5: check error: this is not a good name
 Bar.T test2 {
-      ^^^^^ multiple-models/foo.trlc:8: check error: this is not a good name
+      ^^^^^ multiple-models/foo.trlc:9: check error: this is not a good name
 Bar.T test2 {
-      ^^^^^ multiple-models/foo.trlc:8: check error: also not a good name
+      ^^^^^ multiple-models/foo.trlc:9: check error: also not a good name
 Processed 2 models and 3 requirement files and found 3 errors

@@ -1,4 +1,5 @@
 package Test3
 
 // Bar is not a legal prefix
-Bar.T Illegal {}
+Bar.T Illegal {
+}

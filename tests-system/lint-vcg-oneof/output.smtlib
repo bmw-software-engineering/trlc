@@ -15,8 +15,8 @@ goal, "goal"
    |     b = true
    |     /* goal is null */
    |   }
-oneof(a, b, c), fatal "potato"
-^^^^^ lint-vcg-oneof/test.rsl:40: issue: expression is always true [vcg-always-true]
+oneof(a, b, c),
+^^^^^ lint-vcg-oneof/test.rsl:42: issue: expression is always true [vcg-always-true]
 goal, "goal"
-^^^^ lint-vcg-oneof/test.rsl:41: issue: expression is always true [vcg-always-true]
+^^^^ lint-vcg-oneof/test.rsl:44: issue: expression is always true [vcg-always-true]
 Processed 1 model and 0 requirement files and found 4 warnings

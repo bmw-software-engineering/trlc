@@ -1,13 +1,15 @@
 package bar
 
 type MyType {
-  name String
-  length Integer
+    name    String
+    length  Integer
 }
 
-type Type2 extends MyType {}
+type Type2 extends MyType {
+}
 
 checks MyType {
-  name != null and len(name) == length,
-    "name must have specific length", name
+    name != null and len(name) == length,
+        "name must have specific length",
+        name
 }

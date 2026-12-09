@@ -1,12 +1,13 @@
 package Foo
 
-enum E {}
+enum E {
+}
 
 type T {
-  b optional Boolean
-  e          E
+    b optional  Boolean
+    e           E
 }
 
 checks T {
-  b, "potato"
+    b, "potato"
 }

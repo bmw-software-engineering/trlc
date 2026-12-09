@@ -1,5 +1,5 @@
 package Foo
 
 T t1 {
-  links = t2
+    links = t2
 }

@@ -1,9 +1,11 @@
 package bar
 
 type MyType {
-  name String
+    name    String
 }
 
 checks MyType {
-  len(name) > 1, "name must start with Q", name
+    len(name) > 1,
+        "name must start with Q",
+        name
 }

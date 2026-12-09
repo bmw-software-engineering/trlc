@@ -3,5 +3,5 @@ package Baz
 import Foo_Package
 
 Foo_Package.T foo {
-  M = "potato"
+    M = "potato"
 }

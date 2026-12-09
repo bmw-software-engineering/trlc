@@ -1,10 +1,12 @@
 package Foo
 
 type T {
-    a String
-    b String
+    a   String
+    b   String
 }
 
 checks T {
-    len(c) > 10, "c is too short", c
+    len(c) > 10,
+        "c is too short",
+        c
 }

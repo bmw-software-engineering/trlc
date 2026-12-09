@@ -1,9 +1,11 @@
 package bar
 
 type MyType {
-  name optional String
+    name optional   String
 }
 
 checks MyType {
-  name != null and name == "Qbert", error "name must be 'Qbert'", name
+    name != null and name == "Qbert",
+        error "name must be 'Qbert'",
+        name
 }

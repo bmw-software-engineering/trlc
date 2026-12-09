@@ -1,7 +1,4 @@
-          package bar
-            
-            
-            
-            type MyType {
-              }
-            
+package bar
+
+type MyType {
+}

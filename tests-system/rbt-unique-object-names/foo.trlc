@@ -1,9 +1,13 @@
 package Foo
 
-T Foo {}
+T Foo {
+}
 
-T T {}
+T T {
+}
 
-T Bar {}
+T Bar {
+}
 
-T Bar {}
+T Bar {
+}

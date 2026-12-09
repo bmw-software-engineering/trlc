@@ -1,19 +1,19 @@
 package Test
 
 type TypeA {
-  a Integer
+    a   Integer
 }
 
 type TypeB extends TypeA {
-  b Integer
+    b   Integer
 }
 
 type TypeC {
-  c Integer
+    c   Integer
 }
 
 // Error: TypeB is a subtype of TypeA, both cannot appear in the same union
 type Req {
-  description String
-  parent      [TypeA, TypeB, TypeC]
+    description     String
+    parent          [TypeA, TypeB, TypeC]
 }

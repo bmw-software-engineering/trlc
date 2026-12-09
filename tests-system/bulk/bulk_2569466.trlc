@@ -178,179 +178,179 @@ Technical_Requirement RE_NoName_2554 {
 Technical_Requirement RE_NoName_2555 {
     cb_id = 3477582
     description = "NONE"
-    teams = [RE_NoName_26298]
+    teams = [ RE_NoName_26298 ]
 }
 
 Technical_Requirement RE_NoName_2556 {
     cb_id = 3477581
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2557 {
     cb_id = 3477580
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2558 {
     cb_id = 3477579
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2559 {
     cb_id = 3477578
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2560 {
     cb_id = 3477577
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2561 {
     cb_id = 3477576
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2562 {
     cb_id = 3477575
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2563 {
     cb_id = 3477574
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2564 {
     cb_id = 3477573
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2565 {
     cb_id = 3477572
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2566 {
     cb_id = 3154557
     description = "NONE"
-    teams = [RE_NoName_26284]
+    teams = [ RE_NoName_26284 ]
 }
 
 Technical_Requirement RE_NoName_2567 {
     cb_id = 3154521
     description = "NONE"
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2568 {
     cb_id = 3154493
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2569 {
     cb_id = 3154456
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2570 {
     cb_id = 3154364
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2571 {
     cb_id = 3154329
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2572 {
     cb_id = 3153748
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2573 {
     cb_id = 3153694
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2574 {
@@ -375,11 +375,11 @@ Technical_Requirement RE_NoName_48065 {
 Technical_Requirement RE_NoName_2576 {
     cb_id = 2791353
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    security = [SecurityEnum.Security_relevant]
-    teams = [RE_NoName_26296]
+    security = [ SecurityEnum.Security_relevant ]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48066 {
@@ -398,10 +398,10 @@ Technical_Requirement RE_NoName_2577 {
 Technical_Requirement RE_NoName_2578 {
     cb_id = 2330122
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26291]
+    teams = [ RE_NoName_26291 ]
 }
 
 Technical_Requirement RE_NoName_48067 {
@@ -643,19 +643,19 @@ Technical_Requirement RE_NoName_2604 {
 Technical_Requirement RE_NoName_2605 {
     cb_id = 1951913
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.SWComponentTest, VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.SWComponentTest, VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2606 {
     cb_id = 1951912
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2607 {
@@ -663,7 +663,7 @@ Technical_Requirement RE_NoName_2607 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2608 {
@@ -675,10 +675,10 @@ Technical_Requirement RE_NoName_2608 {
 Technical_Requirement RE_NoName_2609 {
     cb_id = 1951909
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2610 {
@@ -686,7 +686,7 @@ Technical_Requirement RE_NoName_2610 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2611 {
@@ -694,7 +694,7 @@ Technical_Requirement RE_NoName_2611 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2612 {
@@ -702,7 +702,7 @@ Technical_Requirement RE_NoName_2612 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2613 {
@@ -710,7 +710,7 @@ Technical_Requirement RE_NoName_2613 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2614 {
@@ -718,7 +718,7 @@ Technical_Requirement RE_NoName_2614 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2615 {
@@ -726,25 +726,25 @@ Technical_Requirement RE_NoName_2615 {
     description = "NONE"
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2616 {
     cb_id = 1951902
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2617 {
     cb_id = 1951901
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48071 {
@@ -757,10 +757,10 @@ Technical_Requirement RE_NoName_48071 {
 Technical_Requirement RE_NoName_2618 {
     cb_id = 1951899
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2619 {
@@ -873,10 +873,10 @@ Technical_Requirement RE_NoName_48076 {
 Technical_Requirement RE_NoName_2628 {
     cb_id = 1418671
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48077 {
@@ -1112,19 +1112,19 @@ Technical_Requirement RE_NoName_48086 {
 Technical_Requirement RE_NoName_2649 {
     cb_id = 1418620
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26285]
+    teams = [ RE_NoName_26285 ]
 }
 
 Technical_Requirement RE_NoName_2650 {
     cb_id = 1418619
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48087 {
@@ -1137,10 +1137,10 @@ Technical_Requirement RE_NoName_48087 {
 Technical_Requirement RE_NoName_2651 {
     cb_id = 1418617
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48088 {
@@ -1301,10 +1301,10 @@ Technical_Requirement RE_NoName_48090 {
 Technical_Requirement RE_NoName_2669 {
     cb_id = 1418591
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48091 {
@@ -1317,10 +1317,10 @@ Technical_Requirement RE_NoName_48091 {
 Technical_Requirement RE_NoName_2670 {
     cb_id = 1418585
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.ECUTest]
+    verificationmethod = [ VerificationMethodEnum.ECUTest ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_48092 {
@@ -1341,37 +1341,37 @@ Technical_Requirement RE_NoName_2671 {
 Technical_Requirement RE_NoName_2672 {
     cb_id = 1418564
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2673 {
     cb_id = 1418563
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2674 {
     cb_id = 1418562
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2675 {
     cb_id = 1418561
     description = "NONE"
-    verificationmethod = [VerificationMethodEnum.Analysis]
+    verificationmethod = [ VerificationMethodEnum.Analysis ]
     validfrom = RE_NoName_56425
     validuntil = RE_NoName_56417
-    teams = [RE_NoName_26296]
+    teams = [ RE_NoName_26296 ]
 }
 
 Technical_Requirement RE_NoName_2676 {

@@ -1,10 +1,11 @@
 package Foo
 
 type T {
-    a String
-    b String
+    a   String
+    b   String
 }
 
 checks T {
-    matches(a, b), warning "a and b are not the same"
+    matches(a, b),
+        warning "a and b are not the same"
 }

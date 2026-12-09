@@ -1,2 +1,2 @@
-rbt-union-identifier-ambiguity-4/test.rsl:14:15: trlc error: tuple type T makes this union ambiguous
+rbt-union-identifier-ambiguity-4/test.rsl:19:19: trlc error: tuple type T makes this union ambiguous
 Processed 1 model and 1 requirement file and found 1 error

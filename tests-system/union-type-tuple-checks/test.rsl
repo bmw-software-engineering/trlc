@@ -1,15 +1,16 @@
 package Test
 
-type Requirement {}
+type Requirement {
+}
 
 tuple Item_ID {
-  id Integer
+    id  Integer
 }
 
 checks Item_ID {
-  id > 0, "ID must be positive"
+    id > 0, "ID must be positive"
 }
 
 type With_Union {
-  value [Requirement, Item_ID]
+    value   [Requirement, Item_ID]
 }

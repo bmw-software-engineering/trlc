@@ -1,13 +1,13 @@
 package demo
 
 type User {
-  p Parent
+    p   Parent
 }
 
 type Child extends Parent {
-  y Integer
+    y   Integer
 }
 
 type Parent {
-  x Integer
+    x   Integer
 }

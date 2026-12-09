@@ -1,5 +1,5 @@
 package sub
 
 type T {
-  v Integer
+    v   Integer
 }

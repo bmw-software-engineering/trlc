@@ -1,9 +1,11 @@
 package bar
 
 type MyType {
-  name String
+    name    String
 }
 
 checks MyType {
-  startsXwith(name, "Q"), error "name must start with Q", name
+    startsXwith(name, "Q"),
+        error "name must start with Q",
+        name
 }

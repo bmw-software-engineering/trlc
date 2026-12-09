@@ -7,16 +7,18 @@ enum E {
 }
 
 tuple T {
-    first Integer
+    first   Integer
     separator @
-    second Integer
+    second  Integer
 }
 
 type Bar {
-    e E
-    t T
+    e   E
+    t   T
 }
 
 checks Bar {
-    t.first + t.second + t.third !=0, error "sum of tuple elements must not be 0", t
+    t.first + t.second + t.third != 0,
+        error "sum of tuple elements must not be 0",
+        t
 }

@@ -1,35 +1,35 @@
 package demo
 
 abstract type Base {
-  description String
+    description     String
 }
 
 type A {
-  b B
+    b   B
 }
 
 type B {
-  a A
+    a   A
 }
 
 type UnionSource {
-  choices [C, D]
+    choices     [C, D]
 }
 
 type C {
-  value Integer
+    value   Integer
 }
 
 type D {
-  value Integer
+    value   Integer
 }
 
 type Requirement extends Base {
-  derived_from RequirementId [0 .. *]
+    derived_from    RequirementId[0 .. *]
 }
 
 tuple RequirementId {
-  item Requirement
-  separator @
-  version Integer
+    item        Requirement
+    separator @
+    version     Integer
 }

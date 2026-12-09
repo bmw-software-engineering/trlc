@@ -1,20 +1,20 @@
 package Test
 
 type TypeA {
-  a Integer
+    a   Integer
 }
 
 type TypeB {
-  b Integer
+    b   Integer
 }
 
 tuple BadRef {
-  item    [TypeA, TypeB, TypeA]
-  separator @
-  version Integer
+    item        [TypeA, TypeB, TypeA]
+    separator @
+    version     Integer
 }
 
 type Req {
-  description String
-  link        BadRef
+    description     String
+    link            BadRef
 }

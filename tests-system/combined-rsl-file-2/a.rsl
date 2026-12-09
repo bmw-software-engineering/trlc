@@ -1,6 +1,6 @@
 package Example
 
 type T {
-  a Integer
-  b Integer
+    a   Integer
+    b   Integer
 }

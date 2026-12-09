@@ -1,18 +1,18 @@
 package Test
 
 type TypeA {
-  a Integer
+    a   Integer
 }
 
 type TypeB extends TypeA {
-  b Integer
+    b   Integer
 }
 
 type TypeC {
-  c Integer
+    c   Integer
 }
 
 type Req {
-  description String
-  parent      [TypeA, TypeC]
+    description     String
+    parent          [TypeA, TypeC]
 }

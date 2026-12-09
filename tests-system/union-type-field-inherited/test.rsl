@@ -1,21 +1,21 @@
 package Test
 
 type Base {
-  description String
+    description     String
 }
 
 type TypeA extends Base {
-  y Integer
+    y   Integer
 }
 
 type TypeB extends Base {
-  z Integer
+    z   Integer
 }
 
 type Req {
-  parent [TypeA, TypeB]
+    parent  [TypeA, TypeB]
 }
 
 checks Req {
-  parent.description != null, "need description"
+    parent.description != null, "need description"
 }

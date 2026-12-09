@@ -1,6 +1,6 @@
-          package bar
+package bar
 
-            type MyType {
-                name String
-                intvalue Integer
-            }
+type MyType {
+    name        String
+    intvalue    Integer
+}

@@ -1,5 +1,5 @@
 c, "potato"
-^ vcg-field-access-basic/test1.rsl:11: issue: expression could be null [vcg-evaluation-of-null]
+^ vcg-field-access-basic/test1.rsl:12: issue: expression could be null [vcg-evaluation-of-null]
 | example record_type triggering error:
 |   T bad_potato {
 |     x = 0
