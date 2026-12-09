@@ -46,7 +46,7 @@ Limitations and restrictions:
 * Only one (per extension)
 * Loops are hiding quantifiers and to keep it sane only iterate over
   elements, not indices
-* Semantically requivalent to the current checks (no real control
+* Semantically equivalent to the current checks (no real control
   flow)
 
 Some other consequences and notes:
