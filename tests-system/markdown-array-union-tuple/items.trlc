@@ -1,0 +1,5 @@
+package MdUnionTupleTest
+
+Item existing {
+  description = "existing item"
+}
