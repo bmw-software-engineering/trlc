@@ -646,9 +646,7 @@ class Expression(Node, metaclass=ABCMeta):
             typ_name = "null"
         else:
             typ_name = self.typ.name
-        if not isinstance(self.typ, Record_Type) or not self.typ.is_subclass_of(
-            typ
-        ):
+        if not isinstance(self.typ, Record_Type) or not self.typ.is_subclass_of(typ):
             mh.error(
                 self.location,
                 f"expected expression of type {typ.name} or a subclass, "
