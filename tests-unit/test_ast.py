@@ -125,7 +125,10 @@ class TestFieldAccessTypeValidation(unittest.TestCase):
             with self.subTest(typ=typ):
                 with self.assertRaises(TRLC_Error) as error:
                     ast.Field_Access_Expression(
-                        self.mh, self.location, StubExpression(self.location, typ), field
+                        self.mh,
+                        self.location,
+                        StubExpression(self.location, typ),
+                        field,
                     )
                 self.assertEqual(error.exception.message, message)
 
