@@ -2,7 +2,7 @@
 bigtree
 
 # Development tools
-pycodestyle>=2.12
+pycodestyle>=2.15.0
 sphinx>=7.0
-build>=1.2.0
-pylint>=3,<4.0
+build>=1.6.1
+pylint>=4.1.5,<5.0
