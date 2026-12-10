@@ -628,6 +628,37 @@ class Expression(Node, metaclass=ABCMeta):
                 % (typ.name, self.typ.name),
             )
 
+    def ensure_is_subclass(self, mh, typ):
+        """Require a record expression of the given type or a subtype.
+
+        Raises TRLC_Error for an invalid expected type or expression type,
+        including when called through direct AST construction.
+        """
+        # lobster-trace: LRM.Valid_Access_Prefixes
+        # lobster-trace: LRM.Type_Extensions_Inherit_Everything
+        if not isinstance(typ, Record_Type):
+            mh.error(
+                self.location,
+                "expected a record type for subclass validation",
+                explanation="pass a Record_Type instance as the expected type",
+            )
+        if self.typ is None:
+            typ_name = "null"
+        else:
+            typ_name = self.typ.name
+        if not isinstance(self.typ, Record_Type) or not self.typ.is_subclass_of(
+            typ
+        ):
+            mh.error(
+                self.location,
+                f"expected expression of type {typ.name} or a subclass, "
+                f"got {typ_name} instead",
+                explanation=(
+                    f"use an expression of type {typ.name} or a record "
+                    "type that extends it"
+                ),
+            )
+
     def resolve_references(self, mh):
         assert isinstance(mh, Message_Handler)
 
@@ -2032,9 +2063,9 @@ class Field_Access_Expression(Expression):
             # Component lookup only yields components of the prefix type
             # or one of its parents.
             if isinstance(n_prefix.typ, Record_Type):
-                assert n_prefix.typ.is_subclass_of(n_field.member_of)
+                n_prefix.ensure_is_subclass(mh, n_field.member_of)
             else:
-                assert n_prefix.typ is n_field.member_of
+                n_prefix.ensure_type(mh, n_field.member_of)
 
     def dump(self, indent=0):  # pragma: no cover
         # lobster-exclude: Debugging feature
