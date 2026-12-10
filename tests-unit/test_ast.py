@@ -35,10 +35,10 @@ class TestFieldAccessTypeValidation(unittest.TestCase):
         self.other_pair = ast.Tuple_Type("OtherPair", None, self.location, package)
         integer = ast.Builtin_Integer()
         self.record_field = ast.Composite_Component(
-            "field", None, self.location, self.parent, integer, False
+            "field", None, self.location, self.parent, integer
         )
         self.tuple_field = ast.Composite_Component(
-            "field", None, self.location, self.pair, integer, False
+            "field", None, self.location, self.pair, integer
         )
 
     def test_ensure_is_subclass_accepts_same_type_and_descendants(self):
