@@ -510,6 +510,39 @@ class MD_Lexer(TRLC_Lexer):
                 return
         self._emit_value(raw_value, location)
 
+    def _emit_field_assignment(self, name, name_loc, value_loc, text, record_type_ast):
+        """Emit ``IDENTIFIER ASSIGN value`` for one field, or nothing at all
+        when *text* is blank and the field's declared type has no empty
+        literal.
+
+        A blank ``###``/table field body is ambiguous for most types --
+        there is no such thing as an empty ``Integer``, ``Tuple``, enum
+        literal, etc. -- so it is treated as "value not provided" and the
+        assignment is skipped entirely. This lets the parser fall back to
+        the component's default value, or report its own clear "required
+        component is not defined" error for a missing mandatory field,
+        instead of a confusing type-mismatch error from an empty string
+        being lexed in its place.
+
+        This does not apply to String fields (an empty string is a valid
+        value) or array fields (an empty array may be valid, handled
+        separately in :meth:`_emit_field_value`); for those, and whenever
+        the field's type is not yet known, the assignment is always
+        emitted.
+        """
+        field_type = self._get_field_type(record_type_ast, name)
+        if (
+            not text.strip()
+            and field_type is not None
+            and not isinstance(
+                field_type, (trlc_ast.Builtin_String, trlc_ast.Array_Type)
+            )
+        ):
+            return
+        self._emit(name_loc, "IDENTIFIER", name)
+        self._emit(name_loc, "ASSIGN")
+        self._emit_field_value(text, value_loc, record_type_ast, name)
+
     # ------------------------------------------------------------------ #
     # Internal helpers                                                     #
     # ------------------------------------------------------------------ #
@@ -1710,10 +1743,12 @@ class MD_Lexer(TRLC_Lexer):
 
             if in_record:
                 # Record already open – emit directly inside the block.
-                self._emit(str_field_loc, "IDENTIFIER", str_field_name)
-                self._emit(str_field_loc, "ASSIGN")
-                self._emit_field_value(
-                    text, value_loc, current_record_type_ast, str_field_name
+                self._emit_field_assignment(
+                    str_field_name,
+                    str_field_loc,
+                    value_loc,
+                    text,
+                    current_record_type_ast,
                 )
             else:
                 # "type" row not yet seen – buffer until the record opens.
@@ -1975,10 +2010,8 @@ class MD_Lexer(TRLC_Lexer):
                     # Flush any properties that arrived before "type"
                     for bkey, bval, bline in pending_props:
                         bloc = self._loc(bline)
-                        self._emit(bloc, "IDENTIFIER", bkey)
-                        self._emit(bloc, "ASSIGN")
-                        self._emit_field_value(
-                            bval, bloc, current_record_type_ast, bkey
+                        self._emit_field_assignment(
+                            bkey, bloc, bloc, bval, current_record_type_ast
                         )
                     pending_props = []
 
@@ -1992,17 +2025,15 @@ class MD_Lexer(TRLC_Lexer):
                         _fis_array,
                         _fis_bracket,
                     ) in pending_string_fields:
-                        self._emit(floc, "IDENTIFIER", fname)
-                        self._emit(floc, "ASSIGN")
-                        self._emit_field_value(
-                            ftext, floc, current_record_type_ast, fname
+                        self._emit_field_assignment(
+                            fname, floc, floc, ftext, current_record_type_ast
                         )
                     pending_string_fields.clear()
 
                 elif record_type_found:
-                    self._emit(loc, "IDENTIFIER", key)
-                    self._emit(loc, "ASSIGN")
-                    self._emit_field_value(value, loc, current_record_type_ast, key)
+                    self._emit_field_assignment(
+                        key, loc, loc, value, current_record_type_ast
+                    )
 
                 else:
                     # Buffer: "type" has not appeared yet

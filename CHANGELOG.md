@@ -28,6 +28,10 @@ generated in the following situations:
 
 ### 4.0.1-dev
 
+* [TRLC] Fixed a bug where a blank `.trlc.md` field for an optional
+  component (for example a tuple) raised a spurious error instead of
+  being treated as not provided.
+
 * [BAZEL] Load `py_test`, `py_library`, and `py_binary` from
   `@rules_python//python:defs.bzl` instead of relying on `native.py_test` or
   built-in rule autoloading, so TRLC works with Bazel 9 out of the box.

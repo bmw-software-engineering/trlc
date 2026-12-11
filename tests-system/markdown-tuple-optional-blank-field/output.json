@@ -1,0 +1,8 @@
+{
+  "REQ_1": {
+    "description": "An optional tuple-typed field left blank must be treated as absent,\nnot as an invalid value, whether it arrives as a table row buffered\nbefore \"type\" is seen (pos) or as a \"###\" heading after the record\nis already open (vel).",
+    "pos": null,
+    "vel": null
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

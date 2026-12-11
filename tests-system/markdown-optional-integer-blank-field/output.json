@@ -1,0 +1,7 @@
+{
+  "REQ_1": {
+    "count": null,
+    "description": "A blank optional non-tuple scalar field (e.g. an optional Integer) must\nalso be treated as absent, since the bug was not tuple-specific."
+  }
+}
+Processed 1 model and 1 requirement file and found no issues
