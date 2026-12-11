@@ -1,5 +1,11 @@
+type MyType {
+     ^^^^^^ unicode/bar.rsl:8: issue: record type MyType has a non-optional self-reference [non_optional_recursion]
+          | Component link requires a non-optional reference to MyType.
+          | Without an optional reference or an array with lower bound 0,
+          | instances of MyType can only be created with circular references.
+          | Consider marking link as optional (or using = null).
 bar.MyType Übergrößenträger {
            ^ unicode/instances.trlc:4: error: unexpected character 'Ü'
 bar.MyType Übergrößenträger {
                  ^ unicode/instances.trlc:4: error: unexpected character 'ö'
-Processed 1 model and 1 requirement file and found 2 errors
+Processed 1 model and 1 requirement file and found 1 warning and 2 errors

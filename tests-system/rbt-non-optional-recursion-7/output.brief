@@ -1,0 +1,2 @@
+rbt-non-optional-recursion-7/pkg_b.rsl:4:6: trlc issue: non-optional mutual recursion between PkgB.Node and PkgA.Base [non_optional_recursion]
+Processed 2 models and 0 requirement files and found 1 warning

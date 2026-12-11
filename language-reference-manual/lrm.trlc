@@ -1063,6 +1063,20 @@ section "Type declarations" {
       '''
     }
 
+    Recommendation Non_Optional_Recursion {
+      text = '''
+      It is recommended to emit a warning when a record type has a
+      non-optional self-reference, or participates in a mutual
+      recursion cycle where every link is non-optional *(including
+      links through non-empty arrays, tuples, unions whose
+      alternatives are all recursive, or abstract types without a
+      non-recursive concrete extension)*. Without at least one
+      optional component *(or `= null` default)* or an array with
+      lower bound `0`, instances of such record types can only be
+      created with circular references.
+      '''
+    }
+
     Example Record_Examples {
       hidden_rsl = '''
       package Example

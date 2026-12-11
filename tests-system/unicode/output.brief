@@ -1,3 +1,4 @@
+unicode/bar.rsl:8:6: trlc issue: record type MyType has a non-optional self-reference [non_optional_recursion]
 unicode/instances.trlc:4:16: trlc error: unexpected character 'Ü'
 unicode/instances.trlc:4:22: trlc error: unexpected character 'ö'
-Processed 1 model and 1 requirement file and found 2 errors
+Processed 1 model and 1 requirement file and found 1 warning and 2 errors

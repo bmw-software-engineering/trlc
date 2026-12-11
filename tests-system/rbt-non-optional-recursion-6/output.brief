@@ -1,0 +1,9 @@
+rbt-non-optional-recursion-6/inheritance.rsl:66:15: trlc issue: abstract type AbstractSelf does not have any extensions [abstract_leaf_types]
+rbt-non-optional-recursion-6/inheritance.rsl:57:15: trlc issue: abstract type UnusedBase does not have any extensions [abstract_leaf_types]
+rbt-non-optional-recursion-6/inheritance.rsl:30:6: trlc issue: non-optional mutual recursion between OnlyLoop and OnlyLoopBase [non_optional_recursion]
+rbt-non-optional-recursion-6/inheritance.rsl:39:6: trlc issue: non-optional mutual recursion between LoopSubA, AllLoopBase, and LoopSubB [non_optional_recursion]
+rbt-non-optional-recursion-6/inheritance.rsl:52:6: trlc issue: record type ChildOfParent has a non-optional self-reference [non_optional_recursion]
+rbt-non-optional-recursion-6/inheritance.rsl:66:15: trlc issue: record type AbstractSelf has a non-optional self-reference [non_optional_recursion]
+rbt-non-optional-recursion-6/inheritance.rsl:75:6: trlc issue: non-optional mutual recursion between ConcreteA, AbsA, and MutualB [non_optional_recursion]
+rbt-non-optional-recursion-6/inheritance.rsl:84:6: trlc issue: record type Cyclic has a non-optional self-reference [non_optional_recursion]
+Processed 1 model and 0 requirement files and found 8 warnings

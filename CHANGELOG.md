@@ -41,6 +41,10 @@ generated in the following situations:
 
 ### 4.0.0
 
+* [LRM, TRLC] Added the `non_optional_recursion` linter check to warn when
+  record types form a self-reference or mutual recursion cycle without an
+  optional link.
+
 * [TRLC] Removed the `--no-lint` option. Lint checks are always enabled.
 
 * [LRM, TRLC] The LRM now defines the option to provide default values for

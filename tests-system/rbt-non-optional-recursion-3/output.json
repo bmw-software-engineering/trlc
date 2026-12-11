@@ -1,0 +1,15 @@
+type NonEmptySelf {
+     ^^^^^^^^^^^^ rbt-non-optional-recursion-3/arrays.rsl:4: issue: record type NonEmptySelf has a non-optional self-reference [non_optional_recursion]
+                | Component refs requires a non-optional reference to NonEmptySelf.
+                | Without an optional reference or an array with lower bound 0,
+                | instances of NonEmptySelf can only be created with circular references.
+                | Consider marking refs as optional (or using = null).
+type PairA {
+     ^^^^^ rbt-non-optional-recursion-3/arrays.rsl:9: issue: non-optional mutual recursion between PairA and PairB [non_optional_recursion]
+         | Cycle: PairA.bs -> PairB.as -> PairA
+         | PairB is declared at arrays.rsl:13.
+         | Without an optional reference or an array with lower bound 0,
+         | instances of these types can only be created with circular references.
+         | Consider marking at least one component in the cycle as optional (or using = null).
+{}
+Processed 1 model and 0 requirement files and found 2 warnings
