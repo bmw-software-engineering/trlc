@@ -32,6 +32,13 @@ generated in the following situations:
   `@rules_python//python:defs.bzl` instead of relying on `native.py_test` or
   built-in rule autoloading, so TRLC works with Bazel 9 out of the box.
 
+* [TRLC] Fix `expected expression of type X, got Y instead` when accessing a
+  component inherited from a parent record through a reference to an
+  extension of that record. For example `ref.level`, where `level` is
+  declared in `Base` and `ref` references a `Leaf` that extends `Base`
+  (directly or transitively).
+
+
 ### 4.0.0
 
 * [TRLC] Removed the `--no-lint` option. Lint checks are always enabled.
@@ -76,6 +83,7 @@ generated in the following situations:
 * [TRLC] Ignore </br> tags at the end of import statements in `trlc.md` files.
 
 * [TRLC] Dropped support for sections in `trlc.md` files.
+
 
 ### 3.1.1
 
