@@ -41,6 +41,8 @@ generated in the following situations:
 
 ### 4.0.0
 
+* [TRLC] Omit frozen components from lint counter-examples.
+
 * [TRLC] Removed the `--no-lint` option. Lint checks are always enabled.
 
 * [LRM, TRLC] The LRM now defines the option to provide default values for
