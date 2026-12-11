@@ -1,0 +1,44 @@
+package forward_references
+import requirements
+
+requirements.Software_Requirement Record_Types_May_Be_Forward_Referenced {
+  description = '''
+    In an RSL file, a record component may use a record type declared later in
+    the same file, including when the two record types refer to one another.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Types_May_Be_Forward_Referenced {
+  description = '''
+    In an RSL file, a record component may use a tuple type declared later in
+    the same file.
+  '''
+}
+
+requirements.Software_Requirement Union_Members_May_Be_Forward_Referenced {
+  description = '''
+    In an RSL file, a union may include a record type declared later in the
+    same file as one of its members.
+  '''
+}
+
+requirements.Software_Requirement Union_Members_Must_Be_Record_Types {
+  description = '''
+    In an RSL file, a union member that names an enumeration declared later in
+    the same file is invalid and SHALL be rejected.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Fields_Cannot_Forward_Reference_Enumerations {
+  description = '''
+    In an RSL file, a tuple field may not use an enumeration declared later in
+    the same file as its type.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Types_Cannot_Reference_Tuples_Cyclically {
+  description = '''
+    Tuple fields may not form a direct or indirect cycle between tuple types
+    declared in the same RSL file.
+  '''
+}

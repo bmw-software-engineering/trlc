@@ -4,5 +4,6 @@ bigtree
 # Development tools
 pycodestyle>=2.12
 sphinx>=7.0
+jinja2>=3.1
 build>=1.2.0
 pylint>=3,<4.0
