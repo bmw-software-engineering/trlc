@@ -41,7 +41,8 @@ section "Lexing" {
 
   section "Encoding" {
     Text File_Encoding {
-      text = '''All input files are encoded in UTF-8. Passing a file with a
+      text = '''All input files are encoded in UTF-8. A leading UTF-8
+            byte order mark is supported. Passing a file with a
                 different encoding to TRLC results in
                 undefined behaviour.'''
     }

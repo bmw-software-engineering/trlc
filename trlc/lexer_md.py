@@ -288,7 +288,7 @@ class MD_Lexer(TRLC_Lexer):
         self.file_name = file_name
 
         if file_content is None:
-            with open(file_name, "r", encoding="UTF-8") as fd:
+            with open(file_name, "r", encoding="utf-8-sig") as fd:
                 content = fd.read()
         else:
             assert isinstance(file_content, str)
