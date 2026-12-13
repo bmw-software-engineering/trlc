@@ -1,5 +1,8 @@
 -r requirements_ci.txt
 bigtree
+bmw-lobster-core
+bmw-lobster-tool-python
+bmw-lobster-tool-trlc
 
 # Development tools
 pycodestyle>=2.12
