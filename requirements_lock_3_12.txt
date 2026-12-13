@@ -4,9 +4,9 @@
 #
 #    bazel run //:requirements_3_12.update
 #
-bigtree==0.17.0 \
-    --hash=sha256:5aa096ac6fddad9db0d38c8710242351fffe97463a1b3f00acbd32f815d61d4d \
-    --hash=sha256:b906913b47b2462bfb1fa16f492ecd00c2a6bc1eb16a6e75092affec77c251f1
+bigtree==1.5.3 \
+    --hash=sha256:47879c5d80f4e0d50f2c8818d3b80fc58af24b5372608223aac25e5580ac0ed8 \
+    --hash=sha256:81169329ec92dfab7d8df9d61d85d8dea8b8512fbf073fbc95badc21eadcd14f
     # via -r requirements.txt
 cvc5==1.4.2 \
     --hash=sha256:023eafc4ca98b289b08e7471c90f2c5dc9889a9c59ac52fb41fd862c86cb73cb \
