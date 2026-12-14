@@ -28,6 +28,10 @@ generated in the following situations:
 
 ### 4.0.1-dev
 
+* [TRLC] Fixed a bug where a blank `.trlc.md` field for an optional
+  component (for example a tuple) raised a spurious error instead of
+  being treated as not provided.
+
 * [LRM, TRLC] TRLC supports UTF-8 byte order marks (BOMs) in RSL, TRLC, and
   Markdown source files.
 
