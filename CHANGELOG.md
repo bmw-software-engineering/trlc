@@ -32,6 +32,9 @@ generated in the following situations:
   component (for example a tuple) raised a spurious error instead of
   being treated as not provided.
 
+* [LRM, TRLC] TRLC supports UTF-8 byte order marks (BOMs) in RSL, TRLC, and
+  Markdown source files.
+
 * [BAZEL] Load `py_test`, `py_library`, and `py_binary` from
   `@rules_python//python:defs.bzl` instead of relying on `native.py_test` or
   built-in rule autoloading, so TRLC works with Bazel 9 out of the box.
