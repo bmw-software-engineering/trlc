@@ -557,7 +557,7 @@ class MD_Lexer(TRLC_Lexer):
         """Return a location that renders a caret line, like TRLC Source_Reference."""
         return MD_Source_Reference(self.file_name, line_no, col_no, source_line)
 
-    def _emit(self, location, kind, value=None):
+    def _emit(self, location, kind, value=None, recovery_array_size=None):
         if kind == "STRING" and not hasattr(location, "text"):
             location = MD_Location(
                 file_name=location.file_name,
@@ -566,7 +566,9 @@ class MD_Lexer(TRLC_Lexer):
                 token_text=value,
                 mh=self.mh,
             )
-        self._md_tokens.append(Token(location, kind, value))
+        self._md_tokens.append(
+            Token(location, kind, value, recovery_array_size=recovery_array_size)
+        )
 
     @staticmethod
     def _heading_to_identifier(text):
@@ -1163,7 +1165,13 @@ class MD_Lexer(TRLC_Lexer):
             fatal=False,
         )
         self._emit(location, "S_BRA")
-        self._emit(location, "S_KET")
+        self._emit(
+            location,
+            "S_KET",
+            recovery_array_size=len(parts)
+            if integer_tuple_bounds is not None
+            else None,
+        )
 
     # ------------------------------------------------------------------ #
     # Plain (non-tuple) array helpers                                      #

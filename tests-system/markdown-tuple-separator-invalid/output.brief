@@ -3,9 +3,6 @@ markdown-tuple-separator-invalid/requirements.trlc.md:13:1: trlc error: invalid 
 markdown-tuple-separator-invalid/requirements.trlc.md:19:1: trlc error: invalid entry '1 @' in integer tuple array field 'details'
 markdown-tuple-separator-invalid/requirements.trlc.md:25:1: trlc error: invalid entry '0x1__2' in integer tuple array field 'numeric'
 markdown-tuple-separator-invalid/requirements.trlc.md:31:1: trlc error: invalid entry '1' in integer tuple array field 'pairs'
-markdown-tuple-separator-invalid/requirements.trlc.md:7:1: trlc error: this array requires at least 1 elements (only 0 provided)
-markdown-tuple-separator-invalid/requirements.trlc.md:13:1: trlc error: this array requires at least 1 elements (only 0 provided)
-markdown-tuple-separator-invalid/requirements.trlc.md:19:1: trlc error: this array requires at least 1 elements (only 0 provided)
-markdown-tuple-separator-invalid/requirements.trlc.md:25:1: trlc error: this array requires at least 1 elements (only 0 provided)
-markdown-tuple-separator-invalid/requirements.trlc.md:31:1: trlc error: this array requires at least 1 elements (only 0 provided)
-Processed 1 model and 1 requirement file and found 10 errors
+markdown-tuple-separator-invalid/requirements.trlc.md:37:1: trlc error: invalid entry '0x1__2' in integer tuple array field 'many'
+markdown-tuple-separator-invalid/requirements.trlc.md:37:1: trlc error: this array requires at least 2 elements (only 1 provided)
+Processed 1 model and 1 requirement file and found 7 errors

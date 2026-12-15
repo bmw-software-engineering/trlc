@@ -154,7 +154,9 @@ class Token(Token_Base):
         "STRING": "string literal",
     }
 
-    def __init__(self, location, kind, value=None, ast_link=None):
+    def __init__(
+        self, location, kind, value=None, ast_link=None, recovery_array_size=None
+    ):
         assert kind in Token.KIND
         if kind in ("COMMENT", "IDENTIFIER", "KEYWORD", "OPERATOR", "STRING"):
             assert isinstance(value, str)
@@ -166,6 +168,8 @@ class Token(Token_Base):
             assert value is None
         super().__init__(location, kind, value)
         self.ast_link = ast_link
+        # A synthetic closing bracket may represent rejected array entries.
+        self.recovery_array_size = recovery_array_size
 
     def __repr__(self):
         if self.value is None:

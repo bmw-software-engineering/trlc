@@ -29,3 +29,9 @@
 |----------|-------|
 | type | Requirement |
 | pairs | 1 |
+
+## too_few_entries
+| Property | Value |
+|----------|-------|
+| type | Requirement |
+| many | 0x1__2 |
