@@ -1,0 +1,194 @@
+package trlc_req
+import requirements
+
+requirements.Software_Requirement Symbol_Table_Registers_Builtin_Token {
+  description = '''
+    The method Symbol_Table.create_global_table SHALL register an instance of the
+    class Builtin_Token under the name "Token" in the global symbol table,
+    so that the type is visible in every package without an import.
+
+    The class Builtin_Token SHALL be a subclass of Builtin_String.
+  '''
+}
+
+requirements.Software_Requirement Builtin_Token_Is_Valid_String_Operand {
+  description = '''
+    The type checks of the expression classes in ast.py (Name_Reference,
+    Binary_Expression, Unary_Expression and Function_Call) SHALL accept a
+    Builtin_Token operand wherever a Builtin_String operand is accepted.
+
+    This includes the builtin functions len, startswith, endswith and matches, the
+    operators "==" and "!=", the substring test "in" and "not in", and the
+    concatenation operator "+".
+  '''
+}
+
+requirements.Software_Requirement Token_Concatenation_Result_Is_String {
+  description = '''
+    The method Binary_Expression.evaluate SHALL return a String_Literal of type
+    Builtin_String,
+    IF the operator is "+" and both operands are of type Builtin_Token.
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Token_Unquoted {
+  description = '''
+    The method Parser.parse_value SHALL read the next characters up to, but not
+    including, the first whitespace character, comma, quote or bracket character
+    ("(", ")", "[", "]", "{", "}") from the input as the value of the String_Literal,
+    IF the expected type is Builtin_Token.
+
+    The method SHALL NOT interpret the characters as keyword, identifier, integer,
+    decimal or string.
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Token_Quoted_Raises {
+  description = '''
+    The method Parser.parse_value SHALL call Message_Handler.error, identifying the
+    location of the quoted text,
+    IF the expected type is Builtin_Token and the next character is a double or
+    single quote.
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Token_Comment_Terminates {
+  description = '''
+    The method Parser.parse_value SHALL end a token value
+    IF the character sequence "//" or "/*" is encountered,
+    and SHALL continue processing the input at that sequence as a comment.
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Token_Null_Raises {
+  description = '''
+    The method Parser.parse_value SHALL call Message_Handler.error, identifying the
+    location of the value,
+    IF the expected type is Builtin_Token and the token text equals "null".
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Token_Empty_Raises {
+  description = '''
+    The method Parser.parse_value SHALL call Message_Handler.error, identifying the
+    location where the value is expected,
+    IF the expected type is Builtin_Token and the next character is a whitespace
+    character, comma, closing bracket or the end of the file.
+  '''
+}
+
+requirements.Software_Requirement Parse_Record_Component_Token_Array {
+  description = '''
+    The method Parser.parse_value SHALL create an Array_Aggregate with one
+    String_Literal of type Builtin_Token per comma-separated token,
+    IF the expected type is an Array_Type with the element type Builtin_Token.
+
+    The declared lower and upper bounds SHALL be checked in the same way as for any
+    other array.
+  '''
+}
+
+requirements.Software_Requirement Parse_Record_Component_Token_Default {
+  description = '''
+    The method Parser.parse_record_component SHALL accept an unquoted token as the
+    default value of a component of type Builtin_Token, and the record object
+    SHALL assign that value to the component,
+    IF the component is omitted in a record object declaration.
+  '''
+}
+
+requirements.Software_Requirement Parse_Tuple_Field_Token_Raises {
+  description = '''
+    The method Parser.parse_tuple_field SHALL call Message_Handler.error, identifying
+    the location of the type name,
+    IF the field type is Builtin_Token.
+  '''
+}
+
+requirements.Software_Requirement Parse_Union_Type_Accepts_Token {
+  description = '''
+    The method Parser.parse_union_type SHALL accept the name "Token" as a member of
+    the union and SHALL add the Builtin_Token instance to the member types of the
+    created Union_Type.
+  '''
+}
+
+requirements.Software_Requirement Parse_Union_Type_Token_Ambiguity_Raises {
+  description = '''
+    The method Parser.parse_union_type SHALL call Message_Handler.error, identifying
+    the location of the conflicting member,
+    IF the union contains Builtin_Token together with a Record_Type or with a
+    Tuple_Type that has separators.
+  '''
+}
+
+requirements.Software_Requirement Parse_Value_Union_Token_Selected {
+  description = '''
+    The method Parser.parse_value SHALL parse the value as a token and SHALL
+    select Builtin_Token as the type of the resulting String_Literal,
+    IF the expected type is a Union_Type with Builtin_Token as a member and the
+    next character is not an opening bracket.
+  '''
+}
+
+requirements.Software_Requirement Token_Value_Verified_Like_String {
+  description = '''
+    The methods in vcg.py that handle Builtin_String SHALL handle Builtin_Token
+    in the same way.
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Scalar_Token {
+  description = '''
+    The class MD_Lexer SHALL create a String_Literal of type Builtin_Token from the
+    stripped text of a property table value cell or a single-line field block,
+    IF the declared type of the field is Builtin_Token.
+
+    The text SHALL NOT be required to be quoted.
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Token_Whitespace_Raises {
+  description = '''
+    The class MD_Lexer SHALL call Message_Handler.error, identifying the field name
+    and the location of the value,
+    IF the declared type of the field is Builtin_Token and the value contains
+    whitespace, a comma, or spans several lines.
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Token_Quoted_Raises {
+  description = '''
+    The class MD_Lexer SHALL call Message_Handler.error, identifying the field name
+    and the location of the value,
+    IF the declared type of the field is Builtin_Token and the value starts or ends
+    with a double or single quote.
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Token_Null_Raises {
+  description = '''
+    The class MD_Lexer SHALL call Message_Handler.error, identifying the field name
+    and the location of the value,
+    IF the declared type of the field is Builtin_Token and the value equals "null".
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Token_Array {
+  description = '''
+    The class MD_Lexer SHALL split the value of a field with the declared type
+    Array_Type of Builtin_Token at commas, newlines and "<br>" tags, and SHALL
+    create one String_Literal of type Builtin_Token per entry.
+
+    It SHALL call Message_Handler.error, identifying the invalid entry,
+    IF an entry contains whitespace or quotes.
+  '''
+}
+
+requirements.Software_Requirement Md_Lexer_Union_Token {
+  description = '''
+    The class MD_Lexer SHALL create a String_Literal of type Builtin_Token,
+    IF the declared type of the field is a Union_Type with Builtin_Token as a member
+    and the value is a single-line unquoted text that contains no whitespace.
+  '''
+}
