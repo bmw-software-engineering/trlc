@@ -1,0 +1,15 @@
+package MdTokenTest
+
+tuple Pair {
+  a Integer
+  b Integer
+}
+
+type Requirement {
+  description String
+  ref         Token
+  tags        Token [1 .. *]
+  maybe       optional Token
+  either      optional [Token, Pair]
+  blank       optional Token
+}

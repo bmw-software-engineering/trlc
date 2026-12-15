@@ -1,0 +1,26 @@
+package Token_Test
+
+type Item {
+  id    Token
+  name  String
+  other Token
+  ids   Token [1 .. *]
+}
+
+checks Item {
+  len(id) == 7, "id must have 7 characters", id
+  startswith(id, "REQ"), "id must start with REQ", id
+  endswith(id, "1"), "id must end with 1", id
+  matches(id, "^REQ-[0-9]+$"), "id has an invalid format", id
+  "EQ" in id, "id must contain EQ", id
+  id + other == "REQ-001-x", "concatenation", id
+  id + name == "REQ-001a b", "concatenation with a string", id
+  name + id == "a bREQ-001", "concatenation with a string first", id
+  id != other, "id and other must differ", id
+  id == "REQ-001", "token equals string", id
+  name != id, "string and token must differ", id
+  "REQ-001" in ids, "string in token array", id
+  id in ids, "token in token array", id
+  oneof(id == "REQ-001", other == "x"), "oneof", id
+  (forall i in ids => len(i) > 0), "forall", id
+}

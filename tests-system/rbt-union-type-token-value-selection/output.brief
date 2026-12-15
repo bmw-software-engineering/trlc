@@ -1,0 +1,3 @@
+rbt-union-type-token-value-selection/token.rsl:15:9: trlc issue: field a exists only in 1 of 2 members of union type [Token, Pair]; accessing it on other members returns null [union_partial_field_access]
+rbt-union-type-token-value-selection/token.trlc:13:11: trlc error: a string is not a valid token
+Processed 1 model and 1 requirement file and found 1 warning and 1 error

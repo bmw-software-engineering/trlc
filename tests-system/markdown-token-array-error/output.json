@@ -1,0 +1,17 @@
+markdown-token-array-error/req.trlc.md:8:1: error: invalid entry '"beta"' in array field 'tags'
+| Expected a value of type 'Token', separated by commas or newlines, e.g. 'foo, bar'.
+markdown-token-array-error/req.trlc.md:15:1: error: invalid entry 'be ta' in array field 'tags'
+| Expected a value of type 'Token', separated by commas or newlines, e.g. 'foo, bar'.
+{
+  "Entry_with_whitespace": {
+    "tags": [
+      "potato"
+    ]
+  },
+  "Quoted_entry": {
+    "tags": [
+      "potato"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found 2 errors

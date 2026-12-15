@@ -93,7 +93,16 @@ class Value:
         self.typ = typ
 
     def __eq__(self, other):
-        return self.typ == other.typ and self.value == other.value
+        # lobster-trace: LRM.Token_String_Equivalence
+        if self.value != other.value:
+            return False
+        if self.typ == other.typ:
+            return True
+        # A token and a string with the same value are equal
+        return all(
+            isinstance(t, Builtin_String) and not isinstance(t, Builtin_Markup_String)
+            for t in (self.typ, other.typ)
+        )
 
     def __repr__(self):  # pragma: no cover
         return "Value(%s)" % self.value
@@ -856,7 +865,7 @@ class String_Literal(Literal):
 
     def __init__(self, token, typ):
         assert isinstance(token, Token)
-        assert token.kind == "STRING"
+        assert token.kind == ("TOKEN" if isinstance(typ, Builtin_Token) else "STRING")
         assert isinstance(typ, Builtin_String)
         super().__init__(token.location, typ)
 
@@ -1586,7 +1595,13 @@ class Binary_Expression(Expression):
                             "type mismatch: %s and %s do not match"
                             % (self.n_lhs.typ.name, self.n_rhs.typ.name),
                         )
-            elif self.n_lhs.typ != self.n_rhs.typ:
+            elif self.n_lhs.typ != self.n_rhs.typ and not (
+                # A token and a string with the same value are equal
+                isinstance(self.n_lhs.typ, Builtin_String)
+                and isinstance(self.n_rhs.typ, Builtin_String)
+                and not isinstance(self.n_lhs.typ, Builtin_Markup_String)
+                and not isinstance(self.n_rhs.typ, Builtin_Markup_String)
+            ):
                 # Otherwise we can compare anything, as long as the
                 # types match
                 mh.error(
@@ -1615,7 +1630,10 @@ class Binary_Expression(Expression):
 
         elif operator == Binary_Operator.ARRAY_CONTAINS:
             self.n_rhs.ensure_type(mh, Array_Type)
-            self.n_lhs.ensure_type(mh, self.n_rhs.typ.element_type.__class__)
+            if isinstance(self.n_rhs.typ.element_type, Builtin_Token):
+                self.n_lhs.ensure_type(mh, Builtin_String)
+            else:
+                self.n_lhs.ensure_type(mh, self.n_rhs.typ.element_type.__class__)
 
         elif operator == Binary_Operator.PLUS:
             if isinstance(self.n_lhs.typ, Builtin_Numeric_Type):
@@ -2013,6 +2031,10 @@ class Field_Access_Expression(Expression):
         if v_prefix is None:
             # lobster-trace: LRM.Dereference
             mh.error(self.n_prefix.location, "null dereference")
+
+        if isinstance(v_prefix, str):
+            # The prefix is the Token member of a union, which has no fields
+            return Value(self.location, None, None)
 
         # lobster-trace: LRM.Union_Type_Partial_Field_Access
         # lobster-trace: LRM.Union_Type_Partial_Field_Null
@@ -2756,15 +2778,18 @@ class Union_Type(Type):
       parent [Systemrequirement, Codebeamerrequirement]
              ^
 
-    :attribute types: the allowed record and tuple types
-    :type: list[Record_Type | Tuple_Type]
+    :attribute types: the allowed record and tuple types, and optionally
+                      the builtin Token type
+    :type: list[Record_Type | Tuple_Type | Builtin_Token]
 
     """
 
     def __init__(self, location, types):
         assert isinstance(types, list)
         assert len(types) >= 1
-        assert all(isinstance(t, (Record_Type, Tuple_Type)) for t in types)
+        assert all(
+            isinstance(t, (Record_Type, Tuple_Type, Builtin_Token)) for t in types
+        )
         name = "[%s]" % ", ".join(t.name for t in types)
         super().__init__(name, location)
         self.types = types
@@ -2786,12 +2811,16 @@ class Union_Type(Type):
         """Return the tuple types that are members of this union."""
         return [t for t in self.types if isinstance(t, Tuple_Type)]
 
+    def has_token_member(self):
+        """Return whether the builtin type Token is a member of this union."""
+        return any(isinstance(t, Builtin_Token) for t in self.types)
+
     def members(self):
         """Return all valid record and tuple alternatives."""
         return [t for t in self.types if isinstance(t, (Record_Type, Tuple_Type))]
 
     def ensure_supported_members(self):
-        """Abort the current construct if a member is not a record or tuple.
+        """Abort the current construct if a member is not a record, tuple or Token.
 
         Such a member is a forward-declared stub that turned out to be
         an enumeration or another unsupported type. The parser already printed an error
@@ -2800,12 +2829,12 @@ class Union_Type(Type):
         :raises TRLC_Error: if any member is unsupported
         """
         for t in self.types:
-            if not isinstance(t, (Record_Type, Tuple_Type)):
+            if not isinstance(t, (Record_Type, Tuple_Type, Builtin_Token)):
                 raise TRLC_Error(
                     self.location,
                     Kind.SYS_ERROR,
-                    f"{t.__class__.__name__} {t.name} is not a Record_Type "
-                    "or Tuple_Type",
+                    f"{t.__class__.__name__} {t.name} is not a Record_Type, "
+                    "Tuple_Type or Token",
                 )
 
     def get_field_map(self):
@@ -2825,7 +2854,10 @@ class Union_Type(Type):
         if self._field_map is not None:
             return self._field_map
 
+        # A token has no fields, so it counts as a member in which no
+        # field exists.
         members = self.members()
+        total = len(members) + (1 if self.has_token_member() else 0)
         field_map = {}
         for member_type in members:
             seen_in_type = set()
@@ -2838,7 +2870,7 @@ class Union_Type(Type):
                         "component": comp,
                         "n_typ": comp.n_typ,
                         "count": 1,
-                        "total": len(members),
+                        "total": total,
                         "optional_in_any": comp.optional,
                     }
                 else:
@@ -2957,6 +2989,27 @@ class Builtin_String(Builtin_Type):
     def get_example_value(self):
         # lobster-exclude: utility method
         return '"potato"'
+
+
+class Builtin_Token(Builtin_String):
+    # lobster-trace: LRM.Builtin_Types
+    # lobster-trace: LRM.Tokens
+    """Builtin type for an unquoted word without whitespace or commas.
+
+    A token behaves like a string in checks and expressions.
+    """
+
+    def __init__(self):
+        super().__init__()
+        self.name = "Token"
+
+    def fully_qualified_name(self):
+        # lobster-exclude: utility method
+        return self.name
+
+    def get_example_value(self):
+        # lobster-exclude: utility method
+        return "potato"
 
 
 class Builtin_Markup_String(Builtin_String):
@@ -4061,6 +4114,7 @@ class Symbol_Table:
         stab.register(mh, Builtin_Boolean())
         stab.register(mh, Builtin_String())
         stab.register(mh, Builtin_Markup_String())
+        stab.register(mh, Builtin_Token())
         stab.register(mh, Builtin_Function("len", 1))
         stab.register(mh, Builtin_Function("startswith", 2))
         stab.register(mh, Builtin_Function("endswith", 2))

@@ -1,0 +1,14 @@
+package Token_Test
+
+Holder As_Token {
+  value  = REQ-1
+  values = [x-y, (1, 2), 3?, (4, 5)]
+}
+
+Holder As_Tuple {
+  value = (1, 2)
+}
+
+Holder Quoted {
+  value = "REQ-1"
+}

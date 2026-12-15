@@ -1,0 +1,11 @@
+package Token_Test
+
+tuple Pair {
+  a Integer
+  b Integer
+}
+
+tuple Wrapper {
+  a Integer
+  b [Token, Pair]
+}

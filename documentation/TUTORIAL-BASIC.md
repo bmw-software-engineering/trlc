@@ -41,9 +41,10 @@ Don't worry about the `package Example` yet, this is explained much
 later in the [Packages](TUTORIAL-PACKAGE.md) tutorial.
 
 Attributes have types, and the TRLC language provide a bunch of basic
-built-in types: `Boolean`, `Integer`, `Decimal`, `String` and
-[`Markup_String`](TUTORIAL-ADVANCED.md); and a way to create
-user-defined enumeration types.
+built-in types: `Boolean`, `Integer`, `Decimal`, `String`,
+[`Markup_String`](TUTORIAL-ADVANCED.md) and
+[`Token`](TUTORIAL-ADVANCED.md); and a way to create user-defined
+enumeration types.
 
 We can then start to define requirements for our software project in a
 `car.trlc` file:

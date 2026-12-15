@@ -1,0 +1,5 @@
+package MdTokenErrorTest
+
+type Requirement {
+  ref Token
+}

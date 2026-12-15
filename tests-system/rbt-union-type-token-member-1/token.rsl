@@ -1,0 +1,9 @@
+package Token_Test
+
+type Item {
+  id Token
+}
+
+type Holder {
+  ref [Item, Token]
+}
