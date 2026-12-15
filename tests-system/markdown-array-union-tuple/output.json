@@ -1,0 +1,23 @@
+markdown-array-union-tuple/req.trlc.md:23:1: error: invalid entry 'not_valid@@@' in array field 'targets'
+| Expected a value of type '[Item, Item_Version]', separated by commas or newlines, e.g. 'item_a, item_b'.
+markdown-array-union-tuple/req.trlc.md:23:1: error: this array requires at least 1 elements (only 0 provided)
+{
+  "REQ_MIXED_ARRAY": {
+    "description": "An array containing both a record reference and a tuple value",
+    "targets": [
+      "MdUnionTupleTest.existing",
+      {
+        "item": 123,
+        "version": 1
+      }
+    ]
+  },
+  "REQ_MIXED_ARRAY_INVALID": {
+    "description": "An entry that matches neither the record reference nor the tuple shape",
+    "targets": []
+  },
+  "existing": {
+    "description": "existing item"
+  }
+}
+Processed 1 model and 2 requirement files and found 2 errors

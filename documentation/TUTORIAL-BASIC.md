@@ -97,7 +97,7 @@ anything when running the program, but used by other tools e.g. pydoc.
 
 ## Using the tools
 
-The TRLC tools are useful to check if the requiremens are well
+The TRLC tools are useful to check if the requirements are well
 formed. So far they are, but lets add another requirement:
 
 ```
@@ -168,6 +168,6 @@ type Critical_Requirement extends Requirement {
 }
 ```
 
-Note that this is _not_ a default: it is permenently set in stone. If
+Note that this is _not_ a default: it is permanently set in stone. If
 you ever attempt to set `critical` in a `Critical_Requirement` then
 you will get an error.

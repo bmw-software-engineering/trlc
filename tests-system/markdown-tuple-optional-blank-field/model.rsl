@@ -1,0 +1,19 @@
+package Tuple_Optional_Blank
+
+tuple Position {
+  x Integer
+  separator @
+  y optional Integer
+}
+
+tuple Velocity {
+  dx Integer
+  separator @
+  dy optional Integer
+}
+
+type Req {
+  description String
+  pos         optional Position
+  vel         optional Velocity
+}

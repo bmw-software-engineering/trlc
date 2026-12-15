@@ -1,6 +1,12 @@
 load("@rules_python//python:defs.bzl", "py_test")
 
 py_test(
+    name = "test_ast",
+    srcs = ["test_ast.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
     name = "test_ast_bysection",
     srcs = ["test_ast_bysection.py"],
     deps = ["//trlc"],
@@ -57,6 +63,7 @@ py_test(
 test_suite(
     name = "unit_tests",
     tests = [
+        ":test_ast",
         ":test_ast_bysection",
         ":test_ast_enumeration_example_value",
         ":test_exclude",

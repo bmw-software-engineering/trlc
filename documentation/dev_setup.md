@@ -18,6 +18,10 @@ the latest GNU make version.
 * You need to install everything from
   [requirements.txt](../requirements.txt).
 
+* To reproduce the CI test jobs' Python dependencies, install
+  [requirements_ci.txt](../requirements_ci.txt) instead. The full
+  development dependencies are in [requirements_dev.txt](../requirements_dev.txt).
+
 * You also need to make available the relevant parts of lobster. You
   can do this in one of two ways:
 

@@ -1,0 +1,6 @@
+package Optional_Integer_Blank
+
+type Req {
+  description String
+  count       optional Integer
+}

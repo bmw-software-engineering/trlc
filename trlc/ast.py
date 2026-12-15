@@ -31,6 +31,7 @@ from fractions import Fraction
 from trlc.errors import TRLC_Error, Kind, Location, Message_Handler
 from trlc.lexer import Token
 from trlc import math
+from trlc._ast_node import Node
 
 #
 # This module defines the AST and related object for the TRLC
@@ -107,76 +108,6 @@ class Value:
 ##############################################################################
 # AST Nodes
 ##############################################################################
-
-
-class Node(metaclass=ABCMeta):
-    """Base class for all AST items.
-
-    :attribute location: source location
-    :type: Location
-    """
-
-    def __init__(self, location):
-        # lobster-exclude: Constructor only declares variables
-        assert isinstance(location, Location)
-        self.location = location
-
-    def set_ast_link(self, tok):
-        assert isinstance(tok, Token)
-        tok.ast_link = self
-
-    def write_indent(self, indent, message):  # pragma: no cover
-        # lobster-exclude: Debugging feature
-        assert isinstance(indent, int)
-        assert indent >= 0
-        assert isinstance(message, str)
-        print(" " * (3 * indent) + message)
-
-    @abstractmethod
-    def dump(self, indent=0):  # pragma: no cover
-        """Visualise the parse tree.
-
-        This can be called for any :class:`Node` or
-        :class:`Symbol_Table`, and can be very helpful for debugging
-        or understanding the parse tree. The dump method will produce
-        output like this::
-
-            Symbol_Table
-               Builtin_Boolean
-               Builtin_Integer
-               Builtin_Decimal
-               Builtin_String
-               Builtin_Markup_String
-               Package bar
-                  Symbol_Table
-                     Record_Type MyType
-                        Composite_Component name
-                           Optional: False
-                           Type: String
-                        Checks
-                           Error 'description is too short'
-                              Anchor: description
-                              Binary Binary_Operator.COMP_GT Expression
-                                 Type: Boolean
-                                 Unary Unary_Operator.STRING_LENGTH Expression
-                                    Type: Integer
-                                    Name Reference to description
-                                 Integer Literal 10
-               Package instances
-                  Symbol_Table
-                     Record_Object SomeThing
-                        Type: MyType
-                        Field description: "Potato"
-               Builtin_Function endswith
-               Builtin_Function len
-               Builtin_Function matches
-               Builtin_Function startswith
-               Builtin_Function oneof
-
-        """
-        assert isinstance(indent, int) and indent >= 0
-        assert False, f"dump not implemented for {self.__class__.__name__}"
-        # lobster-exclude: Debugging feature
 
 
 class Check_Block(Node):
@@ -626,6 +557,35 @@ class Expression(Node, metaclass=ABCMeta):
                 self.location,
                 "expected expression of type %s, got %s instead"
                 % (typ.name, self.typ.name),
+            )
+
+    def ensure_is_subclass(self, mh, typ):
+        """Require a record expression of the given type or a subtype.
+
+        Raises TRLC_Error for an invalid expected type or expression type,
+        including when called through direct AST construction.
+        """
+        # lobster-trace: LRM.Valid_Access_Prefixes
+        # lobster-trace: LRM.Type_Extensions_Inherit_Everything
+        if not isinstance(typ, Record_Type):
+            mh.error(
+                self.location,
+                "expected a record type for subclass validation",
+                explanation="pass a Record_Type instance as the expected type",
+            )
+        if self.typ is None:
+            typ_name = "null"
+        else:
+            typ_name = self.typ.name
+        if not isinstance(self.typ, Record_Type) or not self.typ.is_subclass_of(typ):
+            mh.error(
+                self.location,
+                f"expected expression of type {typ.name} or a subclass, "
+                f"got {typ_name} instead",
+                explanation=(
+                    f"use an expression of type {typ.name} or a record "
+                    "type that extends it"
+                ),
             )
 
     def resolve_references(self, mh):
@@ -2029,7 +1989,12 @@ class Field_Access_Expression(Expression):
         self.is_universal = is_universal
 
         if not is_union_access:
-            self.n_prefix.ensure_type(mh, self.n_field.member_of)
+            # Component lookup only yields components of the prefix type
+            # or one of its parents.
+            if isinstance(n_prefix.typ, Record_Type):
+                n_prefix.ensure_is_subclass(mh, n_field.member_of)
+            else:
+                n_prefix.ensure_type(mh, n_field.member_of)
 
     def dump(self, indent=0):  # pragma: no cover
         # lobster-exclude: Debugging feature

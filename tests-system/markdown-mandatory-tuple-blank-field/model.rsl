@@ -1,0 +1,12 @@
+package Tuple_Mandatory_Blank
+
+tuple Position {
+  x Integer
+  separator @
+  y optional Integer
+}
+
+type Req {
+  description String
+  pos         Position
+}

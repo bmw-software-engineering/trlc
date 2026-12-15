@@ -1,0 +1,12 @@
+package Tuple_Optional_Blank_Table_Row
+
+tuple Position {
+  x Integer
+  separator @
+  y optional Integer
+}
+
+type Req {
+  description String
+  pos         optional Position
+}

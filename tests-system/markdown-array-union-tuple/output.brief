@@ -1,0 +1,3 @@
+markdown-array-union-tuple/req.trlc.md:23:1: trlc error: invalid entry 'not_valid@@@' in array field 'targets'
+markdown-array-union-tuple/req.trlc.md:23:1: trlc error: this array requires at least 1 elements (only 0 provided)
+Processed 1 model and 2 requirement files and found 2 errors
