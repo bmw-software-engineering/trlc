@@ -398,16 +398,15 @@ class MD_Lexer(TRLC_Lexer):
         )
 
     @staticmethod
-    def _integer_tuple_arity_of(tuple_type):
-        """Return the arity of *tuple_type* if it is a separator-form tuple
-        of all-``Integer`` components, or None otherwise.
+    def _integer_tuple_bounds_of(tuple_type):
+        """Return the minimum and maximum arity of an integer tuple, or None.
 
         Used to recognise the numeric tuple-array shape handled by
         :meth:`_maybe_emit_integer_tuple_array` /
         :meth:`_looks_like_integer_tuple_array` (e.g. ``1234 @ 25``), as
         opposed to a generic tuple-reference array.
         """
-        components = list(tuple_type.components.table.values())
+        components = list(tuple_type.iter_components())
         if not tuple_type.has_separators() or not components:
             return None
         if not all(
@@ -415,7 +414,10 @@ class MD_Lexer(TRLC_Lexer):
             for component in components
         ):
             return None
-        return len(components)
+        minimum = len(components)
+        while minimum > 1 and components[minimum - 1].optional:
+            minimum -= 1
+        return minimum, len(components)
 
     @staticmethod
     def _is_string_field(field_type):
@@ -459,21 +461,22 @@ class MD_Lexer(TRLC_Lexer):
                 self._emit(location, "STRING", raw_value.strip())
                 return
             if self._is_tuple_array_field(field_type):
-                integer_tuple_arity = self._integer_tuple_arity_of(
+                integer_tuple_bounds = self._integer_tuple_bounds_of(
                     field_type.element_type
                 )
-                if self._check_bracket_array(raw_value, location, integer_tuple_arity):
+                if self._check_bracket_array(raw_value, location, integer_tuple_bounds):
                     return
-                if integer_tuple_arity is not None:
+                if integer_tuple_bounds is not None:
                     if self._maybe_emit_integer_tuple_array(
-                        raw_value, location, integer_tuple_arity
+                        raw_value, location, integer_tuple_bounds
                     ):
                         return
                     self._report_invalid_array_entry(
                         raw_value,
                         location,
                         field_name,
-                        integer_tuple_arity,
+                        integer_tuple_bounds,
+                        field_type.element_type,
                     )
                     return
                 if not self._maybe_emit_array(
@@ -784,8 +787,8 @@ class MD_Lexer(TRLC_Lexer):
     # Chunk patterns for the multi-separator tuple scanner.
     # A numeric chunk: hex, binary, or decimal (integer or float).
     _TUPLE_NUM_RE = re.compile(
-        r"0[xX][0-9a-fA-F][0-9a-fA-F_]*"
-        r"|0[bB][01][01_]*"
+        r"0x[0-9a-fA-F](?:_?[0-9a-fA-F])*"
+        r"|0b[01](?:_?[01])*"
         r"|\d+(?:\.\d+)?"
     )
     # A separator chunk: @, :, ; or a word identifier.
@@ -840,12 +843,11 @@ class MD_Lexer(TRLC_Lexer):
         return match
 
     @staticmethod
-    def _looks_like_simple_tuple(raw_value, expected_components=None):
+    def _looks_like_simple_tuple(raw_value, component_bounds=None):
         """Check if value looks like a separator-form tuple: num [sep num]+.
 
         Handles multi-separator patterns like 0x500:12345@6.1 or 1@2:3;4.
-        Returns True only when there is at least one separator (bare numbers
-        are handled by the scalar integer/decimal paths in _emit_value).
+        Bare numbers are accepted only for a typed tuple that permits them.
         """
         value = raw_value.strip()
         pos = 0
@@ -878,13 +880,12 @@ class MD_Lexer(TRLC_Lexer):
                 return False
             pos = m.end()
             component_count += 1
-        return (
-            pos == n
-            and has_sep
-            and (expected_components is None or component_count == expected_components)
-        )
+        if component_bounds is None:
+            return pos == n and has_sep
+        minimum, maximum = component_bounds
+        return pos == n and minimum <= component_count <= maximum
 
-    def _maybe_emit_simple_tuple(self, raw_value, location):
+    def _maybe_emit_simple_tuple(self, raw_value, location, allow_single=False):
         """Try to emit tokens for a separator-form tuple: num [sep num]+.
 
         Handles multi-separator patterns such as::
@@ -893,8 +894,8 @@ class MD_Lexer(TRLC_Lexer):
           0x500:12345@6.1 → INTEGER COLON INTEGER AT DECIMAL
           1@2:3;4        →  INTEGER AT INTEGER COLON INTEGER SEMICOLON INTEGER
 
-        Returns True if at least one separator was found and all tokens were
-        emitted, False to let _emit_value fall through to STRING.
+        Returns True if all tokens were emitted, False to let _emit_value
+        fall through to STRING. A single number requires *allow_single*.
         """
         value = raw_value.strip()
         pos = 0
@@ -932,10 +933,8 @@ class MD_Lexer(TRLC_Lexer):
         if pos != n:
             return False
 
-        # Must have at least one separator so bare numbers fall through to
-        # the integer/decimal scalar checks in _emit_value.
         has_sep = any(kind == "sep" for kind, _ in chunks)
-        if not has_sep:
+        if not has_sep and not allow_single:
             return False
 
         for kind, text in chunks:
@@ -996,7 +995,7 @@ class MD_Lexer(TRLC_Lexer):
         except ValueError:
             return None
 
-    def _check_bracket_array(self, raw_value, location, integer_tuple_arity=None):
+    def _check_bracket_array(self, raw_value, location, integer_tuple_bounds=None):
         """Detect bracket notation for tuple arrays and emit a clear error.
 
         Bracket syntax like ``[Pkg.item @ 1, Pkg.item @ 2]`` is not supported
@@ -1020,8 +1019,8 @@ class MD_Lexer(TRLC_Lexer):
         # Only reject if the content inside the brackets actually looks like
         # tuple references – avoids false positives on URLs containing '@'
         if not MD_Lexer._looks_like_array(inner) and not (
-            integer_tuple_arity is not None
-            and MD_Lexer._looks_like_integer_tuple_array(inner, integer_tuple_arity)
+            integer_tuple_bounds is not None
+            and MD_Lexer._looks_like_integer_tuple_array(inner, integer_tuple_bounds)
         ):
             return False
         self.mh.error(
@@ -1037,20 +1036,18 @@ class MD_Lexer(TRLC_Lexer):
         return True
 
     @staticmethod
-    def _looks_like_integer_tuple_array(raw_value, expected_components):
+    def _looks_like_integer_tuple_array(raw_value, component_bounds):
         normalized = MD_Lexer._normalize_array_value(raw_value)
         parts = [part.strip() for part in normalized.split(",") if part.strip()]
         return bool(parts) and all(
-            MD_Lexer._looks_like_simple_tuple(part, expected_components)
-            for part in parts
+            MD_Lexer._looks_like_simple_tuple(part, component_bounds) for part in parts
         )
 
-    def _maybe_emit_integer_tuple_array(self, raw_value, location, expected_components):
+    def _maybe_emit_integer_tuple_array(self, raw_value, location, component_bounds):
         normalized = MD_Lexer._normalize_array_value(raw_value)
         parts = [part.strip() for part in normalized.split(",") if part.strip()]
         if not parts or not all(
-            MD_Lexer._looks_like_simple_tuple(part, expected_components)
-            for part in parts
+            MD_Lexer._looks_like_simple_tuple(part, component_bounds) for part in parts
         ):
             return False
 
@@ -1058,7 +1055,7 @@ class MD_Lexer(TRLC_Lexer):
         for idx, part in enumerate(parts):
             if idx:
                 self._emit(location, "COMMA")
-            self._maybe_emit_simple_tuple(part, location)
+            self._maybe_emit_simple_tuple(part, location, allow_single=True)
         self._emit(location, "S_KET")
         return True
 
@@ -1112,7 +1109,12 @@ class MD_Lexer(TRLC_Lexer):
             self._emit(location, "INTEGER", int(match.group("ver")))
 
     def _report_invalid_array_entry(
-        self, raw_value, location, field_name, integer_tuple_arity=None
+        self,
+        raw_value,
+        location,
+        field_name,
+        integer_tuple_bounds=None,
+        integer_tuple_type=None,
     ):
         """Report the first entry of a tuple-array value that is not a reference.
 
@@ -1121,7 +1123,7 @@ class MD_Lexer(TRLC_Lexer):
         """
         normalized = self._normalize_array_value(raw_value)
         parts = [p.strip() for p in normalized.split(",") if p.strip()]
-        if integer_tuple_arity is None:
+        if integer_tuple_bounds is None:
             invalid = next(
                 (p for p in parts if self._match_array_reference(p, True) is None),
                 raw_value.strip(),
@@ -1140,7 +1142,7 @@ class MD_Lexer(TRLC_Lexer):
                 (
                     p
                     for p in parts
-                    if not self._looks_like_simple_tuple(p, integer_tuple_arity)
+                    if not self._looks_like_simple_tuple(p, integer_tuple_bounds)
                 ),
                 raw_value.strip(),
             )
@@ -1148,9 +1150,12 @@ class MD_Lexer(TRLC_Lexer):
                 f"invalid entry '{invalid}' in integer tuple array field '{field_name}'"
             )
             explanation = (
-                "Use integer tuple values with the declared separators, "
-                "e.g. '1234 @ 25'."
+                f"Use a value of type '{integer_tuple_type.name}' with its "
+                "declared separators, e.g. "
+                f"'{integer_tuple_type.get_example_value()}'."
             )
+            if integer_tuple_bounds[0] < integer_tuple_bounds[1]:
+                explanation += " Trailing optional fields may be omitted."
         self.mh.error(
             location,
             message,
@@ -1303,9 +1308,9 @@ class MD_Lexer(TRLC_Lexer):
             if MD_Lexer._PLAIN_ARRAY_IDENT_RE.fullmatch(value):
                 return ("IDENT", value)
             for tuple_type in element_type.tuple_members():
-                arity = MD_Lexer._integer_tuple_arity_of(tuple_type)
-                if arity is not None:
-                    if MD_Lexer._looks_like_simple_tuple(value, arity):
+                bounds = MD_Lexer._integer_tuple_bounds_of(tuple_type)
+                if bounds is not None:
+                    if MD_Lexer._looks_like_simple_tuple(value, bounds):
                         return ("TUPLE_INT", value)
                 elif MD_Lexer._match_array_reference(value, allow_unqualified=True):
                     return ("TUPLE_REF", value)
@@ -1340,7 +1345,7 @@ class MD_Lexer(TRLC_Lexer):
             return
 
         if kind == "TUPLE_INT":
-            self._maybe_emit_simple_tuple(text, location)
+            self._maybe_emit_simple_tuple(text, location, allow_single=True)
             return
 
         if kind == "TUPLE_REF":

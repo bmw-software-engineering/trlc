@@ -28,6 +28,12 @@ generated in the following situations:
 
 ### 4.0.1-dev
 
+* [TRLC] Integer tuple arrays in `.trlc.md` files now accept entries
+  with omitted trailing optional components, such as `1234` when a version
+  is optional. Tuple entries with malformed integers (for example `0x1__2`
+  or `0X12`) are now rejected, as in plain TRLC, and the error for invalid
+  entries shows an example for the declared tuple type.
+
 * [TRLC] Fixed a bug where a blank `.trlc.md` field for an optional
   component (for example a tuple) raised a spurious error instead of
   being treated as not provided.

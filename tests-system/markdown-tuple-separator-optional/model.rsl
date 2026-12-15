@@ -1,0 +1,26 @@
+package Tuple_Separator_Optional
+
+tuple Codebeamer_Item {
+  item Integer
+  separator @
+  version optional Integer
+}
+
+tuple Detailed_Item {
+  item Integer
+  separator @
+  version Integer
+  separator :
+  revision optional Integer
+  separator ;
+  patch optional Integer
+}
+
+type Item {}
+
+type Requirement {
+  derived_from_cb Codebeamer_Item [1 .. *]
+  single_cb optional Codebeamer_Item
+  details optional Detailed_Item [1 .. *]
+  targets optional [Item, Codebeamer_Item] [1 .. *]
+}
