@@ -1,0 +1,16 @@
+package Token_Test
+
+tuple Pair {
+  a Integer
+  b Integer
+}
+
+type Holder {
+  value  [Token, Pair]
+  values optional [Token, Pair] [0 .. *]
+}
+
+checks Holder {
+  value != null, "value must be set", value
+  value.a > 0, "partial field access", value
+}

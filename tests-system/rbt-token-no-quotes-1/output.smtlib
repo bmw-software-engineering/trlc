@@ -1,0 +1,4 @@
+id = "REQ-1"
+     ^^^^^^^ rbt-token-no-quotes-1/token.trlc:4: error: a string is not a valid token
+           | write the token without quotes
+Processed 1 model and 1 requirement file and found 1 error

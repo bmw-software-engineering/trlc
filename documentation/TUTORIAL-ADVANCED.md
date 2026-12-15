@@ -201,3 +201,45 @@ Constant wheel_count {
 
 The advantage of using `Markup_String` is that such references are
 checked like any other.
+
+## Tokens
+
+The builtin type `Token` is a single word that is written without
+quotes. It is useful for identifiers, versions and similar values that
+should not be quoted.
+
+```
+type Requirement {
+  description  String
+  external_id  Token
+  labels       optional Token [0 .. *]
+}
+```
+
+```
+Requirement potato {
+   description = "The car shall have wheels."
+   external_id = REQ-123
+   labels      = [safety, 1.2.3-rc1, pkg::name]
+}
+```
+
+A token cannot contain whitespace, commas, quotes or brackets, and
+`null` is not a valid token. It ends at the first such character, or at
+a comment (`//` or `/*`). Quoted text is never a token.
+
+In checks a `Token` behaves like a `String`, so all builtin functions
+and operators for strings can be used. Concatenating tokens with `+`
+gives a `String`.
+
+A `Token` can be used in an array and in a union type, but not in a
+tuple. A union may contain both record types and `Token`. In that union,
+a value written using record-reference syntax is treated as a record
+reference; other token spellings are treated as tokens. This means a
+plain identifier-shaped token cannot be distinguished from a record
+reference there. For example, an external ID such as
+`SampleType.Record@1` is unambiguously a token because of `@1`.
+
+A union containing `Token` cannot also contain a tuple type with
+separators. A tuple without separators may be included; its parenthesized
+syntax distinguishes it from a token.

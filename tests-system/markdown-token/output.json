@@ -1,0 +1,27 @@
+{
+  "Blocks": {
+    "blank": null,
+    "description": "Block fields",
+    "either": "x/y",
+    "maybe": null,
+    "ref": "REQ-7",
+    "tags": [
+      "one",
+      "two",
+      "three"
+    ]
+  },
+  "Table": {
+    "blank": null,
+    "description": "Some text, with commas",
+    "either": null,
+    "maybe": "gamma",
+    "ref": "REQ-1.2",
+    "tags": [
+      "alpha",
+      "beta-2",
+      "1.5"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

@@ -1,0 +1,12 @@
+package Token_Test
+
+type Item {
+  id      Token
+  aliases optional Token [0 .. *]
+  label   Token = unlabeled
+  note    optional String
+}
+
+type Fixed extends Item {
+  freeze label = fixed-label
+}

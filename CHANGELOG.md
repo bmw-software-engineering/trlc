@@ -41,6 +41,13 @@ generated in the following situations:
   booleans, strings, enumeration values, and record references are now parsed
   correctly, alongside tuple-reference arrays.
 
+* [LRM, TRLC] Added the builtin type `Token`, an unquoted word without
+  whitespace or commas. Tokens work in checks, arrays, and unions with
+  record references or parenthesized tuples. In a union containing both
+  records and tokens, identifier-shaped values are interpreted as record
+  references. Scalar and plain-array Token values are also supported in
+  `.trlc.md` files.
+
 * [TRLC] Fixed a bug where a blank `.trlc.md` field for an optional
   component (for example a tuple) raised a spurious error instead of
   being treated as not provided.

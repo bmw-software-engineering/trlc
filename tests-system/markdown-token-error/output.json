@@ -1,0 +1,29 @@
+markdown-token-error/req.trlc.md:8:1: error: invalid value '"REQ-1"' for Token field 'ref'
+| quoted text is not a valid token; remove the quotes
+markdown-token-error/req.trlc.md:15:1: error: invalid value 'REQ 1' for Token field 'ref'
+| a token must not contain whitespace, commas, quotes, brackets, '//' or '/*'
+markdown-token-error/req.trlc.md:22:1: error: invalid value 'REQ,1' for Token field 'ref'
+| a token must not contain whitespace, commas, quotes, brackets, '//' or '/*'
+markdown-token-error/req.trlc.md:29:1: error: invalid value 'null' for Token field 'ref'
+| null is not a valid token
+markdown-token-error/req.trlc.md:38:1: error: invalid value 'first
+second' for Token field 'ref'
+| a token must not contain whitespace, commas, quotes, brackets, '//' or '/*'
+{
+  "Comma": {
+    "ref": "REQ,1"
+  },
+  "Null": {
+    "ref": "null"
+  },
+  "Quoted": {
+    "ref": "\"REQ-1\""
+  },
+  "Several_lines": {
+    "ref": "first\nsecond"
+  },
+  "Whitespace": {
+    "ref": "REQ 1"
+  }
+}
+Processed 1 model and 1 requirement file and found 5 errors

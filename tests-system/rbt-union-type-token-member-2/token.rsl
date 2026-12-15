@@ -1,0 +1,11 @@
+package Token_Test
+
+tuple Version {
+  major Integer
+  separator @
+  minor Integer
+}
+
+type Holder {
+  ref [Token, Version]
+}

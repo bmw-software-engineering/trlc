@@ -1,0 +1,5 @@
+package MdTokenArrayErrorTest
+
+type Requirement {
+  tags Token [1 .. *]
+}

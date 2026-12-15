@@ -1,0 +1,13 @@
+package Token_Test
+
+Item Existing {
+  id = present
+}
+
+Holder By_Record {
+  ref = Existing
+}
+
+Holder By_Token {
+  ref = external-id
+}

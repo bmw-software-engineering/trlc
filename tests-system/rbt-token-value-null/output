@@ -1,0 +1,4 @@
+id = null
+     ^^^^ rbt-token-value-null/token.trlc:4: error: null is not a valid token
+        | a token must contain at least one character; use an optional component to omit the value
+Processed 1 model and 1 requirement file and found 1 error
