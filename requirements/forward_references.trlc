@@ -16,9 +16,10 @@ requirements.Software_Requirement Forward_Declaration_Stub_Created {
 requirements.Software_Requirement Forward_Declaration_Not_Created_Elsewhere {
   description = '''
     The method Parser.parse_qualified_name SHALL NOT create a forward declaration
-    and SHALL call Message_Handler.error with the message "unknown symbol <name>",
+    and SHALL call Scope.lookup, which reports the error "unknown symbol <name>",
     IF the name is not yet declared and the parameter allow_forward is false, or
-    the file kind is not "rsl".
+    the file kind is not "rsl", or the required subclass is neither Type nor
+    Record_Type.
   '''
 }
 
@@ -78,7 +79,7 @@ requirements.Software_Requirement Tuple_Types_May_Be_Forward_Referenced {
 requirements.Software_Requirement Tuple_Fields_Cannot_Forward_Reference_Tuples {
   description = '''
     The method Parser.parse_tuple_declaration SHALL call Message_Handler.error with
-    the location of the forward use, the message "unknown symbol <name>" and an
+    the location of the first use of the name, the message "unknown symbol <name>" and an
     explanation to declare the tuple before the tuple field that uses it,
     IF the forward declaration has the context "tuple_field".
 
@@ -93,6 +94,10 @@ requirements.Software_Requirement Tuple_Types_Cannot_Reference_Tuples_Cyclically
     specified in Tuple_Fields_Cannot_Forward_Reference_Tuples, as at least one
     tuple field of every such cycle refers forward to a tuple.
 
+    The method Parser.parse_tuple_declaration SHALL also reject a tuple field
+    that refers to the tuple type being declared, as that tuple type is not yet
+    available to its own fields. The error is "unknown symbol <name>".
+
     Therefore, the graph of tuple types SHALL be acyclic after parsing.
   '''
 }
@@ -100,7 +105,7 @@ requirements.Software_Requirement Tuple_Types_Cannot_Reference_Tuples_Cyclically
 requirements.Software_Requirement Tuple_Fields_Cannot_Forward_Reference_Enumerations {
   description = '''
     The method Parser.parse_enum_declaration SHALL call Message_Handler.error with
-    the location of the forward use and the message "unknown symbol <name>", with
+    the location of the first use of the name and the message "unknown symbol <name>", with
     the parameter fatal set to false,
     IF the forward declaration with the name of the declared enumeration has the
     context "tuple_field".
@@ -117,7 +122,7 @@ requirements.Software_Requirement Union_Members_May_Be_Forward_Referenced {
   '''
 }
 
-requirements.Software_Requirement Union_Members_Must_Be_Record_Types {
+requirements.Software_Requirement Union_Members_Cannot_Be_Enumeration_Types {
   description = '''
     The method Parser.parse_enum_declaration SHALL call Message_Handler.error with
     the location returned by get_forward_union_use, the message "Enumeration_Type
@@ -138,7 +143,7 @@ requirements.Software_Requirement Union_Tuple_Members_Must_Be_Declared_First {
   '''
 }
 
-requirements.Software_Requirement Union_Type_Record_Members_Skip_Stubs {
+requirements.Software_Requirement Union_Type_Record_Members_Return_Record_Types {
   description = '''
     The method Union_Type.record_members SHALL return only those member types that
     are instances of Record_Type.
