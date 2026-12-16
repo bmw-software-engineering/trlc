@@ -2226,11 +2226,16 @@ class Parser(Parser_Base):
             self.match("S_KET")
             rv.set_ast_link(self.ct)
 
-            if len(rv.value) < typ.lower_bound:
+            array_size = (
+                self.ct.recovery_array_size
+                if self.ct.recovery_array_size is not None
+                else len(rv.value)
+            )
+            if array_size < typ.lower_bound:
                 self.mh.error(
                     self.ct.location,
                     "this array requires at least %u elements "
-                    "(only %u provided)" % (typ.lower_bound, len(rv.value)),
+                    "(only %u provided)" % (typ.lower_bound, array_size),
                     fatal=False,
                 )
             if typ.upper_bound and len(rv.value) > typ.upper_bound:
