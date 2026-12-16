@@ -17,9 +17,13 @@ requirements.Software_Requirement Forward_Declaration_Not_Created_Elsewhere {
   description = '''
     The method Parser.parse_qualified_name SHALL NOT create a forward declaration
     and SHALL call Scope.lookup, which reports the error "unknown symbol <name>",
-    IF the name is not yet declared and the parameter allow_forward is false, or
-    the file kind is not "rsl", or the required subclass is neither Type nor
+    IF the name is not yet declared, the parameter for_extends is false, and at
+    least one of the following applies: the parameter allow_forward is false, the
+    file kind is not "rsl", or the required subclass is neither Type nor
     Record_Type.
+
+    The error for an undeclared parent type is specified in
+    Extends_Cannot_Forward_Reference.
   '''
 }
 
