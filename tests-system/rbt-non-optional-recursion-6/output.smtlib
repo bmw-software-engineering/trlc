@@ -1,0 +1,46 @@
+abstract type AbstractSelf {
+              ^^^^^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:66: issue: abstract type AbstractSelf does not have any extensions [abstract_leaf_types]
+abstract type UnusedBase {
+              ^^^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:57: issue: abstract type UnusedBase does not have any extensions [abstract_leaf_types]
+type OnlyLoop extends OnlyLoopBase {
+     ^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:30: issue: non-optional mutual recursion between OnlyLoop and OnlyLoopBase [non_optional_recursion]
+            | Cycle: OnlyLoop.child -> OnlyLoopBase (extended by OnlyLoop)
+            | OnlyLoopBase is declared at inheritance.rsl:26.
+            | Without an optional reference or an array with lower bound 0,
+            | instances of these types can only be created with circular references.
+            | Consider marking at least one component in the cycle as optional (or using = null).
+type LoopSubA extends AllLoopBase {
+     ^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:39: issue: non-optional mutual recursion between LoopSubA, AllLoopBase, and LoopSubB [non_optional_recursion]
+            | Cycle: LoopSubA.next -> AllLoopBase (extended by LoopSubA)
+            | AllLoopBase is declared at inheritance.rsl:35.
+            | LoopSubB is declared at inheritance.rsl:43.
+            | Without an optional reference or an array with lower bound 0,
+            | instances of these types can only be created with circular references.
+            | Consider marking at least one component in the cycle as optional (or using = null).
+type ChildOfParent extends ParentRefSub {
+     ^^^^^^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:52: issue: record type ChildOfParent has a non-optional self-reference [non_optional_recursion]
+                 | Component child (inherited from ParentRefSub at inheritance.rsl:49) requires a non-optional reference to ChildOfParent.
+                 | Without an optional reference or an array with lower bound 0,
+                 | instances of ChildOfParent can only be created with circular references.
+                 | Consider marking child as optional (or using = null).
+abstract type AbstractSelf {
+              ^^^^^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:66: issue: record type AbstractSelf has a non-optional self-reference [non_optional_recursion]
+                         | Component next requires a non-optional reference to AbstractSelf.
+                         | Without an optional reference or an array with lower bound 0,
+                         | instances of AbstractSelf can only be created with circular references.
+                         | Consider marking next as optional (or using = null).
+type ConcreteA extends AbsA {
+     ^^^^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:75: issue: non-optional mutual recursion between ConcreteA, AbsA, and MutualB [non_optional_recursion]
+             | Cycle: ConcreteA.b -> MutualB.a -> AbsA (extended by ConcreteA)
+             | AbsA is declared at inheritance.rsl:71.
+             | MutualB is declared at inheritance.rsl:79.
+             | Without an optional reference or an array with lower bound 0,
+             | instances of these types can only be created with circular references.
+             | Consider marking at least one component in the cycle as optional (or using = null).
+type Cyclic {
+     ^^^^^^ rbt-non-optional-recursion-6/inheritance.rsl:84: issue: record type Cyclic has a non-optional self-reference [non_optional_recursion]
+          | Component c requires a non-optional reference to Cyclic.
+          | Without an optional reference or an array with lower bound 0,
+          | instances of Cyclic can only be created with circular references.
+          | Consider marking c as optional (or using = null).
+Processed 1 model and 0 requirement files and found 8 warnings

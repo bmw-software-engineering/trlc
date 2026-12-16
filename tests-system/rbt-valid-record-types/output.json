@@ -1,3 +1,10 @@
+type T extends Ref{
+     ^ rbt-valid-record-types/foo.rsl:5: issue: non-optional mutual recursion between T and Ref [non_optional_recursion]
+     | Cycle: T.ref -> Ref (extended by T)
+     | Ref is declared at foo.rsl:3.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of these types can only be created with circular references.
+     | Consider marking at least one component in the cycle as optional (or using = null).
 Ref Kitten {}
 ^^^ rbt-valid-record-types/foo.trlc:7: error: cannot declare object of abstract record type Ref
-Processed 1 model and 1 requirement file and found 1 error
+Processed 1 model and 1 requirement file and found 1 warning and 1 error

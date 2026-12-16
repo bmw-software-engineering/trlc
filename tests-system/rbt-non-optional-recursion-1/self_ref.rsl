@@ -1,0 +1,27 @@
+package SelfRec
+
+// Direct self-reference (single component) -> warn
+type SingleSelf {
+  next SingleSelf
+}
+
+// Direct self-reference (multiple components) -> warn listing both
+type DoubleSelf {
+  left DoubleSelf
+  right DoubleSelf
+}
+
+// Broken by optional -> no warning
+type OptionalSelf {
+  next optional OptionalSelf
+}
+
+// Broken by explicit = null default -> no warning
+type NullDefaultSelf {
+  next NullDefaultSelf = null
+}
+
+// Broken by array with lower bound 0 -> no warning
+type EmptyArraySelf {
+  refs EmptyArraySelf [0 .. *]
+}

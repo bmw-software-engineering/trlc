@@ -1,1 +1,2 @@
-Processed 1 model and 0 requirement files and found no issues
+forward-reference-basic/demo.rsl:7:6: trlc issue: non-optional mutual recursion between A and B [non_optional_recursion]
+Processed 1 model and 0 requirement files and found 1 warning

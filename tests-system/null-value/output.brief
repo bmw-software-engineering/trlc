@@ -1,2 +1,3 @@
+null-value/bar.rsl:3:6: trlc issue: record type MyType has a non-optional self-reference [non_optional_recursion]
 null-value/instances.trlc:4:24: trlc error: required component other (see bar.rsl:5) is not defined
-Processed 1 model and 1 requirement file and found 1 error
+Processed 1 model and 1 requirement file and found 1 warning and 1 error
