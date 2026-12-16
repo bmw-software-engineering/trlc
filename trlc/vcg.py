@@ -416,6 +416,12 @@ class VCG:
         ]
 
         for n_component in self.n_ctyp.all_components():
+            # Frozen components cannot be changed by the user, so they
+            # are not part of the counter-example.
+            if isinstance(self.n_ctyp, Record_Type) and self.n_ctyp.is_frozen(
+                n_component
+            ):
+                continue
             id_value = self.tr_component_value_name(n_component)
             id_valid = self.tr_component_valid_name(n_component)
             if status == "unknown" and (
