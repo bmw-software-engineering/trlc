@@ -1,3 +1,5 @@
+import os
+import tempfile
 import unittest
 from fractions import Fraction
 
@@ -169,6 +171,19 @@ class TestLexerMd(unittest.TestCase):
             0,
             f"unexpected messages: {', '.join(msg[2] for msg in self.mh.messages)}",
         )
+
+    def test_utf8_bom_in_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file_name = os.path.join(tmp, "test.trlc.md")
+            with open(file_name, "wb") as fd:
+                fd.write(b"\xef\xbb\xbf# DemoPkg\n")
+
+            lexer = MD_Lexer(self.mh, file_name)
+
+            self.assertEqual(
+                token_pairs(lexer),
+                [("KEYWORD", "#"), ("IDENTIFIER", "DemoPkg")],
+            )
 
     def test_heading_and_rule_helpers(self):
         self.assertEqual(MD_Lexer._parse_heading("## Record Name"), (2, "Record Name"))
