@@ -1,0 +1,54 @@
+{
+  "Comments_End_Tokens": {
+    "aliases": [
+      "a",
+      "b",
+      "c/d",
+      "e"
+    ],
+    "id": "foo",
+    "label": "unlabeled",
+    "note": "text"
+  },
+  "Frozen": {
+    "aliases": null,
+    "id": "z",
+    "label": "fixed-label",
+    "note": null
+  },
+  "Looks_Like_Other_Tokens": {
+    "aliases": [
+      "pkg::name",
+      "123@1",
+      "true",
+      "abs",
+      "42",
+      "nullable",
+      "/usr/bin",
+      "a;b",
+      "x=y"
+    ],
+    "id": "1.2.3-rc1",
+    "label": "false",
+    "note": null
+  },
+  "Simple": {
+    "aliases": null,
+    "id": "REQ-123",
+    "label": "unlabeled",
+    "note": null
+  },
+  "Tight": {
+    "aliases": null,
+    "id": "x",
+    "label": "unlabeled",
+    "note": null
+  },
+  "Unicode_Token": {
+    "aliases": null,
+    "id": "gr\u00f6\u00dfe-\u20ac",
+    "label": "unlabeled",
+    "note": null
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

@@ -322,6 +322,33 @@ class Test_Lexer(unittest.TestCase):
         self.assertEqual(end.line_no, 2)
         self.assertEqual(end.col_no, 11)
 
+    def testTokenIsOnlyLexedWhenExpected(self):
+        self.input("REQ-1")
+        self.assertEqual(self.tokens.pop(0).kind, "IDENTIFIER")
+        self.assertEqual(self.tokens.pop(0).kind, "OPERATOR")
+        self.assertEqual(self.tokens.pop(0).kind, "INTEGER")
+
+        self.lexer = TRLC_Lexer(self.mh, "test", " 1a/b//c")
+        self.lexer.expect_token = True
+        token = self.lexer.token()
+        self.assertEqual((token.kind, token.value), ("TOKEN", "1a/b"))
+        self.assertFalse(self.lexer.expect_token)
+        self.assertEqual(self.lexer.token().kind, "COMMENT")
+        self.assertIsNone(self.lexer.token())
+
+    def testTokenModeFallsBackForDelimiters(self):
+        for text, kind in (
+            ('"a"', "STRING"),
+            (",", "COMMA"),
+            ("]", "S_KET"),
+            ("(", "BRA"),
+            ("null", "KEYWORD"),
+        ):
+            lexer = TRLC_Lexer(self.mh, "test", text)
+            lexer.expect_token = True
+            self.assertEqual(lexer.token().kind, kind, text)
+        self.tokens = []
+
     def testByteOrderMarkInFile(self):
         # lobster-trace: LRM.File_Encoding
         with tempfile.TemporaryDirectory() as tmp:

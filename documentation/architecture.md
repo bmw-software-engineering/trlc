@@ -232,6 +232,18 @@ The only reason the window is 3 characters instead of just 2 is the
 `..` operator for ranges. We need to be able to distinguish between
 `1.2` and `1..2`.
 
+The lexer is context-free, except for the builtin type `Token`. A
+token is an unquoted word that may look like an integer, a keyword or
+an identifier (e.g. `REQ-123` or `1.2.3-rc1`), so it can only be
+recognised when the parser knows that a `Token` value is expected. The
+parser then sets `expect_token` in the lexer (see
+`Parser.expect_token_next`) *before* it consumes the token preceding the
+value (e.g. the `=` or `[`), because the lexer is already one token
+ahead of the parser. The next non-comment token is then lexed as a
+`TOKEN` token, unless it starts with a quote, comma or bracket, in which
+case the usual lexing rules apply (so that the parser can report a
+precise error).
+
 ### Parser
 
 The parser is a hand-crafted recursive descent parser. The parser
@@ -306,6 +318,7 @@ Symbol_Table
    Builtin_Boolean
    Builtin_String
    Builtin_Markup_String
+   Builtin_Token
    Builtin_Function len
    Builtin_Function startswith
    Builtin_Function endswith
@@ -520,7 +533,7 @@ has a type (typ) and value. The type is an instance of the node type
 The value is a python value representing it, or None (for null
 values).
 
-* `str` (for `Builtin_String` or `Builtin_Markup_String`)
+* `str` (for `Builtin_String`, `Builtin_Markup_String` or `Builtin_Token`)
 * `int` (for `Builtin_Integer`)
 * `bool` (for `Builtin_Boolean`)
 * `list` of `Value` (for `Array_Type`)
@@ -1189,6 +1202,10 @@ asserted:
 Right now it didn't seem important to add these constraints, as we
 hope that users don't write checks that actually depend on this, as
 that seems nuts. But you never know... :)
+
+A `Token` is modelled like a `String`. The additional constraints (at
+least one character, and no whitespace, comma, quote or bracket) are
+not asserted either.
 
 ##### Arrays
 

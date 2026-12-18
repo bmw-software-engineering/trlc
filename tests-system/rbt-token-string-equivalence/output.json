@@ -1,0 +1,19 @@
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: id must end with 1
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: concatenation
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: concatenation with a string
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: concatenation with a string first
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: id and other must differ
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: token equals string
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: string and token must differ
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: token in token array
+id    = REQ-002
+        ^^^^^^^ rbt-token-string-equivalence/token.trlc:11: check error: oneof
+Processed 1 model and 1 requirement file and found 9 errors

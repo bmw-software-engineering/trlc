@@ -1,0 +1,15 @@
+value.a > 0, "partial field access", value
+      ^ rbt-union-type-token-value-selection/token.rsl:15: issue: field a exists only in 1 of 2 members of union type [Token, Pair]; accessing it on other members returns null [union_partial_field_access]
+value.a > 0, "partial field access", value
+      ^ rbt-union-type-token-value-selection/token.rsl:15: issue: expression could be null [vcg-evaluation-of-null]
+      | example record_type triggering error:
+      |   Holder bad_potato {
+      |     value = instance_0
+      |     /* values is null */
+      |   }
+value != null, "value must be set", value
+      ^^ rbt-union-type-token-value-selection/token.rsl:14: issue: expression is always true [vcg-always-true]
+value = "REQ-1"
+        ^^^^^^^ rbt-union-type-token-value-selection/token.trlc:13: error: a string is not a valid token
+              | write the token without quotes
+Processed 1 model and 1 requirement file and found 3 warnings and 1 error

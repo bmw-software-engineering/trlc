@@ -84,14 +84,16 @@ class Linter:
             invalid_members = [
                 t
                 for t in n_typ.types
-                if not isinstance(t, (ast.Record_Type, ast.Tuple_Type))
+                if not isinstance(
+                    t, (ast.Record_Type, ast.Tuple_Type, ast.Builtin_Token)
+                )
             ]
             if invalid_members:
                 for t in invalid_members:
                     self.mh.error(
                         n_typ.location,
-                        f"{t.__class__.__name__} {t.name} is not a Record_Type "
-                        "or Tuple_Type",
+                        f"{t.__class__.__name__} {t.name} is not a Record_Type, "
+                        "Tuple_Type or Token",
                         fatal=False,
                     )
                 return
@@ -101,6 +103,11 @@ class Linter:
                     message = (
                         "union type with a single member is equivalent to a"
                         " plain record reference"
+                    )
+                elif isinstance(n_typ.types[0], ast.Builtin_Token):
+                    message = (
+                        "union type with a single Token member is equivalent"
+                        " to a plain Token"
                     )
                 else:
                     message = (
