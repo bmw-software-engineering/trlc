@@ -163,7 +163,7 @@ All LRM separator kinds are supported: `@`, `:`, `;`, and plain identifier (e.g.
 ## Plain (Non-Tuple) Arrays
 
 Fields declared as an array of a non-tuple type -- `Integer`, `Decimal`,
-`Boolean`, `String`, an enum, or a plain record reference -- can also be
+`Boolean`, `String`, `Token`, an enum, or a plain record reference -- can also be
 written directly in Markdown, the same way as tuple-reference arrays.
 
 **Supported layouts:**
@@ -199,6 +199,7 @@ item_a, OtherPkg.item_b
 - Each entry must match the field's declared element type:
   - `Integer`/`Decimal`: a plain number, optionally signed (e.g. `-3`, `2.5`).
   - `Boolean`: `true` or `false`.
+  - `Token`: a single unquoted word (see "Token Fields" below).
   - `String`: plain text, or a double-quoted string (e.g. `"alpha"`). Use quotes
     if the value itself must contain a comma.
   - An enum: `EnumType.Literal` (qualified the same way as a scalar enum value).
@@ -209,6 +210,37 @@ item_a, OtherPkg.item_b
   tuple-reference arrays.
 - Do **not** use bracket notation `[...]` — it conflicts with Markdown URL
   syntax and produces an error, same as for tuple-reference arrays.
+
+## Token Fields
+
+Fields declared with the builtin type `Token` (see the "Tokens" section of
+the language reference manual) hold a single word. The value is written
+without quotes at the start and end, in a table row or in a single-line
+`### FieldName` block:
+
+```md
+| ref | REQ-123 |
+
+### ref
+REQ-123
+```
+
+**Rules:**
+
+- A token contains no whitespace, comma or bracket
+  (`(`, `)`, `[`, `]`, `{`, `}`). A value with whitespace, or a value that
+  spans several lines, is an error.
+- A token does not start or end with a quote. Quoted text, or a value that
+  starts or ends with a quote, is an error. A quote in the middle of a token
+  (for example `abc"def`) is part of the token.
+- A token cannot contain `//` or `/*`, as in `.trlc` files. A value that
+  contains either sequence is an error.
+- A `Token` array is written like any other plain array (comma, newline or
+  `<br>` separated), and each entry must be a single token.
+- A union type may contain `Token`; a value that is a valid token (see the
+  rules above) is then the `Token` member. As in `.trlc` files, such a union
+  cannot also contain a record type or a tuple type with separators.
+- `Token` values behave like `String` values in checks.
 
 ## Troubleshooting
 

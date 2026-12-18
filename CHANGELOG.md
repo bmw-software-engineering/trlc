@@ -34,6 +34,13 @@ generated in the following situations:
   or `0X12`) are now rejected, as in plain TRLC, and the error for invalid
   entries shows an example for the declared tuple type.
 
+* [LRM, TRLC] Added the builtin type `Token`: an unquoted word without
+  whitespace or commas. It behaves like a `String` in checks, may be used
+  in arrays and union types, but not in tuples. See the "Tokens" section of
+  the LRM. Plain-array and scalar `Token` values in `.trlc.md` files are
+  described in the
+  [Markdown writing guide](trlc/TRLC_MARKDOWN_REQUIREMENTS_WRITING_GUIDE.md).
+
 * [TRLC] Fixed a bug where a blank `.trlc.md` field for an optional
   component (for example a tuple) raised a spurious error instead of
   being treated as not provided.

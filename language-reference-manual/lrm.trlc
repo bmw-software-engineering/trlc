@@ -2,7 +2,7 @@ package LRM
 
 Versioning Version {
   major = 3
-  minor = 6
+  minor = 7
 }
 
 GFDL_License License {
@@ -197,6 +197,49 @@ section "Lexing" {
                 at the second is removed. The trailing whitespace on
                 every line is removed. There is no escaping in a triple
                 quoted string.'''
+    }
+  }
+
+  section "Tokens" {
+    Terminal Tokens {
+      text = '''A token is a sequence of one or more characters, none of
+                which is whitespace, a comma, or a bracket (`(`, `)`,
+                `[`, `]`, `{`, `}`). A token does not start or end with
+                a quote (`"` or `'`), but may contain quotes in between
+                (see Token_No_Quotes). A token ends before the first occurrence of
+                the character sequences `//` or `/*`, which start a
+                comment. *(For example, `REQ-123//note` is the token
+                `REQ-123` followed by a comment.)* A comment cannot be
+                a token, so a value that starts with `//` or `/*` is
+                a comment and not a token.'''
+      def = '''TOKEN ::= [^\s,"'()\[\]{}]([^\s,()\[\]{}]*[^\s,"'()\[\]{}])?'''
+      examples = ["foobar", "REQ-123", "1.2.3-rc1", "pkg::name", "123@1", "abc\"def"]
+    }
+
+    Static_Semantics Token_Context_Sensitive {
+      text = '''A token is only recognised in a position where a value of
+                type `Token` is expected (see Token_Values), i.e. as the
+                value of a record component of type `Token`, as an
+                element of an array of `Token`, or as a value for a
+                union type that has `Token` as a member. In all other
+                positions the lexing rules for identifiers, keywords,
+                integers, decimals, and strings apply. *(This means
+                that a token may look like an integer, a keyword, or
+                an identifier.)*'''
+    }
+
+    Static_Semantics Token_No_Quotes {
+      text = '''A token is neither started nor ended by a quote (`"` or
+                `'`), and quoted text is never a token. A quote in
+                the middle of a token is part of the token, so
+                `abc"def` is a valid token, while `"abc"` and `abc"` are
+                not. It is a static error to provide a string value
+                where a token is expected.'''
+    }
+
+    Static_Semantics Token_Value {
+      text = '''The value of a token is precisely the characters of the
+                token.'''
     }
   }
 
@@ -414,7 +457,8 @@ section "Metamodel (RSL) files" {
       "Integer",
       "Decimal",
       "String",
-      "Markup_String"
+      "Markup_String",
+      "Token"
     ]
   }
 
@@ -453,6 +497,25 @@ section "Metamodel (RSL) files" {
               contents. Any value of type `Markup_String` is
               a valid instance of `String`, but not the
               other way around.'''
+  }
+
+  Static_Semantics Token_Values {
+    text = '''A `Token` is a sequence of one or more characters that
+              contains no whitespace and no comma (see Tokens for
+              the complete set of excluded characters). There is no
+              limit on the length of a Token. A `Token` is written
+              without surrounding quotes in `.trlc` files.'''
+  }
+
+  Static_Semantics Token_String_Equivalence {
+    text = '''Wherever this manual describes the use of a `String` in a
+              check or expression *(for example as operand or
+              parameter of a builtin function, of a relational, adding,
+              or substring operator)*, a `Token` may be used instead and
+              behaves exactly like a `String` with the same value. A
+              `Token` and a `String` with the same value are equal.
+              Any value of type `Token` is a valid instance of
+              `String`, but not the other way around.'''
   }
 
   Static_Semantics Builtin_Functions {
@@ -632,6 +695,13 @@ section "Type declarations" {
       '''
     }
 
+    Static_Semantics Tuple_Field_No_Token {
+      text = '''
+      A tuple field, whether declared directly or as a member of a
+      union type, shall not have the builtin type `Token`.
+      '''
+    }
+
     Static_Semantics Tuple_Separators_All_Or_None {
       text = '''
        A tuple type shall declare separators between all
@@ -737,6 +807,7 @@ section "Type declarations" {
 
       union_member_type ::= qualified_name_RECORD_TYPE
                           | qualified_name_TUPLE_TYPE
+                          | 'Token'
 
       array_declaration ::= '[' INTEGER_lower '..' '*' ']'
                           | '[' INTEGER_lower '..' INTEGER_upper ']'
@@ -834,9 +905,31 @@ section "Type declarations" {
     }
 
     Static_Semantics Union_Type_Valid_Member_Types {
-      text = '''All types listed in a union type shall be record types or
-              tuple types. Builtin types, enumeration types, and array
-              types may not appear in a union type.'''
+      text = '''All types listed in a union type shall be record types,
+              tuple types, or the builtin type `Token`. Other builtin
+              types, enumeration types, and array types may not appear
+              in a union type.'''
+    }
+
+    Static_Semantics Union_Type_Token_Member {
+      text = '''A union type that has `Token` as a member shall not also
+              have a record type or a tuple type with separators as a
+              member. *(A record reference, e.g. `REQ_1`, and many
+              tuple values with separators, e.g. `123@1`, can also be
+              written as tokens, so such a value could not be reliably
+              told apart from a `Token`. Tuple values that contain
+              whitespace are not tokens, but the rule applies to the
+              types, not to individual values.)* Such a
+              union may contain tuple types without separators, as
+              their values are always written in brackets.'''
+    }
+
+    Static_Semantics Union_Type_Token_Value_Selection {
+      text = '''A value of a union-typed component that is written as a
+              token is a value of the `Token` member of the union. A
+              value written using tuple syntax is matched against the
+              tuple members as described in
+              Union_Type_Tuple_Value_Selection.'''
     }
 
     Static_Semantics Union_Type_Tuple_Members_Declared_First {
@@ -1417,20 +1510,20 @@ section "Names" {
 
   Static_Semantics Signature_Len {
     text = '''The builtin function `len` is of arity 1. Its parameter must
-              be of type `String` or an array type. Its
+              be of type `String`, `Token`, or an array type. Its
               return type is `Integer`.'''
   }
 
   Static_Semantics Signature_String_End_Functions {
     text = '''The builtin functions `startswith` and `endswith` are of
               arity 2. All of their parameters must be of
-              type `String`. The return type of either
+              type `String` or `Token`. The return type of either
               function is `Boolean`.'''
   }
 
   Static_Semantics Signature_Matches {
     text = '''The builtin function `matches` is of arity 2. Its parameters
-              must be of type `String`. The return type is
+              must be of type `String` or `Token`. The return type is
               `Boolean`. The second parameter must be a
               valid regular expression. *(It is
               implementation defined which regular
@@ -1644,7 +1737,7 @@ section "Operators" {
 
     Static_Semantics Substring_Domain {
       text = '''Substring tests `not in` and `in` are defined for
-                Strings only. The result is a Boolean.'''
+                Strings and Tokens only. The result is a Boolean.'''
     }
 
     Static_Semantics Array_Membership_Domain {
@@ -1716,7 +1809,7 @@ section "Operators" {
 
     Static_Semantics Binary_Addition_Domain {
       text = '''The binary adding operator `+` is defined for integers,
-                rationals, and strings. The binary
+                rationals, strings, and tokens. The binary
                 subtraction operator `-` is defined for only
                 integers and rationals.'''
     }
@@ -1730,6 +1823,14 @@ section "Operators" {
                 object declaration.)*'''
     }
 
+    Static_Semantics Token_Concatenation_Result {
+      text = '''For the binary adding operator `+` with two operands of
+                type `Token`, the result is of type `String`. This is an
+                exception to Adding_Types. The operands of `+` must
+                still be of the same type, so mixing a `Token` and a
+                `String` operand is a static error.'''
+    }
+
     Static_Semantics Unary_Addition_Domain {
       text = '''The unary adding operator `+`, and the unary subtraction
                 operator `-` is defined only for integers
@@ -1739,7 +1840,8 @@ section "Operators" {
     Static_Semantics Adding_Types {
       text = '''For binary adding operators the types of the operands have
                 to match, and the result is the same type as
-                the two operands. For unary adding operators
+                the two operands, except for `+` on two operands of
+                type `Token` (see Token_Concatenation_Result). For unary adding operators
                 the result is always the same as the
                 operand.'''
     }
@@ -2005,6 +2107,7 @@ section "Record object declarations" {
       value ::= [ adding_operator ] INTEGER
               | [ adding_operator ] DECIMAL
               | STRING
+              | TOKEN
               | qualified_name_RECORD_OBJECT
               | qualified_name_ENUM_TYPE '.' IDENTIFIER_enumeration_literal
               | array_aggregate
@@ -2039,6 +2142,13 @@ section "Record object declarations" {
               of the record type. It is an error to attempt to assign to
               a frozen component *(even if the value assigned would be the
               same value as it's frozen value)*.'''
+  }
+
+  Static_Semantics Valid_Token_Values {
+    text = '''A `TOKEN` value is only valid for a component, array
+              element, or union type of type `Token` (see
+              Token_Context_Sensitive). Elements of an array of `Token`
+              are separated by commas, as usual.'''
   }
 
   Static_Semantics Valid_Enumeration_Literals {
