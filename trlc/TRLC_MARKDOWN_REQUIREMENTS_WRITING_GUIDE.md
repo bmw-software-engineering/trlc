@@ -215,7 +215,8 @@ item_a, OtherPkg.item_b
 
 Fields declared with the builtin type `Token` (see the "Tokens" section of
 the language reference manual) hold a single word. The value is written
-without quotes, in a table row or in a single-line `### FieldName` block:
+without quotes at the start and end, in a table row or in a single-line
+`### FieldName` block:
 
 ```md
 | ref | REQ-123 |
@@ -226,16 +227,19 @@ REQ-123
 
 **Rules:**
 
-- A token contains no whitespace, comma, quote or bracket
+- A token contains no whitespace, comma or bracket
   (`(`, `)`, `[`, `]`, `{`, `}`). A value with whitespace, or a value that
   spans several lines, is an error.
-- Quoted text is an error, because quotes are not part of a token.
-- The text `null` is not a valid token.
+- A token does not start or end with a quote. Quoted text, or a value that
+  starts or ends with a quote, is an error. A quote in the middle of a token
+  (for example `abc"def`) is part of the token.
+- A token cannot contain `//` or `/*`, as in `.trlc` files. A value that
+  contains either sequence is an error.
 - A `Token` array is written like any other plain array (comma, newline or
   `<br>` separated), and each entry must be a single token.
-- A union type may contain `Token`; a single-line unquoted value is then the
-  `Token` member. As in `.trlc` files, such a union cannot also contain a
-  record type or a tuple type with separators.
+- A union type may contain `Token`; a value that is a valid token (see the
+  rules above) is then the `Token` member. As in `.trlc` files, such a union
+  cannot also contain a record type or a tuple type with separators.
 - `Token` values behave like `String` values in checks.
 
 ## Troubleshooting
