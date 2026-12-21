@@ -1,0 +1,79 @@
+{
+  "existing": {},
+  "heading_entry": {
+    "derived_from_cb": [
+      {
+        "item": 1234,
+        "version": null
+      }
+    ],
+    "details": null,
+    "single_cb": {
+      "item": 1234,
+      "version": null
+    },
+    "targets": null
+  },
+  "linked_entry": {
+    "derived_from_cb": [
+      {
+        "item": 1234,
+        "version": null
+      },
+      {
+        "item": 1900,
+        "version": 42
+      }
+    ],
+    "details": null,
+    "single_cb": {
+      "item": 1234,
+      "version": 25
+    },
+    "targets": null
+  },
+  "table_entry": {
+    "derived_from_cb": [
+      {
+        "item": 1234,
+        "version": null
+      }
+    ],
+    "details": [
+      {
+        "item": 1,
+        "patch": null,
+        "revision": null,
+        "version": 2
+      },
+      {
+        "item": 1,
+        "patch": null,
+        "revision": 3,
+        "version": 2
+      },
+      {
+        "item": 1,
+        "patch": 4,
+        "revision": 3,
+        "version": 2
+      }
+    ],
+    "single_cb": {
+      "item": 1234,
+      "version": null
+    },
+    "targets": [
+      {
+        "item": 1234,
+        "version": null
+      },
+      {
+        "item": 1900,
+        "version": 42
+      },
+      "Tuple_Separator_Optional.existing"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

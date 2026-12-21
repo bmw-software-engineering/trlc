@@ -1,0 +1,5 @@
+package requirements
+
+type Software_Requirement {
+  description String
+}

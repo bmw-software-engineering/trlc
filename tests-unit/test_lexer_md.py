@@ -375,6 +375,49 @@ class TestLexerMd(unittest.TestCase):
             ],
         )
 
+    def test_integer_tuple_array_accepts_omitted_optional_component(self):
+        lexer = MD_Lexer(self.mh, "test", "")
+
+        self.assertTrue(
+            lexer._maybe_emit_integer_tuple_array(
+                "1234, 1900@42", Location("test"), (1, 2)
+            )
+        )
+        self.assertEqual(
+            token_pairs(lexer),
+            [
+                ("S_BRA", None),
+                ("INTEGER", 1234),
+                ("COMMA", None),
+                ("INTEGER", 1900),
+                ("AT", None),
+                ("INTEGER", 42),
+                ("S_KET", None),
+            ],
+        )
+
+    def test_integer_tuple_array_rejects_invalid_component_counts(self):
+        for value in ("1", "1@2:3;4@5", "1@"):
+            with self.subTest(value=value):
+                lexer = MD_Lexer(self.mh, "test", "")
+                self.assertFalse(
+                    lexer._maybe_emit_integer_tuple_array(
+                        value, Location("test"), (2, 4)
+                    )
+                )
+                self.assertEqual(token_pairs(lexer), [])
+
+    def test_integer_tuple_array_rejects_malformed_integer_literals(self):
+        for value in ("0x1__2", "0b1_", "0X12", "1234@0x1__2"):
+            with self.subTest(value=value):
+                lexer = MD_Lexer(self.mh, "test", "")
+                self.assertFalse(
+                    lexer._maybe_emit_integer_tuple_array(
+                        value, Location("test"), (1, 2)
+                    )
+                )
+                self.assertEqual(token_pairs(lexer), [])
+
     def test_reference_link_destinations_with_parentheses(self):
         _stab, record_type = make_record_type()
         destinations = (

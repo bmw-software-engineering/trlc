@@ -28,6 +28,12 @@ generated in the following situations:
 
 ### 4.0.1-dev
 
+* [TRLC] Integer tuple arrays in `.trlc.md` files now accept entries
+  with omitted trailing optional components, such as `1234` when a version
+  is optional. Tuple entries with malformed integers (for example `0x1__2`
+  or `0X12`) are now rejected, as in plain TRLC, and the error for invalid
+  entries shows an example for the declared tuple type.
+
 * [LRM, TRLC] Added the builtin type `Token`: an unquoted word without
   whitespace or commas. It behaves like a `String` in checks, may be used
   in arrays and union types, but not in tuples. See the "Tokens" section of

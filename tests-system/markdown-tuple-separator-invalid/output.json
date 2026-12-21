@@ -1,0 +1,52 @@
+markdown-tuple-separator-invalid/requirements.trlc.md:7:1: error: invalid entry '1' in integer tuple array field 'details'
+| Use a value of type 'Detailed_Item' with its declared separators, e.g. '100 @ 100 : 100 ; 100'. Trailing optional fields may be omitted.
+markdown-tuple-separator-invalid/requirements.trlc.md:13:1: error: invalid entry '1 @ 2 : 3 ; 4 @ 5' in integer tuple array field 'details'
+| Use a value of type 'Detailed_Item' with its declared separators, e.g. '100 @ 100 : 100 ; 100'. Trailing optional fields may be omitted.
+markdown-tuple-separator-invalid/requirements.trlc.md:19:1: error: invalid entry '1 @' in integer tuple array field 'details'
+| Use a value of type 'Detailed_Item' with its declared separators, e.g. '100 @ 100 : 100 ; 100'. Trailing optional fields may be omitted.
+markdown-tuple-separator-invalid/requirements.trlc.md:25:1: error: invalid entry '0x1__2' in integer tuple array field 'numeric'
+| Use a value of type 'Numeric_Item' with its declared separators, e.g. '100 @ 100'. Trailing optional fields may be omitted.
+markdown-tuple-separator-invalid/requirements.trlc.md:31:1: error: invalid entry '1' in integer tuple array field 'pairs'
+| Use a value of type 'Pair_Item' with its declared separators, e.g. '100 @ 100'.
+markdown-tuple-separator-invalid/requirements.trlc.md:37:1: error: invalid entry '0x1__2' in integer tuple array field 'many'
+| Use a value of type 'Numeric_Item' with its declared separators, e.g. '100 @ 100'. Trailing optional fields may be omitted.
+markdown-tuple-separator-invalid/requirements.trlc.md:37:1: error: this array requires at least 2 elements (only 1 provided)
+{
+  "excess_components": {
+    "details": [],
+    "many": null,
+    "numeric": null,
+    "pairs": null
+  },
+  "incomplete_component": {
+    "details": [],
+    "many": null,
+    "numeric": null,
+    "pairs": null
+  },
+  "malformed_integer": {
+    "details": null,
+    "many": null,
+    "numeric": [],
+    "pairs": null
+  },
+  "missing_required": {
+    "details": [],
+    "many": null,
+    "numeric": null,
+    "pairs": null
+  },
+  "missing_second_component": {
+    "details": null,
+    "many": null,
+    "numeric": null,
+    "pairs": []
+  },
+  "too_few_entries": {
+    "details": null,
+    "many": [],
+    "numeric": null,
+    "pairs": null
+  }
+}
+Processed 1 model and 1 requirement file and found 7 errors

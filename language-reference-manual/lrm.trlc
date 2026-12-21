@@ -202,13 +202,18 @@ section "Lexing" {
 
   section "Tokens" {
     Terminal Tokens {
-      text = '''A token is an unquoted sequence of one or more
-                characters, none of which is whitespace, a comma, a
-                quote (`"` or `'`), or a bracket (`(`, `)`, `[`, `]`,
-                `{`, `}`). A token shall not contain the character
-                sequences `//` or `/*`.'''
-      def = '''TOKEN ::= [^\s,"'()\[\]{}]+'''
-      examples = ["foobar", "REQ-123", "1.2.3-rc1", "pkg::name", "123@1"]
+      text = '''A token is a sequence of one or more characters, none of
+                which is whitespace, a comma, or a bracket (`(`, `)`,
+                `[`, `]`, `{`, `}`). A token does not start or end with
+                a quote (`"` or `'`), but may contain quotes in between
+                (see Token_No_Quotes). A token ends before the first occurrence of
+                the character sequences `//` or `/*`, which start a
+                comment. *(For example, `REQ-123//note` is the token
+                `REQ-123` followed by a comment.)* A comment cannot be
+                a token, so a value that starts with `//` or `/*` is
+                a comment and not a token.'''
+      def = '''TOKEN ::= [^\s,"'()\[\]{}]([^\s,()\[\]{}]*[^\s,"'()\[\]{}])?'''
+      examples = ["foobar", "REQ-123", "1.2.3-rc1", "pkg::name", "123@1", "abc\"def"]
     }
 
     Static_Semantics Token_Context_Sensitive {
@@ -224,13 +229,12 @@ section "Lexing" {
     }
 
     Static_Semantics Token_No_Quotes {
-      text = '''A token is neither started nor ended by quotes, and quoted
-                text is never a token. It is a static error to provide a
-                string value where a token is expected.'''
-    }
-
-    Static_Semantics Token_Value_Null {
-      text = '''The text `null` is not a valid token value.'''
+      text = '''A token is neither started nor ended by a quote (`"` or
+                `'`), and quoted text is never a token. A quote in
+                the middle of a token is part of the token, so
+                `abc"def` is a valid token, while `"abc"` and `abc"` are
+                not. It is a static error to provide a string value
+                where a token is expected.'''
     }
 
     Static_Semantics Token_Value {
@@ -498,10 +502,9 @@ section "Metamodel (RSL) files" {
   Static_Semantics Token_Values {
     text = '''A `Token` is a sequence of one or more characters that
               contains no whitespace and no comma (see Tokens for
-              the complete set of excluded characters). The maximum
-              length of a Token, if any, is implementation defined,
-              but shall be at least 1000. A `Token` is written
-              without quotes in `.trlc` files.'''
+              the complete set of excluded characters). There is no
+              limit on the length of a Token. A `Token` is written
+              without surrounding quotes in `.trlc` files.'''
   }
 
   Static_Semantics Token_String_Equivalence {
@@ -911,9 +914,12 @@ section "Type declarations" {
     Static_Semantics Union_Type_Token_Member {
       text = '''A union type that has `Token` as a member shall not also
               have a record type or a tuple type with separators as a
-              member. *(A record reference and a tuple value with
-              separators, e.g. `REQ_1` and `123@1`, are also valid
-              tokens, so the value could not be told apart.)* Such a
+              member. *(A record reference, e.g. `REQ_1`, and many
+              tuple values with separators, e.g. `123@1`, can also be
+              written as tokens, so such a value could not be reliably
+              told apart from a `Token`. Tuple values that contain
+              whitespace are not tokens, but the rule applies to the
+              types, not to individual values.)* Such a
               union may contain tuple types without separators, as
               their values are always written in brackets.'''
     }
@@ -1818,9 +1824,11 @@ section "Operators" {
     }
 
     Static_Semantics Token_Concatenation_Result {
-      text = '''When `+` is used to concatenate strings or tokens, the
-                result is always a `String`, even if all operands are
-                of type `Token`.'''
+      text = '''For the binary adding operator `+` with two operands of
+                type `Token`, the result is of type `String`. This is an
+                exception to Adding_Types. The operands of `+` must
+                still be of the same type, so mixing a `Token` and a
+                `String` operand is a static error.'''
     }
 
     Static_Semantics Unary_Addition_Domain {
@@ -1832,7 +1840,8 @@ section "Operators" {
     Static_Semantics Adding_Types {
       text = '''For binary adding operators the types of the operands have
                 to match, and the result is the same type as
-                the two operands. For unary adding operators
+                the two operands, except for `+` on two operands of
+                type `Token` (see Token_Concatenation_Result). For unary adding operators
                 the result is always the same as the
                 operand.'''
     }

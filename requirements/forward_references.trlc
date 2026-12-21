@@ -1,0 +1,190 @@
+package forward_references
+import requirements
+
+requirements.Software_Requirement Forward_Declaration_Stub_Created {
+  description = '''
+    The method Parser.parse_qualified_name SHALL create an instance of the class
+    Record_Type, mark it with Record_Type.mark_forward_decl, register it in the
+    symbol table of the current package and return it,
+    IF the name is not yet declared, the parameter allow_forward is true, the file
+    kind is "rsl" and the required subclass is Type or Record_Type.
+
+    The created Record_Type SHALL have no parent and SHALL NOT be abstract.
+  '''
+}
+
+requirements.Software_Requirement Forward_Declaration_Not_Created_Elsewhere {
+  description = '''
+    The method Parser.parse_qualified_name SHALL NOT create a forward declaration
+    and SHALL call Scope.lookup, which reports the error "unknown symbol <name>",
+    IF the name is not yet declared, the parameter for_extends is false, and at
+    least one of the following applies: the parameter allow_forward is false, the
+    file kind is not "rsl", or the required subclass is neither Type nor
+    Record_Type.
+
+    The error for an undeclared parent type is specified in
+    Extends_Cannot_Forward_Reference.
+  '''
+}
+
+requirements.Software_Requirement Forward_Declaration_Not_Created_For_Open_Tuple {
+  description = '''
+    The method Parser.parse_qualified_name SHALL NOT create a forward declaration
+    and SHALL call Message_Handler.error with the message "unknown symbol <name>"
+    and an explanation to declare the name before using it,
+    IF the name is contained in Parser.unavailable_tuple_types.
+  '''
+}
+
+requirements.Software_Requirement Record_Types_May_Be_Forward_Referenced {
+  description = '''
+    The method Parser.parse_record_component SHALL call
+    Parser.parse_qualified_name with the parameter allow_forward set to true for
+    the type of a component, so that a component may use a record type declared
+    later in the same ".rsl" file, including when two record types refer to one
+    another.
+  '''
+}
+
+requirements.Software_Requirement Record_Declaration_Completes_Stub {
+  description = '''
+    The method Parser.parse_record_declaration SHALL complete the existing
+    Record_Type object instead of creating a new one, by calling
+    Record_Type.clear_forward_decl and setting its parent, abstract flag,
+    description, location and components,
+    IF the symbol table of the current package contains a forward declaration with
+    the name of the declared record type.
+
+    Therefore, all earlier references SHALL refer to the same Record_Type object.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Field_Forward_References_Record_Type {
+  description = '''
+    The method Parser.parse_tuple_field SHALL call Parser.parse_qualified_name with
+    the parameter allow_forward set to true, and SHALL call
+    Record_Type.set_forward_decl_context with the value "tuple_field" on a
+    resulting forward declaration, so that a tuple field may use a record type
+    declared later in the same ".rsl" file.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Types_May_Be_Forward_Referenced {
+  description = '''
+    The method Parser.parse_tuple_declaration SHALL change the class of the existing
+    forward declaration to Tuple_Type, call clear_forward_decl, and initialize its
+    components, separators and declaration order,
+    IF a forward declaration with the name of the declared tuple exists that was
+    used by a record component, so that a record component may use a tuple type
+    declared later in the same ".rsl" file.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Fields_Cannot_Forward_Reference_Tuples {
+  description = '''
+    The method Parser.parse_tuple_declaration SHALL call Message_Handler.error with
+    the location of the first use of the name, the message "unknown symbol <name>" and an
+    explanation to declare the tuple before the tuple field that uses it,
+    IF the forward declaration has the context "tuple_field".
+
+    The error SHALL be fatal.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Types_Cannot_Reference_Tuples_Cyclically {
+  description = '''
+    The method Parser.parse_tuple_declaration SHALL reject a direct or indirect
+    cycle between tuple types declared in the same ".rsl" file by the error
+    specified in Tuple_Fields_Cannot_Forward_Reference_Tuples, as at least one
+    tuple field of every such cycle refers forward to a tuple.
+
+    The method Parser.parse_tuple_declaration SHALL also reject a tuple field
+    that refers to the tuple type being declared, as that tuple type is not yet
+    available to its own fields. The error is "unknown symbol <name>".
+
+    Therefore, the graph of tuple types SHALL be acyclic after parsing.
+  '''
+}
+
+requirements.Software_Requirement Tuple_Fields_Cannot_Forward_Reference_Enumerations {
+  description = '''
+    The method Parser.parse_enum_declaration SHALL call Message_Handler.error with
+    the location of the first use of the name and the message "unknown symbol <name>", with
+    the parameter fatal set to false,
+    IF the forward declaration with the name of the declared enumeration has the
+    context "tuple_field".
+  '''
+}
+
+requirements.Software_Requirement Union_Members_May_Be_Forward_Referenced {
+  description = '''
+    The method Parser.parse_union_type SHALL call Parser.parse_qualified_name with
+    the parameter allow_forward set to true for every member type, and SHALL call
+    Record_Type.set_forward_union_use with the location of the member on a
+    resulting forward declaration, so that a union may include a record type
+    declared later in the same ".rsl" file.
+  '''
+}
+
+requirements.Software_Requirement Union_Members_Cannot_Be_Enumeration_Types {
+  description = '''
+    The method Parser.parse_enum_declaration SHALL call Message_Handler.error with
+    the location returned by get_forward_union_use, the message "Enumeration_Type
+    <name> is not a Record_Type" and an explanation that all members of a union
+    type must be record or tuple types,
+    IF the forward declaration with the name of the declared enumeration was used
+    as member of a union.
+  '''
+}
+
+requirements.Software_Requirement Union_Tuple_Members_Must_Be_Declared_First {
+  description = '''
+    The method Parser.parse_tuple_declaration SHALL call Message_Handler.error with
+    the location returned by get_forward_union_use and the message "Tuple_Type
+    <name> must be declared before its use in a union",
+    IF the forward declaration with the name of the declared tuple was used as
+    member of a union.
+  '''
+}
+
+requirements.Software_Requirement Union_Type_Record_Members_Return_Record_Types {
+  description = '''
+    The method Union_Type.record_members SHALL return only those member types that
+    are instances of Record_Type.
+
+    The method Union_Type.ensure_supported_members SHALL raise TRLC_Error,
+    IF a member type is neither an instance of Record_Type nor of Tuple_Type.
+  '''
+}
+
+requirements.Software_Requirement Extends_Cannot_Forward_Reference {
+  description = '''
+    The method Parser.parse_qualified_name SHALL call
+    Parser.error_extends_undeclared with the name token,
+    IF the parameter for_extends is true and the parent type is not yet declared.
+
+    The error SHALL state that the type cannot be extended before it is declared.
+  '''
+}
+
+requirements.Software_Requirement Checks_Cannot_Forward_Reference_Types {
+  description = '''
+    The method Parser.parse_check_block SHALL call Message_Handler.error with the
+    message "unknown symbol <name>",
+    IF a name in a check refers to a type or a component of a type that is only
+    declared later in the same ".rsl" file.
+  '''
+}
+
+requirements.Software_Requirement Unresolved_Forward_Declarations_Reported {
+  description = '''
+    The method Source_Manager.verify_unresolved_forward_types SHALL call
+    Message_Handler.error with the location of the forward declaration, the message
+    "unknown symbol <name>" and an explanation that the name is used but never
+    declared, for every type in every package for which is_forward_decl is true,
+    and SHALL return false,
+    IF at least one such type exists after all ".rsl" files have been parsed.
+
+    The errors SHALL be non-fatal, so that all unresolved names are reported.
+  '''
+}

@@ -1,0 +1,30 @@
+package Tuple_Separator_Invalid
+
+tuple Detailed_Item {
+  item Integer
+  separator @
+  version Integer
+  separator :
+  revision optional Integer
+  separator ;
+  patch optional Integer
+}
+
+tuple Numeric_Item {
+  id Integer
+  separator @
+  version optional Integer
+}
+
+tuple Pair_Item {
+  first Integer
+  separator @
+  second Integer
+}
+
+type Requirement {
+  details optional Detailed_Item [1 .. *]
+  numeric optional Numeric_Item [1 .. *]
+  many optional Numeric_Item [2 .. *]
+  pairs optional Pair_Item [1 .. *]
+}
