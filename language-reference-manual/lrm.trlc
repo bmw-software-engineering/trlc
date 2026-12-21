@@ -912,7 +912,7 @@ section "Type declarations" {
     }
 
     Static_Semantics Union_Type_Token_Member {
-      text = '''A union type that has `Token` as a member shall not also
+      text = '''A union type that has `Token` as a member shall not
               have a record type or a tuple type with separators as a
               member. *(A record reference, e.g. `REQ_1`, and many
               tuple values with separators, e.g. `123@1`, can also be
