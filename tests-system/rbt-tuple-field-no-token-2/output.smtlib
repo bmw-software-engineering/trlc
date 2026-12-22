@@ -1,0 +1,4 @@
+b [Token, Pair]
+  ^ rbt-tuple-field-no-token-2/token.rsl:10: error: tuple field cannot have type Token
+  | a token is written without delimiters and could not be told apart from the rest of the tuple value; use String instead
+Processed 1 model and 0 requirement files and found 1 error

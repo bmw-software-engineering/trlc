@@ -63,6 +63,7 @@ class Node(metaclass=ABCMeta):
                Builtin_Decimal
                Builtin_String
                Builtin_Markup_String
+               Builtin_Token
                Package bar
                   Symbol_Table
                      Record_Type MyType

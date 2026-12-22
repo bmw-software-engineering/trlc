@@ -1,0 +1,5 @@
+package Token_Test
+
+type Item {
+  ids Token [1 .. *]
+}

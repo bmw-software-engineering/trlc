@@ -163,7 +163,7 @@ All LRM separator kinds are supported: `@`, `:`, `;`, and plain identifier (e.g.
 ## Plain (Non-Tuple) Arrays
 
 Fields declared as an array of a non-tuple type -- `Integer`, `Decimal`,
-`Boolean`, `String`, an enum, or a plain record reference -- can also be
+`Boolean`, `String`, `Token`, an enum, or a plain record reference -- can also be
 written directly in Markdown, the same way as tuple-reference arrays.
 
 **Supported layouts:**
@@ -199,6 +199,7 @@ item_a, OtherPkg.item_b
 - Each entry must match the field's declared element type:
   - `Integer`/`Decimal`: a plain number, optionally signed (e.g. `-3`, `2.5`).
   - `Boolean`: `true` or `false`.
+  - `Token`: a single unquoted word (see "Token Fields" below).
   - `String`: plain text, or a double-quoted string (e.g. `"alpha"`). Use quotes
     if the value itself must contain a comma.
   - An enum: `EnumType.Literal` (qualified the same way as a scalar enum value).
@@ -209,6 +210,28 @@ item_a, OtherPkg.item_b
   tuple-reference arrays.
 - Do **not** use bracket notation `[...]` — it conflicts with Markdown URL
   syntax and produces an error, same as for tuple-reference arrays.
+
+## Token Fields
+
+A field of type `Token` is written as a single unquoted word in a table
+cell or a single-line `### FieldName` block:
+
+```md
+| ref | REQ-123 |
+
+### ref
+REQ-123
+```
+
+Tokens cannot contain whitespace, commas, quotes, brackets, or the comment
+delimiters `//` and `/*`. The text `null` is not a valid token. A `Token`
+array uses comma, newline, or `<br>` separators, with one token per entry.
+
+A union may contain record types and `Token`. In a Markdown value of such
+a union, identifier-shaped entries are interpreted as record references;
+other valid token spellings (for example `SampleType.Record@1`) are
+interpreted as tokens. Therefore, a plain identifier-shaped token cannot
+be distinguished from a record reference in that union.
 
 ## Troubleshooting
 

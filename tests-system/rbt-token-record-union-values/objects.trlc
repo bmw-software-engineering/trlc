@@ -1,0 +1,19 @@
+package Integrator
+
+import ScoreReq
+
+ScoreReq.FailureMode FM_INT_STARTUP {
+  description = "The startup sequence completes"
+}
+
+ScoreReq.AoU AOU_INT_LOCAL {
+  mitigates = [FM_INT_STARTUP]
+}
+
+ScoreReq.AoU AOU_INT_EXTERNAL {
+  mitigates = [SampleType.ShmemCreatedWrongName@1]
+}
+
+ScoreReq.AoU AOU_INT_BOTH {
+  mitigates = [FM_INT_STARTUP, SampleType.ShmemCreatedWrongName@1]
+}

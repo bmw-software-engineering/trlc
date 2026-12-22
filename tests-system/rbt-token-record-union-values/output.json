@@ -1,0 +1,22 @@
+{
+  "AOU_INT_BOTH": {
+    "mitigates": [
+      "Integrator.FM_INT_STARTUP",
+      "SampleType.ShmemCreatedWrongName@1"
+    ]
+  },
+  "AOU_INT_EXTERNAL": {
+    "mitigates": [
+      "SampleType.ShmemCreatedWrongName@1"
+    ]
+  },
+  "AOU_INT_LOCAL": {
+    "mitigates": [
+      "Integrator.FM_INT_STARTUP"
+    ]
+  },
+  "FM_INT_STARTUP": {
+    "description": "The startup sequence completes"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

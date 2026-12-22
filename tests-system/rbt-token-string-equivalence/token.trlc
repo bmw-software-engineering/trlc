@@ -1,0 +1,15 @@
+package Token_Test
+
+Item Valid {
+  id    = REQ-001
+  name  = "a b"
+  other = -x
+  ids   = [REQ-001, REQ-002]
+}
+
+Item Invalid {
+  id    = REQ-002
+  name  = "REQ-002"
+  other = REQ-002
+  ids   = [REQ-001]
+}

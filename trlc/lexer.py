@@ -152,13 +152,14 @@ class Token(Token_Base):
         "INTEGER": "integer literal",
         "DECIMAL": "decimal literal",
         "STRING": "string literal",
+        "TOKEN": "token",
     }
 
     def __init__(
         self, location, kind, value=None, ast_link=None, recovery_array_size=None
     ):
         assert kind in Token.KIND
-        if kind in ("COMMENT", "IDENTIFIER", "KEYWORD", "OPERATOR", "STRING"):
+        if kind in ("COMMENT", "IDENTIFIER", "KEYWORD", "OPERATOR", "STRING", "TOKEN"):
             assert isinstance(value, str)
         elif kind == "INTEGER":
             assert isinstance(value, int)
@@ -178,6 +179,9 @@ class Token(Token_Base):
             return "%s_Token(%s)" % (self.kind, self.value)
 
 
+TOKEN_EXCLUDED_CHARS = frozenset(",\"'()[]{}")
+
+
 class Lexer_Base(metaclass=ABCMeta):
     def __init__(self, mh, content):
         assert isinstance(mh, Message_Handler)
@@ -186,6 +190,12 @@ class Lexer_Base(metaclass=ABCMeta):
         self.content = content
         self.length = len(self.content)
         self.tokens = []
+
+        # Set by the parser when the next value is a Token (or a union
+        # with Token as a member). The next non-comment token is then
+        # lexed as an unquoted token.
+        self.expect_token = False
+        self.expect_record_or_token = False
 
         self.lexpos = -3
         self.line_no = 0
@@ -207,6 +217,45 @@ class Lexer_Base(metaclass=ABCMeta):
         # lobster-trace: LRM.Integers
         # lobster-trace: LRM.Decimals
         return char.isascii() and char.isdigit()
+
+    @staticmethod
+    def is_token_char(char):
+        # lobster-trace: LRM.Tokens
+        return not char.isspace() and char not in TOKEN_EXCLUDED_CHARS
+
+    def record_reference_spelling_ahead(self):
+        """Return whether the next token has qualified-record-name syntax."""
+        end = self.lexpos
+        while end < self.length:
+            char = self.content[end]
+            if not self.is_token_char(char):
+                break
+            if char == "/" and end + 1 < self.length:
+                if self.content[end + 1] in ("/", "*"):
+                    break
+            end += 1
+
+        parts = self.content[self.lexpos : end].split(".")
+        if not parts:
+            return False
+
+        for part in parts:
+            if not part or not self.is_alpha(part[0]):
+                return False
+            if part in TRLC_Lexer.KEYWORDS:
+                return False
+            if not all(self.is_alnum(char) or char == "_" for char in part[1:]):
+                return False
+
+        return True
+
+    def should_lex_token(self):
+        if not self.expect_token or not self.is_token_char(self.cc):
+            return False
+        if self.expect_record_or_token:
+            if self.record_reference_spelling_ahead():
+                return False
+        return True
 
     @staticmethod
     def is_alnum(char):
@@ -331,6 +380,8 @@ class TRLC_Lexer(Lexer_Base):
 
         # Return if we're done
         if self.cc is None:
+            self.expect_token = False
+            self.expect_record_or_token = False
             return None
 
         start_pos = self.lexpos
@@ -349,6 +400,17 @@ class TRLC_Lexer(Lexer_Base):
             while self.nc and not (self.cc == "*" and self.nc == "/"):
                 self.advance()
             self.advance()
+
+        elif self.should_lex_token():
+            # lobster-trace: LRM.Tokens
+            # lobster-trace: LRM.Token_Context_Sensitive
+            kind = "TOKEN"
+            while (
+                self.nc
+                and self.is_token_char(self.nc)
+                and not (self.nc == "/" and self.nnc in ("/", "*"))
+            ):
+                self.advance()
 
         elif self.is_alpha(self.cc):
             # lobster-trace: LRM.Identifier
@@ -616,7 +678,18 @@ class TRLC_Lexer(Lexer_Base):
             end_pos=min(self.lexpos, self.length - 1),
         )
 
-        if kind == "IDENTIFIER":
+        if kind != "COMMENT":
+            self.expect_token = False
+            self.expect_record_or_token = False
+
+        if kind == "TOKEN":
+            # lobster-trace: LRM.Token_Value
+            # lobster-trace: LRM.Token_Value_Null
+            value = sref.text()
+            if value == "null":
+                kind = "KEYWORD"
+
+        elif kind == "IDENTIFIER":
             value = sref.text()
             if value in TRLC_Lexer.KEYWORDS:
                 # lobster-trace: LRM.TRLC_Keywords

@@ -1,0 +1,12 @@
+{
+  "By_Record": {
+    "ref": "Token_Test.Existing"
+  },
+  "By_Token": {
+    "ref": "external-id"
+  },
+  "Existing": {
+    "id": "present"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

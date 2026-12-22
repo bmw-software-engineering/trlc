@@ -1,0 +1,6 @@
+package Token_Test
+
+tuple Pair {
+  a Integer
+  b Token
+}

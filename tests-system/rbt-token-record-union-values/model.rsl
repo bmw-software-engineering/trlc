@@ -1,0 +1,12 @@
+package ScoreReq
+
+type FailureMode {
+  description String
+}
+
+type ControlMeasure {
+  mitigates optional [FailureMode, Token][1 .. *]
+}
+
+type AoU extends ControlMeasure {
+}

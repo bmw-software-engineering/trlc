@@ -1,0 +1,10 @@
+package MdTokenUnion
+
+type Item {
+  name String
+}
+
+type Holder {
+  ref  [Item, Token]
+  refs [Item, Token] [1 .. *]
+}

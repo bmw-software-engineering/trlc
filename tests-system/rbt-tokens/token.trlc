@@ -1,0 +1,30 @@
+package Token_Test
+
+Item Simple {
+  id = REQ-123
+}
+
+Item Looks_Like_Other_Tokens {
+  id      = 1.2.3-rc1
+  aliases = [pkg::name, 123@1, true, abs, 42, nullable, /usr/bin, a;b, x=y]
+  label   = false
+}
+
+Item Comments_End_Tokens {
+  id      = foo/* a comment */
+  aliases = [a, // a comment
+             b,
+             c/d,
+             e/* another comment */]
+  note    = "text"
+}
+
+Item Tight { id = x}
+
+Item Unicode_Token {
+  id = größe-€
+}
+
+Fixed Frozen {
+  id = z
+}

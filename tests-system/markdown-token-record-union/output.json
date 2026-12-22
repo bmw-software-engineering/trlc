@@ -1,0 +1,19 @@
+{
+  "By_record": {
+    "ref": "MdTokenUnion.Known",
+    "refs": [
+      "MdTokenUnion.Known",
+      "external-1"
+    ]
+  },
+  "By_token": {
+    "ref": "external-2",
+    "refs": [
+      "external-3"
+    ]
+  },
+  "Known": {
+    "name": "known item"
+  }
+}
+Processed 1 model and 2 requirement files and found no issues

@@ -1,0 +1,10 @@
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: id must end with 1
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: concatenation
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: concatenation with a string
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: concatenation with a string first
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: id and other must differ
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: token equals string
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: string and token must differ
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: token in token array
+rbt-token-string-equivalence/token.trlc:11:11: trlc check error: oneof
+Processed 1 model and 1 requirement file and found 9 errors
