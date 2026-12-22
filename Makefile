@@ -24,7 +24,7 @@ test-all: unit-tests system-tests-all
 coverage:
 	coverage combine -q
 	coverage html --rcfile=coverage.cfg
-	coverage report --rcfile=coverage.cfg --fail-under=90
+	coverage report --rcfile=coverage.cfg --fail-under=92
 
 # bazel equivalent: bazel test //tests-unit/...
 unit-tests:
