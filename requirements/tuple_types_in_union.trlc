@@ -1,0 +1,229 @@
+package tuple_types_in_union
+import requirements
+
+requirements.Software_Requirement Union_Accepts_Record_And_Tuple_Members {
+  description = '''
+    The method Parser.parse_union_type SHALL create an instance of the class
+    Union_Type whose member list contains the listed types in declaration order,
+    IF each listed type is an instance of Record_Type or Tuple_Type.
+
+    The listed types MAY mix Record_Type and Tuple_Type instances.
+  '''
+}
+
+requirements.Software_Requirement Union_Rejects_Other_Member_Types {
+  description = '''
+    The method Parser.parse_union_type SHALL report the error
+    "<class> <name> is not a Record_Type", where <class> is the class name of
+    the listed type, e.g. "Enumeration_Type E is not a Record_Type",
+    IF a listed type is neither an instance of Record_Type nor of Tuple_Type.
+  '''
+}
+
+requirements.Software_Requirement Union_Rejects_Duplicate_Members {
+  description = '''
+    The method Parser.parse_union_type SHALL report the error
+    "duplicate type <name> in union" and SHALL NOT add the type to the member list
+    a second time, IF the same type is listed more than once in a union.
+
+    The error SHALL be non-fatal.
+  '''
+}
+
+requirements.Software_Requirement Union_Tuple_Members_Declared_First {
+  description = '''
+    The method Parser.parse_tuple_declaration SHALL report the error
+    "Tuple_Type <name> must be declared before its use in a union" with the
+    explanation "declare the tuple type before the union that lists it",
+    IF a forward-declared type that is listed in a union, and which has been
+    marked with set_forward_union_use, is later declared as a tuple.
+
+    The location of the error SHALL be the location recorded by
+    set_forward_union_use, i.e. the place where the union lists the type.
+  '''
+}
+
+requirements.Software_Requirement Union_Forward_Enumeration_Rejected {
+  description = '''
+    The method Parser.parse_enum_declaration SHALL report the error
+    "Enumeration_Type <name> is not a Record_Type" with the explanation
+    "all members of a union type must be record or tuple types",
+    IF a forward-declared type that is listed in a union, and which has been
+    marked with set_forward_union_use, is later declared as an enumeration.
+
+    The location of the error SHALL be the location recorded by
+    set_forward_union_use.
+  '''
+}
+
+requirements.Software_Requirement Union_Separator_Tuple_Ambiguity {
+  description = '''
+    The method Parser.parse_union_type SHALL report the error
+    "tuple type <name> makes this union ambiguous" with an explanation that
+    asks the user to make a later field mandatory or to remove the record type,
+    IF the union contains at least one Record_Type member and a Tuple_Type
+    member for which all of the following applies:
+
+    * the tuple has separators,
+    * the type of the first field is a Record_Type, an Enumeration_Type or a
+      Union_Type, and
+    * all fields after the first field are optional.
+
+    The check SHALL NOT be applied, IF the union contains no Record_Type member.
+  '''
+}
+
+requirements.Software_Requirement Union_Value_Tuple_Selection {
+  description = '''
+    The method Parser.select_union_tuple_type SHALL return the tuple member of
+    the union that matches the upcoming tokens, IF exactly one candidate tuple
+    member matches.
+
+    A tuple member is a candidate, IF Parser.value_end_offset returns a position
+    (not None) for it starting at the next token, and one of the following
+    applies:
+
+    * the next token is an opening parenthesis and the tuple has no separators,
+      or
+    * the next token is not an opening parenthesis and the tuple has separators
+      (Parser.value_starts_with_type decides whether a token sequence can start
+      a value of the tuple).
+
+    The method SHALL return None, IF no candidate matches.
+  '''
+}
+
+requirements.Software_Requirement Union_Value_Tuple_Ambiguous {
+  description = '''
+    The method Parser.select_union_tuple_type SHALL report the error
+    "tuple value is ambiguous for union type <name>" with the explanation
+    "use tuple alternatives with distinct literal syntax",
+    IF more than one candidate tuple member matches the upcoming tokens.
+  '''
+}
+
+requirements.Software_Requirement Union_Value_Parsed_As_Selected_Tuple {
+  description = '''
+    The method Parser.parse_value SHALL parse the value as the tuple type that
+    is returned by Parser.select_union_tuple_type and return the resulting
+    Tuple_Aggregate, IF the expected type is a Union_Type and
+    Parser.select_union_tuple_type returned a tuple type.
+  '''
+}
+
+requirements.Software_Requirement Union_Value_Record_Reference {
+  description = '''
+    The method Parser.parse_value SHALL call Parser.parse_record_reference and
+    return its result, IF the expected type is a Union_Type,
+    Parser.select_union_tuple_type returned None, and the union has at least one
+    Record_Type member.
+  '''
+}
+
+requirements.Software_Requirement Union_Value_Without_Record_Members {
+  description = '''
+    The method Parser.parse_value SHALL report the error
+    "expected a value for one of the tuple types in <name>" at the location of
+    the next token, IF the expected type is a Union_Type,
+    Parser.select_union_tuple_type returned None, and the union has no
+    Record_Type member.
+  '''
+}
+
+requirements.Software_Requirement Union_Field_Map {
+  description = '''
+    The method Union_Type.get_field_map SHALL return a dictionary that contains
+    one entry for each distinct field name found in any member of the union,
+    including tuple members.
+
+    Each entry SHALL provide the keys "component", "n_typ", "count", "total" and
+    "optional_in_any":
+
+    * "count" is the number of members that have the field,
+    * "total" is the number of members of the union,
+    * "n_typ" is the type of the field, or None, IF at least two members declare
+      the field with different types, and
+    * "optional_in_any" is true, IF the field is optional in at least one member.
+  '''
+}
+
+requirements.Software_Requirement Union_Field_Access {
+  description = '''
+    The method Parser.parse_name SHALL create a Field_Access_Expression with
+    is_union_access set to true, IF the prefix has the type Union_Type and the
+    field name is contained in the result of Union_Type.get_field_map.
+
+    The method SHALL report the error
+    "field <field> does not exist in any member of union type <name>",
+    IF the field name is not contained in the result of
+    Union_Type.get_field_map.
+
+    The method SHALL report the error
+    "field <field> has conflicting types in members of union type <name>",
+    IF the "n_typ" entry for the field is None.
+
+    The attribute is_universal of the expression SHALL be true, IF and only IF
+    the "count" entry equals the "total" entry.
+  '''
+}
+
+requirements.Software_Requirement Union_Partial_Field_Access {
+  description = '''
+    The method Field_Access_Expression.evaluate SHALL return a Value with the
+    value None, IF the field is not present in the evaluated record or tuple
+    value.
+
+    The method Field_Access_Expression.can_be_null SHALL return true, IF
+    is_union_access is true and is_universal is false.
+
+    The method Parser.parse_name SHALL report the lint check
+    "field <field> exists only in <count> of <total> members of union type <name>;
+    accessing it on other members returns null" in category
+    union_partial_field_access, IF the lint mode is active and is_universal is
+    false.
+  '''
+}
+
+requirements.Software_Requirement Union_Equality {
+  description = '''
+    The method Binary_Expression.__init__ SHALL accept the operators "=" and
+    "!=" with at least one operand of type Union_Type, IF both operands are of
+    type Union_Type, Record_Type or Tuple_Type and at least one pair of members
+    of the operand types exists, for which one of the following applies:
+
+    * both members are Record_Type instances and one is a subclass of the other
+      (Record_Type.is_subclass_of), or
+    * both members are the identical Tuple_Type instance.
+
+    The method SHALL report the error "type mismatch: <lhs> and <rhs> do not
+    match", IF no such pair exists.
+
+    The method SHALL call Union_Type.ensure_supported_members for each operand of
+    type Union_Type before comparing members.
+  '''
+}
+
+requirements.Software_Requirement Union_Single_Member_Lint {
+  description = '''
+    The method Linter.verify_type SHALL report the lint check
+    "union type with a single member is equivalent to a plain record reference"
+    in category union_single_type, IF a Union_Type has exactly one member and
+    this member is a Record_Type.
+
+    The method SHALL report the lint check
+    "union type with a single tuple member is equivalent to a plain tuple type"
+    in category union_single_type, IF a Union_Type has exactly one member and
+    this member is a Tuple_Type.
+  '''
+}
+
+requirements.Software_Requirement Union_Redundant_Subtype_Lint {
+  description = '''
+    The method Linter.verify_type SHALL report the lint check
+    "<sub> is a subtype of <super> which is already in this union" in category
+    union_redundant_subtype, IF a Union_Type contains two distinct Record_Type
+    members of which one is a subclass of the other.
+
+    The check SHALL NOT consider Tuple_Type members.
+  '''
+}
