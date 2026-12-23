@@ -1,0 +1,5 @@
+version == "1.0" or version.major == 1, "version is 1.0"
+                            ^^^^^ rbt-union-type-token-member/test.rsl:15: issue: field major exists only in 1 of 2 members of union type [Token, Version]; accessing it on other members returns null [union_partial_field_access]
+version [Token, Version]
+        ^ rbt-union-type-token-member/test.rsl:9: warning: union types with a Token member not yet supported in VCG
+Processed 1 model and 1 requirement file and found 2 warnings

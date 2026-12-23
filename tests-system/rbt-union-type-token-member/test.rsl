@@ -1,0 +1,16 @@
+package Test
+
+tuple Version {
+  major Integer
+  minor Integer
+}
+
+type Requirement {
+  version [Token, Version]
+  history [Token, Version] [0..*]
+  optional_version optional [Token, Version]
+}
+
+checks Requirement {
+  version == "1.0" or version.major == 1, "version is 1.0"
+}

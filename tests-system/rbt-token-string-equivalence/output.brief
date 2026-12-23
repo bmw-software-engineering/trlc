@@ -1,0 +1,9 @@
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: id equals title
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: title equals id
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: same length
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: id ends with -1
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: id in title
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: tags contain REQ-1
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: tags contain id
+rbt-token-string-equivalence/test.trlc:9:13: trlc check error: first tag
+Processed 1 model and 1 requirement file and found 8 errors

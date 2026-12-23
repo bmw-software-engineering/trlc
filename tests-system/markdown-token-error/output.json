@@ -1,0 +1,39 @@
+markdown-token-error/req.trlc.md:8:1: error: invalid value 'REQ 123' for Token field 'ref'
+| a token must not contain whitespace. Write a single word without quotes, e.g. 'potato'.
+markdown-token-error/req.trlc.md:18:1: error: invalid value '"REQ-123"' for Token field 'ref'
+| a token must neither start nor end with a quote. Write a single word without quotes, e.g. 'potato'.
+markdown-token-error/req.trlc.md:29:1: error: invalid value 'a//b' for Token field 'alias'
+| a token must not contain '//' or '/*'. Write a single word without quotes, e.g. 'potato'.
+markdown-token-error/req.trlc.md:40:1: error: invalid entry 'b c' in array field 'tags'
+| Expected a value of type 'Token', separated by commas or newlines, e.g. 'foo, bar'.
+{
+  "REQ_COMMENT": {
+    "alias": "potato",
+    "ref": "REQ-1",
+    "tags": [
+      "a"
+    ]
+  },
+  "REQ_QUOTED": {
+    "alias": null,
+    "ref": "potato",
+    "tags": [
+      "a"
+    ]
+  },
+  "REQ_TAGS": {
+    "alias": null,
+    "ref": "REQ-1",
+    "tags": [
+      "potato"
+    ]
+  },
+  "REQ_WHITESPACE": {
+    "alias": null,
+    "ref": "potato",
+    "tags": [
+      "a"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found 4 errors

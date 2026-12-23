@@ -1,0 +1,31 @@
+{
+  "decimal_like": {
+    "count": 42,
+    "enabled": false,
+    "label": "1.2.3",
+    "name": "1.2.3",
+    "ratio": 0.25
+  },
+  "identifier_like": {
+    "count": -1,
+    "enabled": false,
+    "label": "package",
+    "name": "package",
+    "ratio": -1.5
+  },
+  "integer_like": {
+    "count": 42,
+    "enabled": true,
+    "label": "42",
+    "name": "42",
+    "ratio": 1.5
+  },
+  "keyword_like": {
+    "count": 1,
+    "enabled": true,
+    "label": "true",
+    "name": "true",
+    "ratio": 2.0
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

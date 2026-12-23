@@ -1,0 +1,14 @@
+package Test
+
+type Requirement {
+  id Token
+  alias optional Token
+  tags Token [0..*]
+  version Token = 0.0.1
+  note Token = null
+  freeze_me Token
+}
+
+type Frozen_Requirement extends Requirement {
+  freeze freeze_me = fixed-value
+}

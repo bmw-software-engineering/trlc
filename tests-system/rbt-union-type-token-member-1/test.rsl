@@ -1,0 +1,7 @@
+package Test
+
+type Other {}
+
+type Requirement {
+  parent [Other, Token]
+}

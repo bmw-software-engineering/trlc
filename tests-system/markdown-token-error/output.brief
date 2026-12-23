@@ -1,0 +1,5 @@
+markdown-token-error/req.trlc.md:8:1: trlc error: invalid value 'REQ 123' for Token field 'ref'
+markdown-token-error/req.trlc.md:18:1: trlc error: invalid value '"REQ-123"' for Token field 'ref'
+markdown-token-error/req.trlc.md:29:1: trlc error: invalid value 'a//b' for Token field 'alias'
+markdown-token-error/req.trlc.md:40:1: trlc error: invalid entry 'b c' in array field 'tags'
+Processed 1 model and 1 requirement file and found 4 errors

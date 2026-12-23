@@ -1,0 +1,4 @@
+parent [Id, Token]
+        ^^ rbt-union-type-token-member-2/test.rsl:10: error: union type cannot have both Token and tuple type Id with separators
+         | a tuple value with separators can also be written as a token, so such a value could not be told apart from a Token; remove Token or the tuple type from the union
+Processed 1 model and 0 requirement files and found 1 error

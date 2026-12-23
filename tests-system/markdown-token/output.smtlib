@@ -1,0 +1,3 @@
+link optional [Token, Version]
+              ^ markdown-token/model.rsl:12: warning: union types with a Token member not yet supported in VCG
+Processed 1 model and 1 requirement file and found 1 warning

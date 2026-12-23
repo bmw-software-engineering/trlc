@@ -1,0 +1,6 @@
+package MdTokenEmpty
+
+type Requirement {
+  ref Token
+  alias optional Token
+}

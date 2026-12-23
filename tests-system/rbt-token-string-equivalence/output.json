@@ -1,0 +1,17 @@
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: id equals title
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: title equals id
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: same length
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: id ends with -1
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: id in title
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: tags contain REQ-1
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: tags contain id
+Requirement bad {
+            ^^^ rbt-token-string-equivalence/test.trlc:9: check error: first tag
+Processed 1 model and 1 requirement file and found 8 errors

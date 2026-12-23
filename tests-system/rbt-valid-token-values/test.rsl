@@ -1,0 +1,6 @@
+package Test
+
+type Requirement {
+  id String
+  count Integer
+}

@@ -1,0 +1,4 @@
+parent [Other, Token]
+        ^^^^^ rbt-union-type-token-member-1/test.rsl:6: error: union type cannot have both Token and record type Other
+            | a record reference can also be written as a token, so such a value could not be told apart from a Token; remove Token or the record type from the union
+Processed 1 model and 0 requirement files and found 1 error

@@ -23,10 +23,15 @@ generated in the following situations:
 * Markup_Strings are treated just like strings (i.e. they do not carry
   a constraint yet about legal syntax of inline references).
 * The builtin `matches` function.
+* Union types that have `Token` as a member.
 
 ## Changelog
 
 ### 4.0.2-dev
+
+* [LRM, TRLC] Added the builtin type `Token`: an unquoted word without
+  whitespace or commas. It behaves like a `String` in checks, may be used
+  in arrays and union types, but not in tuples.
 
 
 

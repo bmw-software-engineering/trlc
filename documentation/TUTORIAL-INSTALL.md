@@ -93,6 +93,7 @@ it is better than nothing.
 
 (defvar trlc-types
   '("Markup_String"
+    "Token"
     "String"
     "Integer"
     "Decimal"

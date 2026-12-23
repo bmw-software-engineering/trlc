@@ -1,0 +1,4 @@
+name Token
+     ^^^^^ rbt-tuple-field-no-token/test.rsl:4: error: tuple field name cannot have type Token
+         | a Token cannot be used in a tuple, neither directly nor as a member of a union type; use String instead
+Processed 1 model and 0 requirement files and found 1 error

@@ -1,0 +1,25 @@
+version == "1.0" or version.major == 1, "version is 1.0"
+                            ^^^^^ rbt-union-type-token-member/test.rsl:15: issue: field major exists only in 1 of 2 members of union type [Token, Version]; accessing it on other members returns null [union_partial_field_access]
+{
+  "token_version": {
+    "history": [
+      "0.9",
+      {
+        "major": 0,
+        "minor": 8
+      },
+      "0.7-rc1"
+    ],
+    "optional_version": null,
+    "version": "1.0"
+  },
+  "tuple_version": {
+    "history": [],
+    "optional_version": "v2",
+    "version": {
+      "major": 1,
+      "minor": 0
+    }
+  }
+}
+Processed 1 model and 1 requirement file and found 1 warning

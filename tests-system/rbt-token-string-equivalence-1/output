@@ -1,0 +1,3 @@
+title in tags, "Markup_String is not compatible with Token"
+      ^^ rbt-token-string-equivalence-1/test.rsl:9: error: type mismatch: Markup_String and Token do not match
+Processed 1 model and 0 requirement files and found 1 error

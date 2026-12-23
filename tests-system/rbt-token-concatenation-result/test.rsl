@@ -1,0 +1,13 @@
+package Test
+
+type Requirement {
+  id Token
+  other Token
+  title String
+}
+
+checks Requirement {
+  id + other == "REQ-1REQ-2", "concatenation of tokens"
+  (id + other) + title == "REQ-1REQ-2 text", "result is a String"
+  len(id + other) == 10, "length"
+}

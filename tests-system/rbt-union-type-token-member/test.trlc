@@ -1,0 +1,12 @@
+package Test
+
+Requirement token_version {
+  version = 1.0
+  history = [0.9, (0, 8), 0.7-rc1]
+}
+
+Requirement tuple_version {
+  version = (1, 0)
+  history = []
+  optional_version = v2
+}

@@ -1,0 +1,2 @@
+rbt-union-type-token-member/test.rsl:15:31: trlc issue: field major exists only in 1 of 2 members of union type [Token, Version]; accessing it on other members returns null [union_partial_field_access]
+Processed 1 model and 1 requirement file and found 1 warning

@@ -1,0 +1,5 @@
+package Test
+
+type Item {
+  name Token
+}

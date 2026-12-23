@@ -1,0 +1,10 @@
+package Test
+
+type Requirement {
+  tags Token [1..*]
+  title Markup_String
+}
+
+checks Requirement {
+  title in tags, "Markup_String is not compatible with Token"
+}

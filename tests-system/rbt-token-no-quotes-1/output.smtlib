@@ -1,0 +1,3 @@
+name = REQ-123"
+              ^ rbt-token-no-quotes-1/test.trlc:4: error: a token must not end with a quote
+Processed 1 model and 1 requirement file and found 1 error

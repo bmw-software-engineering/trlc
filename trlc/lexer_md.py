@@ -75,7 +75,7 @@ from fractions import Fraction
 
 from trlc import ast as trlc_ast
 from trlc.errors import Location, Message_Handler
-from trlc.lexer import Token, TRLC_Lexer
+from trlc.lexer import Token, TRLC_Lexer, invalid_token_reason
 from trlc.location_md import MD_Location
 
 
@@ -315,6 +315,11 @@ class MD_Lexer(TRLC_Lexer):
     def file_location(self):
         return Location(self.file_name, 1, 1)
 
+    def enable_token_mode(self):
+        # The Markdown lexer emits TOKEN tokens itself, depending on the
+        # declared type of each field.
+        pass
+
     def token(self):
         if self._tok_index < len(self._md_tokens):
             tok = self._md_tokens[self._tok_index]
@@ -421,8 +426,53 @@ class MD_Lexer(TRLC_Lexer):
 
     @staticmethod
     def _is_string_field(field_type):
-        """Return True when *field_type* is a plain String."""
-        return isinstance(field_type, trlc_ast.Builtin_String)
+        """Return True when *field_type* is a String (but not a Token)."""
+        return isinstance(field_type, trlc_ast.Builtin_String) and not isinstance(
+            field_type, trlc_ast.Builtin_Token
+        )
+
+    @staticmethod
+    def _is_token_field(field_type):
+        """Return True when *field_type* is a Token."""
+        return isinstance(field_type, trlc_ast.Builtin_Token)
+
+    @staticmethod
+    def _is_token_union_field(field_type):
+        """Return True when *field_type* is a union that has Token as a member."""
+        return isinstance(field_type, trlc_ast.Union_Type) and (
+            field_type.has_token_member()
+        )
+
+    def _emit_token(self, location, text):
+        """Emit one TOKEN value."""
+        self._emit(location, "TOKEN", text)
+
+    def _emit_token_field_value(self, raw_value, location, field_name, field_type):
+        """Emit the value of a Token field, or of a union field with a Token
+        member when the value is a valid token.
+
+        Returns False if the value is not a valid token of a union field, in
+        which case nothing is emitted. A value that is not a valid token of a
+        Token field is reported as an error.
+        """
+        value = raw_value.strip()
+        reason = invalid_token_reason(value)
+        if reason is None:
+            self._emit_token(location, value)
+            return True
+        if self._is_token_union_field(field_type):
+            return False
+        self.mh.error(
+            location,
+            f"invalid value '{value}' for Token field '{field_name}'",
+            explanation=(
+                f"{reason}. Write a single word without quotes, "
+                f"e.g. '{field_type.get_example_value()}'."
+            ),
+            fatal=False,
+        )
+        self._emit(location, "TOKEN", field_type.get_example_value())
+        return True
 
     @staticmethod
     def _plain_array_element_type(field_type):
@@ -457,6 +507,13 @@ class MD_Lexer(TRLC_Lexer):
             # instead of each helper re-deriving it via its own
             # (record_type_ast, field_name) lookup.
             field_type = self._get_field_type(record_type_ast, field_name)
+            if self._is_token_field(field_type) or self._is_token_union_field(
+                field_type
+            ):
+                if self._emit_token_field_value(
+                    raw_value, location, field_name, field_type
+                ):
+                    return
             if self._is_string_field(field_type):
                 self._emit(location, "STRING", raw_value.strip())
                 return
@@ -1262,7 +1319,10 @@ class MD_Lexer(TRLC_Lexer):
         Non-reference plain arrays (notably String[]) must preserve
         Markdown text verbatim.
         """
-        return isinstance(element_type, (trlc_ast.Record_Type, trlc_ast.Union_Type))
+        return isinstance(element_type, trlc_ast.Record_Type) or (
+            isinstance(element_type, trlc_ast.Union_Type)
+            and not element_type.has_token_member()
+        )
 
     @staticmethod
     def _unquote_string(text):
@@ -1300,6 +1360,9 @@ class MD_Lexer(TRLC_Lexer):
                 return ("DEC", value)
             return None
 
+        if isinstance(element_type, trlc_ast.Builtin_Token):
+            return ("TOKEN", value) if invalid_token_reason(value) is None else None
+
         if isinstance(element_type, trlc_ast.Builtin_String):
             # Any text is a valid String value (quotes are optional).
             return ("STR", value)
@@ -1310,6 +1373,8 @@ class MD_Lexer(TRLC_Lexer):
             return None
 
         if isinstance(element_type, trlc_ast.Union_Type):
+            if element_type.has_token_member() and invalid_token_reason(value) is None:
+                return ("TOKEN", value)
             # A union may mix record references (plain identifier) with
             # tuple values (e.g. ``123 @ 1`` or ``item @ 1``) -- try a
             # plain reference first, then each tuple member's shape.
@@ -1346,6 +1411,10 @@ class MD_Lexer(TRLC_Lexer):
                 self._emit(location, "INTEGER", self._parse_number(body))
             else:
                 self._emit(location, "DECIMAL", Fraction(body.replace("_", "")))
+            return
+
+        if kind == "TOKEN":
+            self._emit_token(location, text)
             return
 
         if kind == "STR":
@@ -1460,7 +1529,9 @@ class MD_Lexer(TRLC_Lexer):
         self._emit_recovery_array(location, array_type_ast)
         return True
 
+    # Token must be listed before String, as it is a kind of String.
     _PLAIN_ARRAY_EXAMPLE = {
+        trlc_ast.Builtin_Token: "foo, bar",
         trlc_ast.Builtin_Boolean: "true, false",
         trlc_ast.Builtin_Integer: "1, 2, 3",
         trlc_ast.Builtin_Decimal: "1.0, 2.5",

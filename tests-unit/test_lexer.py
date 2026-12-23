@@ -5,7 +5,7 @@ import unittest
 from fractions import Fraction
 
 from trlc.errors import Location, Message_Handler, TRLC_Error, Kind
-from trlc.lexer import TRLC_Lexer
+from trlc.lexer import TRLC_Lexer, invalid_token_reason
 
 
 class List_Handler(Message_Handler):
@@ -321,6 +321,85 @@ class Test_Lexer(unittest.TestCase):
         end = t.location.get_end_location()
         self.assertEqual(end.line_no, 2)
         self.assertEqual(end.col_no, 11)
+
+    def testTokenExpected(self):
+        # lobster-trace: LRM.Tokens
+        # lobster-trace: LRM.Token_Context_Sensitive
+        self.lexer = TRLC_Lexer(self.mh, "test", '1.2.3-rc1,abc"def]REQ-1//note\n')
+        self.tokens = []
+        expected = [
+            ("TOKEN", "1.2.3-rc1"),
+            ("COMMA", None),
+            ("TOKEN", 'abc"def'),
+            ("S_KET", None),
+            ("TOKEN", "REQ-1"),
+        ]
+        for kind, value in expected:
+            if kind == "TOKEN":
+                self.lexer.enable_token_mode()
+            token = self.lexer.token()
+            self.assertEqual(token.kind, kind)
+            self.assertEqual(token.value, value)
+        self.assertEqual(self.lexer.token().kind, "COMMENT")
+        self.assertIsNone(self.lexer.token())
+
+    def testTokenModeEndsAfterOneToken(self):
+        # lobster-trace: LRM.Token_Context_Sensitive
+        self.lexer = TRLC_Lexer(self.mh, "test", "1abc-d 42")
+        self.tokens = []
+        self.lexer.enable_token_mode()
+        self.assertEqual(self.lexer.token().kind, "TOKEN")
+        token = self.lexer.token()
+        self.assertEqual(token.kind, "INTEGER")
+        self.assertEqual(token.value, 42)
+
+    def testTokenModeSurvivesComments(self):
+        # lobster-trace: LRM.Token_Context_Sensitive
+        self.lexer = TRLC_Lexer(self.mh, "test", "// note\n/* note */ 1abc 42")
+        self.tokens = []
+        self.lexer.enable_token_mode()
+        self.assertEqual(self.lexer.token().kind, "COMMENT")
+        self.assertEqual(self.lexer.token().kind, "COMMENT")
+        token = self.lexer.token()
+        self.assertEqual(token.kind, "TOKEN")
+        self.assertEqual(token.value, "1abc")
+        self.assertEqual(self.lexer.token().kind, "INTEGER")
+
+    def testTokenExpectedKeepsUsualLexingForQuotes(self):
+        # lobster-trace: LRM.Token_No_Quotes
+        self.lexer = TRLC_Lexer(self.mh, "test", '"abc"')
+        self.lexer.enable_token_mode()
+        token = self.lexer.token()
+        self.assertEqual(token.kind, "STRING")
+        self.assertEqual(token.value, "abc")
+        self.tokens = []
+
+    def testTokenExpectedNull(self):
+        # lobster-trace: LRM.Token_Context_Sensitive
+        self.lexer = TRLC_Lexer(self.mh, "test", "null")
+        self.lexer.enable_token_mode()
+        token = self.lexer.token()
+        self.assertEqual(token.kind, "TOKEN")
+        self.assertEqual(token.value, "null")
+        self.tokens = []
+
+    def testTokenEndingWithQuote(self):
+        # lobster-trace: LRM.Token_No_Quotes
+        self.lexer = TRLC_Lexer(self.mh, "test", 'abc"')
+        self.lexer.enable_token_mode()
+        with self.assertRaises(TRLC_Error):
+            self.lexer.token()
+        _, _, message = self.mh.pop_message()
+        self.assertEqual(message, "a token must not end with a quote")
+        self.tokens = []
+
+    def testInvalidTokenReason(self):
+        # lobster-trace: LRM.Tokens
+        self.tokens = []
+        for text in ("foo", "REQ-1", "1.2.3", 'a"b', "a=b", "123@1"):
+            self.assertIsNone(invalid_token_reason(text), text)
+        for text in ("", "a b", "a,b", "a(b", "a]", "'a", 'a"', "a//b", "a/*b"):
+            self.assertIsNotNone(invalid_token_reason(text), text)
 
     def testByteOrderMarkInFile(self):
         # lobster-trace: LRM.File_Encoding

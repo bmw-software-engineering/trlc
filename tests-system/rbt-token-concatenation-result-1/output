@@ -1,0 +1,4 @@
+id + title == "REQ-1 text", "mixing Token and String"
+   ^ rbt-token-concatenation-result-1/test.rsl:9: error: type mismatch: Token and String do not match
+   | a Token can only be concatenated with another Token
+Processed 1 model and 0 requirement files and found 1 error

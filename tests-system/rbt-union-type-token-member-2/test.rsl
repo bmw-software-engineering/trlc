@@ -1,0 +1,11 @@
+package Test
+
+tuple Id {
+  number Integer
+  separator @
+  version Integer
+}
+
+type Requirement {
+  parent [Id, Token]
+}
