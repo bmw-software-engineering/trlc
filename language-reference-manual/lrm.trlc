@@ -514,7 +514,9 @@ section "Metamodel (RSL) files" {
               or substring operator)*, a `Token` may be used instead and
               behaves exactly like a `String` with the same value. A
               `Token` and a `String` with the same value are equal.
-              Any value of type `Token` is a valid instance of
+              This is an exception to the rule that only compatible
+              types may be compared (see Equality_Domain). Any value
+              of type `Token` is a valid instance of
               `String`, but not the other way around.'''
   }
 
@@ -1718,8 +1720,11 @@ section "Operators" {
       text = '''The equality operators `==` and `!=` are defined for all
                 types, as long as the types are compatible,
                 i.e. they are the same types or one type is
-                a (transitive) record extension of the other. The
-                result is a Boolean.'''
+                a (transitive) record extension of the other. As an
+                exception, `Token` and `String` are also compatible
+                with each other, although they are different types
+                (see Token_String_Equivalence). The result is a
+                Boolean.'''
     }
 
     Static_Semantics Relational_Domain {
