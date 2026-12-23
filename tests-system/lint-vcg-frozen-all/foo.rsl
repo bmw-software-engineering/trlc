@@ -1,0 +1,15 @@
+package Foo
+
+type T {
+  a Integer
+  b Integer
+}
+
+type Q extends T {
+  freeze a = 42
+  freeze b = 0
+}
+
+checks Q {
+  a / b < 0, "foo"
+}
