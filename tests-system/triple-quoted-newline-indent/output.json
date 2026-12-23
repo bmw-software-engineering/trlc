@@ -1,0 +1,9 @@
+{
+  "doc_block": {
+    "body": "first line\n  indented line\nlast line"
+  },
+  "doc_block_tab": {
+    "body": "keeps \"quotes\"\n  and nested indent"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

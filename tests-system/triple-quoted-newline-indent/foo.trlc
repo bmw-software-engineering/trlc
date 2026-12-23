@@ -1,0 +1,16 @@
+package Foo
+
+Doc doc_block {
+  body = """
+    first line
+      indented line
+    last line
+  """
+}
+
+Doc doc_block_tab {
+  body = '''
+    keeps "quotes"
+      and nested indent
+  '''
+}

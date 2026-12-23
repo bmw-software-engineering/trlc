@@ -1,0 +1,19 @@
+{
+  "Test_01": {
+    "len": 30,
+    "txt": "foo ::= bar\n        { wibble }"
+  },
+  "Test_02": {
+    "len": 13,
+    "txt": "foo\nbar\n  baz"
+  },
+  "Test_03": {
+    "len": 19,
+    "txt": "alpha\n  beta\n\ngamma"
+  },
+  "Test_04": {
+    "len": 9,
+    "txt": "  foo\nbar"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues
