@@ -26,13 +26,20 @@ generated in the following situations:
 
 ## Changelog
 
-### 4.0.1-dev
+### 4.0.2-dev
 
-* [TRLC] Integer tuple arrays in `.trlc.md` files now accept entries
-  with omitted trailing optional components, such as `1234` when a version
-  is optional. Tuple entries with malformed integers (for example `0x1__2`
-  or `0X12`) are now rejected, as in plain TRLC, and the error for invalid
-  entries shows an example for the declared tuple type.
+
+
+### 4.0.1
+
+* [TRLC] Tuple-array entries in `.trlc.md` files can omit optional trailing
+  fields, so users only need to provide the values required for an entry.
+  Invalid integers are rejected with an example of the expected tuple format,
+  helping users correct the entry.
+
+* [TRLC] Fix array fields in `.trlc.md` files: arrays of integers, decimals,
+  booleans, strings, enumeration values, and record references are now parsed
+  correctly, alongside tuple-reference arrays.
 
 * [LRM, TRLC] Added the builtin type `Token`: an unquoted word without
   whitespace or commas. It behaves like a `String` in checks, may be used
