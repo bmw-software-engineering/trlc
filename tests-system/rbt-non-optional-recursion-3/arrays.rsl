@@ -1,0 +1,25 @@
+package ArrayRec
+
+// Non-optional self-reference via array with lower bound >= 1 -> warn
+type NonEmptySelf {
+  refs NonEmptySelf [1 .. *]
+}
+
+// Non-optional mutual recursion via arrays with lower bound >= 1 -> warn
+type PairA {
+  bs PairB [2 .. 5]
+}
+
+type PairB {
+  as PairA [1 .. 3]
+}
+
+// Optional array with lower bound >= 1 -> no warning
+type OptionalNonEmpty {
+  refs optional OptionalNonEmpty [1 .. *]
+}
+
+// Array with lower bound 0 -> no warning
+type ZeroLower {
+  refs ZeroLower [0 .. *]
+}

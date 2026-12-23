@@ -1,1 +1,2 @@
-Processed 1 model and 0 requirement files and found no issues
+vcg-field-access-inherit/test1.rsl:3:6: trlc issue: record type T has a non-optional self-reference [non_optional_recursion]
+Processed 1 model and 0 requirement files and found 1 warning

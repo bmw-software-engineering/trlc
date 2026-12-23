@@ -1,3 +1,9 @@
+type T {
+     ^ rbt-late-reference-checking/foo.rsl:3: issue: record type T has a non-optional self-reference [non_optional_recursion]
+     | Component ref requires a non-optional reference to T.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of T can only be created with circular references.
+     | Consider marking ref as optional (or using = null).
 ref = Potato
       ^^^^^^ rbt-late-reference-checking/foo.trlc:10: error: unknown symbol Potato
-Processed 1 model and 1 requirement file and found 1 error
+Processed 1 model and 1 requirement file and found 1 warning and 1 error

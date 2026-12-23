@@ -1,1 +1,8 @@
-Processed 1 model and 0 requirement files and found no issues
+type A {
+     ^ forward-reference-basic/demo.rsl:7: issue: non-optional mutual recursion between A and B [non_optional_recursion]
+     | Cycle: A.b -> B.a -> A
+     | B is declared at demo.rsl:11.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of these types can only be created with circular references.
+     | Consider marking at least one component in the cycle as optional (or using = null).
+Processed 1 model and 0 requirement files and found 1 warning
