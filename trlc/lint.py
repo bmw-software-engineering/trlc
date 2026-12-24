@@ -46,7 +46,9 @@ class Linter:
             for n_typ in package.symbols.values(ast.Type):
                 try:
                     self.verify_type(n_typ)
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     ok = False
 
         # Complain about abstract types without extensions

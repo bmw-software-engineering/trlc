@@ -190,18 +190,21 @@ class Parser_Base:
                     self.lexer.file_location(),
                     "expected %s, encountered %s instead"
                     % (self.language_tokens[kind], self.eoc_name),
+                    syntax=True,
                 )
             else:
                 self.mh.error(
                     self.ct.location,
                     "expected %s, encountered %s instead"
                     % (self.language_tokens[kind], self.eoc_name),
+                    syntax=True,
                 )
         elif self.nt.kind != kind:
             self.mh.error(
                 self.nt.location,
                 "expected %s, encountered %s instead"
                 % (self.language_tokens[kind], self.language_tokens[self.nt.kind]),
+                syntax=True,
             )
         self.advance()
 
@@ -211,6 +214,7 @@ class Parser_Base:
                 self.nt.location,
                 "expected %s, encountered %s instead"
                 % (self.eoc_name, self.language_tokens[self.nt.kind]),
+                syntax=True,
             )
 
     def match_kw(self, value):
@@ -221,24 +225,28 @@ class Parser_Base:
                     self.lexer.file_location(),
                     "expected keyword %s, encountered %s instead"
                     % (value, self.eoc_name),
+                    syntax=True,
                 )
             else:
                 self.mh.error(
                     self.ct.location,
                     "expected keyword %s, encountered %s instead"
                     % (value, self.eoc_name),
+                    syntax=True,
                 )
         elif self.nt.kind != "KEYWORD":
             self.mh.error(
                 self.nt.location,
                 "expected keyword %s, encountered %s instead"
                 % (value, self.language_tokens[self.nt.kind]),
+                syntax=True,
             )
         elif self.nt.value != value:
             self.mh.error(
                 self.nt.location,
                 "expected keyword %s,"
                 " encountered keyword %s instead" % (value, self.nt.value),
+                syntax=True,
             )
         self.advance()
 
@@ -1001,7 +1009,11 @@ class Parser(Parser_Base):
             elif self.peek("OPERATOR") and self.nt.value == "*":
                 self.match("OPERATOR")
             else:
-                self.mh.error(self.nt.location, "expected INTEGER or * for upper bound")
+                self.mh.error(
+                    self.nt.location,
+                    "expected INTEGER or * for upper bound",
+                    syntax=True,
+                )
             t_hi = self.ct
             loc_hi = self.ct.location
             self.match("S_KET")
@@ -2019,7 +2031,9 @@ class Parser(Parser_Base):
                 self.match("KEYWORD")
                 t_severity = self.ct
                 if self.ct.value not in ("warning", "error", "fatal"):
-                    self.mh.error(self.ct.location, "expected warning|error|fatal")
+                    self.mh.error(
+                        self.ct.location, "expected warning|error|fatal", syntax=True
+                    )
                 c_sev = self.ct.value
             else:
                 c_sev = "error"
@@ -2048,6 +2062,7 @@ class Parser(Parser_Base):
                         self.nt.location,
                         "expected either a details string or"
                         " identifier to anchor the check message",
+                        syntax=True,
                     )
 
             if has_extrainfo:
@@ -2134,7 +2149,11 @@ class Parser(Parser_Base):
         if self.ct.value in ("true", "false"):
             return ast.Boolean_Literal(self.ct, self.builtin_bool)
         else:
-            self.mh.error(self.ct.location, "expected boolean literal (true or false)")
+            self.mh.error(
+                self.ct.location,
+                "expected boolean literal (true or false)",
+                syntax=True,
+            )
 
     def parse_value(self, typ):
         # lobster-trace: LRM.Tuple_Syntax_Correct_Form
@@ -2220,7 +2239,7 @@ class Parser(Parser_Base):
                     self.mh.error(
                         self.ct.location,
                         "comma separating array elements is missing",
-                        fatal=False,
+                        syntax=True,
                     )
 
             self.match("S_KET")
@@ -2704,7 +2723,7 @@ class Parser(Parser_Base):
                 else:
                     self.cu.add_item(self.parse_type_declaration())
             except TRLC_Error as err:
-                if not self.error_recovery or err.kind == "lex error":
+                if not self.error_recovery or self.mh.stops_run(err):
                     raise
 
                 ok = False
@@ -2743,7 +2762,7 @@ class Parser(Parser_Base):
             try:
                 self.parse_trlc_entry()
             except TRLC_Error as err:
-                if not self.error_recovery or err.kind == "lex error":
+                if not self.error_recovery or self.mh.stops_run(err):
                     raise
 
                 ok = False

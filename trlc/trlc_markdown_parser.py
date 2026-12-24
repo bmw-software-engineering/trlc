@@ -72,7 +72,7 @@ class TrlcMarkdownParser(Parser):
             try:
                 self.parse_trlc_entry()
             except TRLC_Error as err:
-                if not self.error_recovery or err.kind == "lex error":
+                if not self.error_recovery or self.mh.stops_run(err):
                     raise
 
                 ok = False

@@ -55,8 +55,20 @@ py_test(
 )
 
 py_test(
+    name = "test_mode",
+    srcs = ["test_mode.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
     name = "test_nested_packages",
     srcs = ["test_nested_packages.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
+    name = "test_removed_options",
+    srcs = ["test_removed_options.py"],
     deps = ["//trlc"],
 )
 
@@ -70,8 +82,10 @@ test_suite(
         ":test_lexer",
         ":test_lexer_base",
         ":test_lexer_md",
+        ":test_mode",
         ":test_nested_packages",
         ":test_parser",
         ":test_public_api_imports",
+        ":test_removed_options",
     ],
 )

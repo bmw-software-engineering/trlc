@@ -247,7 +247,9 @@ class Compilation_Unit(Node):
             # generate more error later.
             try:
                 a_import = stab.lookup_direct(mh, name, location, Package)
-            except TRLC_Error:
+            except TRLC_Error as err:
+                if mh.stops_run(err):
+                    raise
                 continue
             # Link the import clause's tokens to the resolved package,
             # so tooling (e.g. go-to-definition) can navigate to it.

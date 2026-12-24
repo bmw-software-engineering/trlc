@@ -125,6 +125,9 @@ class TRLC_Error(Exception):
 
     :attribute message: Description of the problem
     :type: str
+
+    :attribute syntax: True for lexical and syntax errors
+    :type: bool
     """
 
     def __init__(self, location, kind, message):
@@ -136,6 +139,7 @@ class TRLC_Error(Exception):
         self.location = location
         self.kind = kind
         self.message = message
+        self.syntax = False
 
 
 class Message_Handler:
@@ -168,6 +172,20 @@ class Message_Handler:
     :attribute supressed: Number of messages supressed by policy
     :type: int
 
+    :attribute fail_fast: When true, any system or user error (not \
+      warning) is treated as fatal, regardless of the ``fatal`` \
+      argument passed to :meth:`error`.
+    :type: bool
+
+    :attribute stop_on_syntax_error: When true, a lexical or syntax error \
+      stops the whole run instead of being recovered from.
+    :type: bool
+
+    :attribute defer_output: When true, messages are collected and only \
+      written to the output stream when :meth:`flush` or :meth:`close` is \
+      called, instead of immediately.
+    :type: bool
+
     Can be used as a context manager (``with Message_Handler(...) as
     mh:``), which will automatically close any file opened via
     ``out_path``.
@@ -181,12 +199,25 @@ class Message_Handler:
         out=None,
         strip_prefix=None,
         out_path=None,
+        fail_fast=False,
+        defer_output=False,
+        stop_on_syntax_error=False,
     ):
         assert isinstance(brief, bool)
         assert isinstance(strip_prefix, str) or strip_prefix is None
         assert isinstance(out_path, str) or out_path is None
+        if not isinstance(fail_fast, bool):
+            raise TypeError("fail_fast must be a bool")
+        if not isinstance(defer_output, bool):
+            raise TypeError("defer_output must be a bool")
+        if not isinstance(stop_on_syntax_error, bool):
+            raise TypeError("stop_on_syntax_error must be a bool")
+        self._pending = []
         self.brief = brief
         self.show_details = detailed_info
+        self.fail_fast = fail_fast
+        self.defer_output = defer_output
+        self.stop_on_syntax_error = stop_on_syntax_error
         self.warnings = 0
         self.errors = 0
         self.suppressed = 0
@@ -203,9 +234,24 @@ class Message_Handler:
             self.out = out if out is not None else sys.stdout
 
     def close(self):
+        self.flush()
         if self._owned_file is not None:
             self._owned_file.close()
             self._owned_file = None
+
+    def flush(self):
+        """Write all messages collected so far to the output stream."""
+        pending, self._pending = self._pending, []
+        for text in pending:
+            self._write(text)
+
+    def _write(self, text):
+        try:
+            print(text, file=self.out)
+        except UnicodeEncodeError:
+            encoding = getattr(self.out, "encoding", None) or "ascii"
+            escaped = text.encode(encoding, errors="backslashreplace").decode(encoding)
+            print(escaped, file=self.out)
 
     def __enter__(self):
         return self
@@ -227,13 +273,28 @@ class Message_Handler:
             return location.to_string(include_column=False)
         return self.sm.cross_file_reference(location)
 
-    def emit(self, location, kind, message, fatal=True, extrainfo=None, category=None):
+    def stops_run(self, err):
+        """Return true if the error must abort the whole run."""
+        return self.fail_fast or (self.stop_on_syntax_error and err.syntax)
+
+    def emit(
+        self,
+        location,
+        kind,
+        message,
+        fatal=True,
+        extrainfo=None,
+        category=None,
+    ):
         assert isinstance(location, Location)
         assert isinstance(kind, Kind)
         assert isinstance(message, str)
         assert isinstance(fatal, bool)
         assert isinstance(extrainfo, str) or extrainfo is None
         assert isinstance(category, str) or category is None
+
+        if self.fail_fast and kind in (Kind.SYS_ERROR, Kind.USER_ERROR):
+            fatal = True
 
         def _loc_str(include_column=True):
             loc = location.to_string(include_column)
@@ -242,14 +303,10 @@ class Message_Handler:
             return loc
 
         def _print(text):
-            try:
-                print(text, file=self.out)
-            except UnicodeEncodeError:
-                encoding = getattr(self.out, "encoding", None) or "ascii"
-                escaped = text.encode(encoding, errors="backslashreplace").decode(
-                    encoding
-                )
-                print(escaped, file=self.out)
+            if self.defer_output:
+                self._pending.append(text)
+            else:
+                self._write(text)
 
         if self.brief:
             context = None
@@ -290,9 +347,21 @@ class Message_Handler:
         assert isinstance(message, str)
 
         self.errors += 1
-        self.emit(location=location, kind=Kind.SYS_ERROR, message=message)
+        try:
+            self.emit(location=location, kind=Kind.SYS_ERROR, message=message)
+        except TRLC_Error as err:
+            err.syntax = True
+            raise
 
-    def error(self, location, message, explanation=None, fatal=True, user=False):
+    def error(
+        self,
+        location,
+        message,
+        explanation=None,
+        fatal=True,
+        user=False,
+        syntax=False,
+    ):
         """ Create an error message
 
         For example::
@@ -317,6 +386,9 @@ class Message_Handler:
         :param user: if set print "check error:" instead of "error:"
         :type user: bool
 
+        :param syntax: mark the error as a syntax error
+        :type syntax: bool
+
         :raises TRLC_Error: if fatal is true
         """
         assert isinstance(location, Location)
@@ -331,13 +403,17 @@ class Message_Handler:
             kind = Kind.SYS_ERROR
 
         self.errors += 1
-        self.emit(
-            location=location,
-            kind=kind,
-            message=message,
-            fatal=fatal,
-            extrainfo=explanation,
-        )
+        try:
+            self.emit(
+                location=location,
+                kind=kind,
+                message=message,
+                fatal=fatal,
+                extrainfo=explanation,
+            )
+        except TRLC_Error as err:
+            err.syntax = syntax
+            raise
 
     def warning(self, location, message, explanation=None, user=False):
         """Create a warning message
@@ -396,4 +472,5 @@ class Message_Handler:
             extrainfo="please report this to %s" % version.BUGS_URL,
             fatal=False,
         )
+        self.flush()
         sys.exit(1)

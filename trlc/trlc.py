@@ -26,7 +26,7 @@ import sys
 from fractions import Fraction
 
 from trlc import ast, lint
-from trlc.errors import Kind, Location, Message_Handler, TRLC_Error
+from trlc.errors import Location, Message_Handler, TRLC_Error
 from trlc.lexer import Token_Stream
 from trlc.lexer_md import MD_Lexer
 from trlc.parser import Parser
@@ -304,7 +304,9 @@ class Source_Manager:
                 )
                 return False
 
-        except TRLC_Error:
+        except TRLC_Error as err:
+            if self.mh.stops_run(err):
+                raise
             return False
 
         return True
@@ -408,7 +410,9 @@ class Source_Manager:
                         files[(pkg_name, "rsl")] = set()
                         files[(pkg_name, "trlc")] = set()
                     files[(pkg_name, kind)].add(file_name)
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     ok = False
                     self.files_with_preamble_errors.add(file_name)
 
@@ -492,7 +496,9 @@ class Source_Manager:
                 continue
             try:
                 parent_pkg.sub_packages.register_with_key(self.mh, pkg, leaf_name)
-            except TRLC_Error:
+            except TRLC_Error as err:
+                if self.mh.stops_run(err):
+                    raise
                 ok = False
                 continue
             pkg.parent = parent_pkg
@@ -585,7 +591,9 @@ class Source_Manager:
                 try:
                     ok &= rsl_map[node].parse_rsl_file()
                     self.signal_progress()
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     ok = False
                 processed.add(node)
 
@@ -613,7 +621,9 @@ class Source_Manager:
             try:
                 ok &= parser.parse_trlc_file()
                 self.signal_progress()
-            except TRLC_Error:
+            except TRLC_Error as err:
+                if self.mh.stops_run(err):
+                    raise
                 ok = False
 
         return ok
@@ -627,7 +637,9 @@ class Source_Manager:
             for obj in package.symbols.values(ast.Record_Object):
                 try:
                     obj.resolve_references(self.mh)
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     ok = False
 
         return ok
@@ -733,7 +745,9 @@ class Source_Manager:
                 try:
                     if not obj.perform_checks(self.mh, self.stab):
                         ok = False
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     ok = False
 
         return ok
@@ -786,7 +800,9 @@ class Source_Manager:
                     _md_lexer.prepare_phase2(self.stab)  # Rebuild tokens with types
                     _md_parser.ct = None  # Reset parser cursor
                     _md_parser.advance()  # Prime first body token
-                except TRLC_Error:
+                except TRLC_Error as err:
+                    if self.mh.stops_run(err):
+                        raise
                     self.files_with_markdown_errors.add(_md_fname)
                     ok = False
 
@@ -947,23 +963,35 @@ def trlc():
             " this option."
         ),
     )
+    # lobster-trace: LRM.Mode_Selection
+    # lobster-trace: LRM.Mode_Default
+    og_output.add_argument(
+        "--mode",
+        choices=["development", "strict", "strict-fail-fast"],
+        default="strict",
+        help=(
+            "Controls how errors and warnings affect checking and the"
+            " exit code. 'strict' (the default) keeps checking after"
+            " errors or warnings and shows everything found at the"
+            " end, returning a non-zero exit code if any error was"
+            " found. 'development' behaves like 'strict' but returns"
+            " exit code 0 even if errors were found, unless a syntax"
+            " error stopped the run. 'strict-fail-fast' stops at the"
+            " very first error instead of continuing to check further,"
+            " but still returns a non-zero exit code. In every mode a"
+            " syntax error stops the run immediately with a non-zero"
+            " exit code."
+        ),
+    )
     og_output.add_argument(
         "--no-user-warnings",
-        default=False,
         action="store_true",
-        help=("Do not display any warnings from user defined checks, only errors."),
+        help=argparse.SUPPRESS,
     )
     og_output.add_argument(
         "--no-error-recovery",
-        default=False,
         action="store_true",
-        help=(
-            "By default the tool attempts to recover"
-            " from parse errors to show more errors, but"
-            " this can occasionally generate weird"
-            " errors. You can use this option to stop"
-            " at the first real errors."
-        ),
+        help=argparse.SUPPRESS,
     )
     og_output.add_argument(
         "--show-file-list",
@@ -1003,6 +1031,21 @@ def trlc():
     ap.add_argument("items", nargs="*", metavar="DIR|FILE")
     options = ap.parse_args()
 
+    # These options were replaced by --mode. They are only registered so
+    # that using them produces a clear message instead of a generic
+    # "unrecognized arguments" error.
+    if options.no_error_recovery:
+        ap.error(
+            "option --no-error-recovery has been replaced by --mode; "
+            "use --mode strict-fail-fast to stop at the very first error"
+        )
+    if options.no_user_warnings:
+        ap.error(
+            "option --no-user-warnings has been replaced by --mode; "
+            "warnings can no longer be suppressed, use --mode "
+            "{development,strict,strict-fail-fast} to control how errors "
+            "and warnings affect checking and the exit code"
+        )
     if options.log:
         if len(options.log) > 2:
             ap.error("--log accepts at most 2 values: FILE and optionally PREFIX")
@@ -1016,15 +1059,18 @@ def trlc():
     if options.verify and not VCG_API_AVAILABLE:  # pragma: no cover
         ap.error("The --verify option requires the optional dependency CVC5")
 
+    # lobster-trace: LRM.Mode_Strict_Fail_Fast
+    fail_fast = options.mode == "strict-fail-fast"
+
     mh = Message_Handler(
         options.brief,
         not options.no_detailed_info,
         out_path=options.log[0] if options.log else None,
         strip_prefix=options.log[1] if options.log else None,
+        fail_fast=fail_fast,
+        defer_output=True,
+        stop_on_syntax_error=True,
     )
-
-    if options.no_user_warnings:  # pragma: no cover
-        mh.suppress(Kind.USER_WARNING)
 
     sm = Source_Manager(
         mh=mh,
@@ -1032,7 +1078,7 @@ def trlc():
         parse_trlc=not options.skip_trlc_files,
         verify_mode=options.verify,
         debug_vcg=options.debug_vcg,
-        error_recovery=not options.no_error_recovery,
+        error_recovery=not fail_fast,
     )
 
     if not options.include_bazel_dirs:  # pragma: no cover
@@ -1058,38 +1104,51 @@ def trlc():
     for path_name in options.include_dirs:
         if not os.path.isdir(path_name):
             ap.error("include path %s is not a directory" % path_name)
-    for path_name in options.include_dirs:
-        if not sm.register_include(path_name):
+
+    registered = False
+    stopped = False
+    try:
+        for path_name in options.include_dirs:
+            if not sm.register_include(path_name):
+                ok = False
+                break
+
+        # Process input files, defaulting to the current directory if none
+        # given.
+        if ok:
+            for path_name in options.items:
+                if not (
+                    os.path.isdir(path_name) or os.path.isfile(path_name)
+                ):  # pragma: no cover
+                    ap.error("%s is not a file or directory" % path_name)
+            if options.items:
+                for path_name in options.items:
+                    if sm.is_path_excluded(path_name):
+                        continue
+                    if os.path.isdir(path_name):
+                        ok &= sm.register_directory(path_name)
+                    else:  # pragma: no cover
+                        ok &= sm.register_file(path_name)
+            else:  # pragma: no cover
+                ok &= sm.register_directory(".")
+
+        if not ok:
             mh.close()
             return 1
+        registered = True
 
-    # Process input files, defaulting to the current directory if none
-    # given.
-    for path_name in options.items:
-        if not (
-            os.path.isdir(path_name) or os.path.isfile(path_name)
-        ):  # pragma: no cover
-            ap.error("%s is not a file or directory" % path_name)
-    if options.items:
-        for path_name in options.items:
-            if sm.is_path_excluded(path_name):
-                continue
-            if os.path.isdir(path_name):
-                ok &= sm.register_directory(path_name)
-            else:  # pragma: no cover
-                try:
-                    ok &= sm.register_file(path_name)
-                except TRLC_Error:
-                    ok = False
-    else:  # pragma: no cover
-        ok &= sm.register_directory(".")
-
-    if not ok:
-        mh.close()
-        return 1
-
-    if sm.process() is None:
+        if sm.process() is None:
+            ok = False
+    except TRLC_Error:
+        # Only reached when the run is stopped early: by any error in
+        # --mode strict-fail-fast, or by a syntax error in every mode.
+        if not registered:
+            mh.close()
+            return 1
         ok = False
+        stopped = True
+
+    mh.flush()
 
     if ok:
         if options.debug_dump:  # pragma: no cover
@@ -1172,6 +1231,10 @@ def trlc():
 
     mh.close()
 
+    # lobster-trace: LRM.Mode_Development
+    if options.mode == "development":
+        return 1 if stopped else 0
+    # lobster-trace: LRM.Mode_Strict
     if not ok or mh.errors:
         return 1
     return 0

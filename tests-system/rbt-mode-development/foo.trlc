@@ -1,0 +1,11 @@
+package Foo
+
+T First {
+    a = "po"
+    b = "potato"
+}
+
+T Second {
+    a = "po"
+    b = "potato"
+}
