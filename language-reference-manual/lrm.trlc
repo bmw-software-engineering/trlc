@@ -301,14 +301,91 @@ section "Layout and file structure" {
 
   Recommendation Errors_In_TRLC_Files {
     text = '''
-      It is unspecified how an implementation treats errors
-      in `.trlc` files, but it is recommended to not stop
-      processing after the first error.
+      Unless an operating mode specifies otherwise (see
+      Operating_Modes), it is unspecified how an implementation
+      treats errors in `.trlc` files, but it is recommended to
+      not stop processing after the first error.
     '''
     untraced_reason = '''
       This recommendation is not followed, as it would make the
       qualification of the tool more difficult.
     '''
+  }
+
+}
+
+/***********************************************************************/
+
+section "Operating modes" {
+
+  Text Operating_Modes {
+    text = '''An implementation shall support the following operating
+              modes, which control how errors and warnings affect
+              processing and how the implementation terminates:'''
+    bullets = [
+      '''`development`: all errors and warnings are reported, and
+         processing continues after them. The implementation always
+         terminates successfully.''',
+      '''`strict`: all errors and warnings are reported, and
+         processing continues after them. The implementation
+         terminates unsuccessfully if at least one error was found.''',
+      '''`strict-fail-fast`: processing stops at the first error.
+         Warnings found up to that point are reported. The
+         implementation terminates unsuccessfully.'''
+    ]
+  }
+
+  Dynamic_Semantics Mode_Selection {
+    text = '''The user selects the operating mode when invoking the
+              implementation. *(The reference implementation provides the
+              command-line option `--mode` with the values `development`,
+              `strict`, and `strict-fail-fast`.)*'''
+  }
+
+  Dynamic_Semantics Mode_Default {
+    text = '''If the user does not select an operating mode, the
+              implementation shall operate in `strict` mode.'''
+  }
+
+  Dynamic_Semantics Mode_Strict {
+    text = '''In `strict` mode, the implementation continues processing
+              after an error or warning, so that further errors and
+              warnings can be found. If at least one error was found,
+              the implementation terminates unsuccessfully. Warnings
+              alone do not cause an unsuccessful termination.'''
+  }
+
+  Dynamic_Semantics Mode_Development {
+    text = '''In `development` mode, the implementation processes its
+              input exactly like in `strict` mode, but it always
+              terminates successfully, even if errors were found.'''
+  }
+
+  Note Mode_Development_Intended_Use {
+    text = '''The `development` mode is intended for interactive work,
+              where the full list of messages is of interest, but not the
+              termination status. It should not be used to gate
+              automated builds.'''
+  }
+
+  Dynamic_Semantics Mode_Strict_Fail_Fast {
+    text = '''In `strict-fail-fast` mode, the implementation stops
+              processing at the first error: no further errors are
+              detected, and no further input is processed. Warnings
+              that were found before the error are reported. The
+              implementation terminates unsuccessfully.'''
+  }
+
+  Dynamic_Semantics Mode_Message_Reporting {
+    text = '''In every mode, the implementation reports all errors and
+              warnings that were found together, after processing has
+              completed or was stopped.'''
+  }
+
+  Dynamic_Semantics Mode_Syntax_Errors {
+    text = '''In every mode, a syntax error ends the processing of the
+              file that contains it. The implementation does not attempt
+              to recover from a syntax error within that file.'''
   }
 
 }
@@ -1271,7 +1348,10 @@ section "Checks" {
                   causes an implementation to eventually
                   return a non-zero error code, but further
                   checks will be evaluated (potentially
-                  creating more messages).''',
+                  creating more messages). The operating
+                  mode can change this behaviour (see
+                  Mode_Development and
+                  Mode_Strict_Fail_Fast).''',
                '''A fatal message is like an error, except that no further
                   checks from this check block shall be
                   evaluated for this object.''']
