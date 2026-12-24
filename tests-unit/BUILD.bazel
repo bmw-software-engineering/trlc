@@ -1,6 +1,12 @@
 load("@rules_python//python:defs.bzl", "py_test")
 
 py_test(
+    name = "test_traceability",
+    srcs = ["../trlc/traceability_test.py"],
+    deps = ["//trlc"],
+)
+
+py_test(
     name = "test_ast",
     srcs = ["test_ast.py"],
     deps = ["//trlc"],
