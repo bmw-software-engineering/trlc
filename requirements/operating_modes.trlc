@@ -1,0 +1,184 @@
+package operating_modes
+import requirements
+
+// The operating mode is selected with the command-line option "--mode".
+// There are three modes:
+//   "strict"           (default) find all errors, exit status 1 on error
+//   "development"      like "strict", but the exit status is always 0
+//   "strict-fail-fast" stop at the first error, exit status 1
+
+section "Selecting the mode" {
+
+  requirements.Software_Requirement Mode_Option_Accepted_Values {
+    description = '''
+      The function trlc SHALL accept the option "--mode" with the values
+      "development", "strict" and "strict-fail-fast".
+
+      The function trlc SHALL reject any other value and exit with status 2.
+    '''
+  }
+
+  requirements.Software_Requirement Mode_Default_Is_Strict {
+    description = '''
+      The function trlc SHALL use the mode "strict",
+      IF the option "--mode" is not given.
+    '''
+  }
+
+}
+
+section "Exit status" {
+
+  requirements.Software_Requirement Exit_Status_Strict_Modes {
+    description = '''
+      The function trlc SHALL return the exit status 1,
+      IF the mode is "strict" or "strict-fail-fast" and at least one error was
+      found.
+
+      The function trlc SHALL return the exit status 0,
+      IF the mode is "strict" or "strict-fail-fast" and no error was found.
+
+      Warnings alone do not change the exit status.
+    '''
+  }
+
+  requirements.Software_Requirement Exit_Status_Development_Mode {
+    description = '''
+      The function trlc SHALL return the exit status 0,
+      IF the mode is "development", even if errors were found.
+    '''
+  }
+
+}
+
+section "Handling of errors" {
+
+  requirements.Software_Requirement Strict_Modes_Continue_After_Error {
+    description = '''
+      The function trlc SHALL continue with the next item (for example the next
+      file) after an error and report all errors that it finds,
+      IF the mode is "development" or "strict".
+
+      A syntax error ends the processing of its own file only.
+    '''
+  }
+
+  requirements.Software_Requirement Fail_Fast_Stops_At_First_Error {
+    description = '''
+      The function trlc SHALL stop at the first error, SHALL NOT process any
+      further item, and SHALL return the exit status 1,
+      IF the mode is "strict-fail-fast".
+    '''
+  }
+
+  requirements.Software_Requirement Fail_Fast_Reports_Earlier_Warnings {
+    description = '''
+      The function trlc SHALL report the warnings that were found before the
+      first error,
+      IF the mode is "strict-fail-fast".
+    '''
+  }
+
+}
+
+section "Reporting of messages" {
+
+  requirements.Software_Requirement Messages_Are_Reported_At_End {
+    description = '''
+      The function trlc SHALL report all errors and warnings together, after the
+      processing has completed or was stopped and before it prints the summary,
+      in every mode.
+    '''
+  }
+
+}
+
+section "Message handler" {
+
+  // These requirements describe how the command-line behavior above is
+  // implemented.
+
+  requirements.Software_Requirement Fail_Fast_Configuration {
+    description = '''
+      The function trlc SHALL create the Message_Handler with fail_fast set to
+      true and the Source_Manager with error_recovery set to false,
+      IF the mode is "strict-fail-fast".
+
+      Otherwise it SHALL set fail_fast to false and error_recovery to true.
+    '''
+  }
+
+  requirements.Software_Requirement Fail_Fast_Errors_Are_Fatal {
+    description = '''
+      The method Message_Handler.emit SHALL raise TRLC_Error after it reported
+      an error,
+      IF the attribute fail_fast is true.
+
+      It SHALL NOT do so for warnings.
+    '''
+  }
+
+  requirements.Software_Requirement Fail_Fast_Error_Is_Not_Recovered {
+    description = '''
+      The classes Source_Manager, Compilation_Unit and Linter SHALL pass a
+      TRLC_Error on to their caller instead of continuing with the next item,
+      IF the attribute fail_fast of the Message_Handler is true.
+
+      Otherwise they catch the error, remember that it happened and continue.
+    '''
+  }
+
+  requirements.Software_Requirement Message_Output_May_Be_Deferred {
+    description = '''
+      The method Message_Handler.emit SHALL keep a message in a list of pending
+      messages instead of writing it,
+      IF the attribute defer_output is true.
+
+      The method Message_Handler.flush SHALL write the pending messages in the
+      order in which they were reported and empty the list.
+
+      The default of defer_output SHALL be false, so that users of the Python
+      API see messages immediately.
+    '''
+  }
+
+  requirements.Software_Requirement Pending_Messages_Are_Not_Lost {
+    description = '''
+      The methods Message_Handler.close and Message_Handler.ice_loc SHALL call
+      Message_Handler.flush before the output is closed or the process ends.
+    '''
+  }
+
+  requirements.Software_Requirement Command_Line_Defers_Messages {
+    description = '''
+      The function trlc SHALL create the Message_Handler with defer_output set
+      to true and SHALL call Message_Handler.flush before it prints the summary.
+    '''
+  }
+
+  requirements.Software_Requirement Message_Handler_Validates_Mode_Parameters {
+    description = '''
+      The method Message_Handler.__init__ SHALL raise TypeError,
+      IF fail_fast or defer_output is not a bool.
+    '''
+  }
+
+}
+
+section "Removed options" {
+
+  requirements.Software_Requirement Removed_Options_Are_Rejected {
+    description = '''
+      The function trlc SHALL reject the options "--no-error-recovery" and
+      "--no-user-warnings" and exit with status 2.
+
+      The error message SHALL say that the option has been replaced by "--mode".
+      For "--no-error-recovery" it SHALL advise "--mode strict-fail-fast".
+      For "--no-user-warnings" it SHALL say that warnings can no longer be
+      suppressed.
+
+      The two options SHALL NOT be shown in the help text.
+    '''
+  }
+
+}
