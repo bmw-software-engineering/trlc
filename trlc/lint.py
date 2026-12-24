@@ -47,6 +47,8 @@ class Linter:
                 try:
                     self.verify_type(n_typ)
                 except TRLC_Error:
+                    if self.mh.fail_fast:
+                        raise
                     ok = False
 
         # Complain about abstract types without extensions

@@ -61,9 +61,25 @@ len(description) >= 10, "too short"
 Processed 1 model and 0 requirement files and found 1 warning
 ```
 
-## Return code
+## Return code and `--mode`
 
-The TRLC tool returns 0 if there are no errors (there could be user or
-language warnings however).
+The `--mode` option controls how errors and warnings affect checking
+and the return code:
 
-A status code of 1 is returned in all other cases.
+| Mode               | Behaviour                                                                                 | Return code                      |
+|--------------------|-------------------------------------------------------------------------------------------|----------------------------------|
+| `strict` (default) | Keeps checking after errors and warnings, and shows everything found at the end.          | 1 if there is any error, else 0  |
+| `development`      | Same as `strict`.                                                                         | Always 0                         |
+| `strict-fail-fast` | Stops at the very first error. Warnings found up to that point are still shown.           | 1 if there is any error, else 0  |
+
+In all modes, syntax errors and other fatal errors stop the tool
+immediately, and warnings alone (user or language warnings) never
+cause a non-zero return code.
+
+Use `strict` or `strict-fail-fast` in CI. The `development` mode is
+useful locally, for example when you want to see all messages without
+a failing exit status interrupting your workflow.
+
+The former options `--no-user-warnings` and `--no-error-recovery` have
+been removed. Use `--mode strict-fail-fast` instead of
+`--no-error-recovery`; warnings can no longer be suppressed.

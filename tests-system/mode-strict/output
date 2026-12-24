@@ -1,0 +1,9 @@
+a = "po"
+    ^^^^ mode-strict/foo.trlc:4: check warning: a must be longer than 3
+b = "potato"
+    ^^^^^^^^ mode-strict/foo.trlc:5: check error: b must be longer than 7
+a = "po"
+    ^^^^ mode-strict/foo.trlc:9: check warning: a must be longer than 3
+b = "potato"
+    ^^^^^^^^ mode-strict/foo.trlc:10: check error: b must be longer than 7
+Processed 1 model and 1 requirement file and found 2 warnings and 2 errors

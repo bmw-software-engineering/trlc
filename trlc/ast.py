@@ -248,6 +248,8 @@ class Compilation_Unit(Node):
             try:
                 a_import = stab.lookup_direct(mh, name, location, Package)
             except TRLC_Error:
+                if mh.fail_fast:
+                    raise
                 continue
             # Link the import clause's tokens to the resolved package,
             # so tooling (e.g. go-to-definition) can navigate to it.

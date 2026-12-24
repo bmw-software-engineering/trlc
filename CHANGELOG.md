@@ -28,7 +28,19 @@ generated in the following situations:
 
 ### 4.0.2-dev
 
-
+* [TRLC] Add new option `--mode {development,strict,strict-fail-fast}` to
+  control how errors and warnings affect checking and the exit code.
+  `strict` (the default, matching previous behaviour) keeps checking after
+  errors or warnings and reports all of them at the end, returning a
+  non-zero exit code if any error was found. `development` behaves like
+  `strict` but always returns exit code 0, even if errors were found.
+  `strict-fail-fast` stops at the very first error instead of continuing
+  to check further, while still showing any warnings collected so far and
+  returning a non-zero exit code. This option replaces the
+  `--no-user-warnings` and `--no-error-recovery` options. Using either of
+  them is now an error that points to `--mode`: `--no-error-recovery` is
+  replaced by `--mode strict-fail-fast`, and warnings can no longer be
+  suppressed.
 
 ### 4.0.1
 

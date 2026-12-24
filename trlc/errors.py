@@ -168,6 +168,16 @@ class Message_Handler:
     :attribute supressed: Number of messages supressed by policy
     :type: int
 
+    :attribute fail_fast: When true, any system or user error (not \
+      warning) is treated as fatal, regardless of the ``fatal`` \
+      argument passed to :meth:`error`.
+    :type: bool
+
+    :attribute defer_output: When true, messages are collected and only \
+      written to the output stream when :meth:`flush` or :meth:`close` is \
+      called, instead of immediately.
+    :type: bool
+
     Can be used as a context manager (``with Message_Handler(...) as
     mh:``), which will automatically close any file opened via
     ``out_path``.
@@ -181,12 +191,21 @@ class Message_Handler:
         out=None,
         strip_prefix=None,
         out_path=None,
+        fail_fast=False,
+        defer_output=False,
     ):
         assert isinstance(brief, bool)
         assert isinstance(strip_prefix, str) or strip_prefix is None
         assert isinstance(out_path, str) or out_path is None
+        if not isinstance(fail_fast, bool):
+            raise TypeError("fail_fast must be a bool")
+        if not isinstance(defer_output, bool):
+            raise TypeError("defer_output must be a bool")
+        self._pending = []
         self.brief = brief
         self.show_details = detailed_info
+        self.fail_fast = fail_fast
+        self.defer_output = defer_output
         self.warnings = 0
         self.errors = 0
         self.suppressed = 0
@@ -203,9 +222,24 @@ class Message_Handler:
             self.out = out if out is not None else sys.stdout
 
     def close(self):
+        self.flush()
         if self._owned_file is not None:
             self._owned_file.close()
             self._owned_file = None
+
+    def flush(self):
+        """Write all messages collected so far to the output stream."""
+        pending, self._pending = self._pending, []
+        for text in pending:
+            self._write(text)
+
+    def _write(self, text):
+        try:
+            print(text, file=self.out)
+        except UnicodeEncodeError:
+            encoding = getattr(self.out, "encoding", None) or "ascii"
+            escaped = text.encode(encoding, errors="backslashreplace").decode(encoding)
+            print(escaped, file=self.out)
 
     def __enter__(self):
         return self
@@ -235,6 +269,9 @@ class Message_Handler:
         assert isinstance(extrainfo, str) or extrainfo is None
         assert isinstance(category, str) or category is None
 
+        if self.fail_fast and kind in (Kind.SYS_ERROR, Kind.USER_ERROR):
+            fatal = True
+
         def _loc_str(include_column=True):
             loc = location.to_string(include_column)
             if self.strip_prefix and loc.startswith(self.strip_prefix):
@@ -242,14 +279,10 @@ class Message_Handler:
             return loc
 
         def _print(text):
-            try:
-                print(text, file=self.out)
-            except UnicodeEncodeError:
-                encoding = getattr(self.out, "encoding", None) or "ascii"
-                escaped = text.encode(encoding, errors="backslashreplace").decode(
-                    encoding
-                )
-                print(escaped, file=self.out)
+            if self.defer_output:
+                self._pending.append(text)
+            else:
+                self._write(text)
 
         if self.brief:
             context = None
@@ -396,4 +429,5 @@ class Message_Handler:
             extrainfo="please report this to %s" % version.BUGS_URL,
             fatal=False,
         )
+        self.flush()
         sys.exit(1)
