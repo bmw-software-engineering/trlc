@@ -232,6 +232,23 @@ class Test_Exclude_From_File(unittest.TestCase):
         self.assertNotIn("bar.rsl", out)
         self.assertNotIn("baz.rsl", out)
 
+    def test_utf8_bom_in_list_file_is_ignored(self):
+        list_file = self.write(
+            "excludes.txt",
+            "\ufeff%s\n%s\n"
+            % (
+                os.path.join(self.tmp, "skip"),
+                os.path.join(self.tmp, "baz.rsl"),
+            ),
+        )
+        rv, out, err = self.run_cli(
+            "--exclude-from-file", list_file, "--show-file-list", self.tmp
+        )
+        self.assertEqual(rv, 0, out + err)
+        self.assertIn("foo.rsl", out)
+        self.assertNotIn("bar.rsl", out)
+        self.assertNotIn("baz.rsl", out)
+
     def test_comments_and_blank_lines_are_ignored(self):
         list_file = self.write("excludes.txt", "# only a comment\n\n   \n")
         rv, _, _ = self.run_cli("--exclude-from-file", list_file, self.tmp)

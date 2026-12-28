@@ -28,6 +28,11 @@ generated in the following situations:
 
 ### 4.0.2-dev
 
+* [TRLC] A leading UTF-8 byte order mark in the file given to
+  `--exclude-from-file` is ignored, as it already is in RSL, TRLC and
+  Markdown source files. Previously the first entry was read as a path
+  starting with an invisible U+FEFF, so the tool stopped with
+  "exclude path ... is not a file or directory" for a file that exists.
 
 
 ### 4.0.1

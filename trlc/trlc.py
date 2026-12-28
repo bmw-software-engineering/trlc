@@ -1042,7 +1042,10 @@ def trlc():
     for list_name in options.exclude_from_files:
         if not os.path.isfile(list_name):
             ap.error("exclude list %s is not a file" % list_name)
-        with open(list_name, encoding="UTF-8") as list_file:
+        # utf-8-sig, like the lexers: a list saved by an editor that writes a
+        # byte order mark must not turn its first entry into a path that starts
+        # with an invisible U+FEFF and cannot be found.
+        with open(list_name, encoding="utf-8-sig") as list_file:
             for line in list_file:
                 line = line.strip()
                 if line and not line.startswith("#"):
