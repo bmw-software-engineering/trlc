@@ -7,7 +7,10 @@ requirements.Software_Requirement Symbol_Table_Registers_Builtin_Token {
     class Builtin_Token under the name "Token" in the global symbol table,
     so that the type is visible in every package without an import.
 
-    The class Builtin_Token SHALL be a subclass of Builtin_String.
+    The class Builtin_Token SHALL be a subclass of Builtin_String. This subclass
+    relation SHALL NOT make a Token and a String interchangeable in a
+    concatenation: Token + String and String + Token are errors (see
+    Token_Concatenation_Result_Is_String).
   '''
 }
 
@@ -18,28 +21,70 @@ requirements.Software_Requirement Builtin_Token_Is_Valid_String_Operand {
     Builtin_Token operand wherever a Builtin_String operand is accepted.
 
     This includes the builtin functions len, startswith, endswith and matches, the
-    operators "==" and "!=", the substring test "in" and "not in", and the
-    concatenation operator "+".
+    substring test "in" and "not in", and the operators "==" and "!=" with two
+    Builtin_Token operands.
+
+    The operators "==" and "!=" SHALL also accept one Builtin_Token operand and one
+    Builtin_String operand, in both operand orders, and SHALL compare the values
+    as text. This is an exception to the rule that both operands of "==" and "!="
+    have the same type.
+
+    The concatenation operator "+" is specified in
+    Token_Concatenation_Result_Is_String.
   '''
 }
 
 requirements.Software_Requirement Token_Concatenation_Result_Is_String {
   description = '''
-    The method Binary_Expression.evaluate SHALL return a String_Literal of type
-    Builtin_String,
+    The method Parser.parse_simple_expression SHALL create a Binary_Expression of
+    type Builtin_String, which is the type referenced by Parser.builtin_str,
     IF the operator is "+" and both operands are of type Builtin_Token.
+
+    The method Binary_Expression.evaluate SHALL return the concatenated text of
+    the two operands as the value of that expression.
+
+    The method Binary_Expression.__init__ SHALL call Message_Handler.error,
+    identifying the location of the expression,
+    IF the operator is "+" and one operand is of type Builtin_Token and the other
+    operand is of type Builtin_String, in either operand order.
+
+    Builtin_Token being a subclass of Builtin_String SHALL NOT make such mixed
+    operands valid.
+  '''
+}
+
+requirements.Software_Requirement Lex_Token_Rescan {
+  description = '''
+    The method TRLC_Lexer.rescan_as_token SHALL create a single lexer token of the
+    kind "TOKEN", starting at the first character of the lexer token passed to it
+    and ending before the first whitespace character, comma or bracket character
+    ("(", ")", "[", "]", "{", "}"), and SHALL continue lexing after the last
+    character of the created token.
+
+    A double or single quote that is not the first or last character of the
+    created token SHALL be part of the token, so that a value such as abc"def
+    results in one lexer token.
+
+    The method SHALL NOT interpret the characters as keyword, identifier, integer,
+    decimal, string or operator, so that a value such as a-b or 1abc results in
+    one lexer token.
+
+    The method TRLC_Lexer.token and the lexing of all other positions SHALL remain
+    unchanged, as the method is only called when a value of type Builtin_Token is
+    expected.
   '''
 }
 
 requirements.Software_Requirement Parse_Value_Token_Unquoted {
   description = '''
-    The method Parser.parse_value SHALL read the next characters up to, but not
-    including, the first whitespace character, comma, quote or bracket character
-    ("(", ")", "[", "]", "{", "}") from the input as the value of the String_Literal,
+    The method Parser.parse_value SHALL call TRLC_Lexer.rescan_as_token with the
+    next lexer token, SHALL discard all lexer tokens that were read ahead of it,
+    and SHALL create a String_Literal of type Builtin_Token with the value of the
+    resulting lexer token,
     IF the expected type is Builtin_Token.
 
-    The method SHALL NOT interpret the characters as keyword, identifier, integer,
-    decimal or string.
+    The method SHALL NOT call TRLC_Lexer.rescan_as_token, and SHALL NOT discard
+    any lexer token, for any other expected type.
   '''
 }
 
@@ -47,24 +92,31 @@ requirements.Software_Requirement Parse_Value_Token_Quoted_Raises {
   description = '''
     The method Parser.parse_value SHALL call Message_Handler.error, identifying the
     location of the quoted text,
-    IF the expected type is Builtin_Token and the next character is a double or
-    single quote.
+    IF the expected type is Builtin_Token and the created token starts or ends
+    with a double or single quote.
+
+    The method SHALL NOT call Message_Handler.error for a quote in the middle of
+    the token.
   '''
 }
 
-requirements.Software_Requirement Parse_Value_Token_Comment_Terminates {
+requirements.Software_Requirement Lex_Token_Comment_Terminates {
   description = '''
-    The method Parser.parse_value SHALL end a token value
+    The method TRLC_Lexer.rescan_as_token SHALL end a token
     IF the character sequence "//" or "/*" is encountered,
-    and SHALL continue processing the input at that sequence as a comment.
+    and SHALL continue lexing at that sequence as a comment.
+
+    A value that starts with "//" or "/*" is a comment, so the method SHALL NOT
+    create a token from it.
   '''
 }
 
-requirements.Software_Requirement Parse_Value_Token_Null_Raises {
+requirements.Software_Requirement Parse_Value_Token_Null_Is_Text {
   description = '''
-    The method Parser.parse_value SHALL call Message_Handler.error, identifying the
-    location of the value,
-    IF the expected type is Builtin_Token and the token text equals "null".
+    The method Parser.parse_value SHALL create a String_Literal of type
+    Builtin_Token with the value "null" and SHALL NOT treat it as a null value,
+    IF the expected type is Builtin_Token and the token text equals "null",
+    for example in id = null or [null].
   '''
 }
 
@@ -80,7 +132,8 @@ requirements.Software_Requirement Parse_Value_Token_Empty_Raises {
 requirements.Software_Requirement Parse_Record_Component_Token_Array {
   description = '''
     The method Parser.parse_value SHALL create an Array_Aggregate with one
-    String_Literal of type Builtin_Token per comma-separated token,
+    String_Literal of type Builtin_Token per token, where the tokens are
+    separated by commas and enclosed in "[" and "]",
     IF the expected type is an Array_Type with the element type Builtin_Token.
 
     The declared lower and upper bounds SHALL be checked in the same way as for any
@@ -94,6 +147,9 @@ requirements.Software_Requirement Parse_Record_Component_Token_Default {
     default value of a component of type Builtin_Token, and the record object
     SHALL assign that value to the component,
     IF the component is omitted in a record object declaration.
+
+    The syntax "= null" in a component declaration SHALL keep its meaning of a null
+    default and SHALL NOT create the token text "null".
   '''
 }
 
@@ -101,7 +157,8 @@ requirements.Software_Requirement Parse_Tuple_Field_Token_Raises {
   description = '''
     The method Parser.parse_tuple_field SHALL call Message_Handler.error, identifying
     the location of the type name,
-    IF the field type is Builtin_Token.
+    IF the field type is Builtin_Token or a Union_Type that has Builtin_Token
+    as a member.
   '''
 }
 
@@ -166,10 +223,10 @@ requirements.Software_Requirement Md_Lexer_Token_Quoted_Raises {
   '''
 }
 
-requirements.Software_Requirement Md_Lexer_Token_Null_Raises {
+requirements.Software_Requirement Md_Lexer_Token_Null_Is_Text {
   description = '''
-    The class MD_Lexer SHALL call Message_Handler.error, identifying the field name
-    and the location of the value,
+    The class MD_Lexer SHALL create a String_Literal of type Builtin_Token with the
+    value "null" and SHALL NOT treat it as a null value,
     IF the declared type of the field is Builtin_Token and the value equals "null".
   '''
 }
@@ -181,7 +238,7 @@ requirements.Software_Requirement Md_Lexer_Token_Array {
     create one String_Literal of type Builtin_Token per entry.
 
     It SHALL call Message_Handler.error, identifying the invalid entry,
-    IF an entry contains whitespace or quotes.
+    IF an entry contains whitespace or starts or ends with a quote.
   '''
 }
 
@@ -189,6 +246,7 @@ requirements.Software_Requirement Md_Lexer_Union_Token {
   description = '''
     The class MD_Lexer SHALL create a String_Literal of type Builtin_Token,
     IF the declared type of the field is a Union_Type with Builtin_Token as a member
-    and the value is a single-line unquoted text that contains no whitespace.
+    and the value is a single-line text that contains no whitespace and does not
+    start or end with a quote.
   '''
 }
