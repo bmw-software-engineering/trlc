@@ -65,7 +65,7 @@ def _run_mode(mode):
 
     args = ["trlc"]
 
-    if mode in ("output", "output.smtlib"):
+    if mode == "output.smtlib":
         args += ["--verify"]
     elif mode == "output.brief":
         args += ["--brief"]
