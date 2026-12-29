@@ -28,8 +28,14 @@ requirements.Software_Requirement Builtin_Token_Is_Valid_String_Operand {
     Token_Concatenation_Result_Is_String.
 
     This includes the first parameter of the builtin function len, both parameters
-    of the builtin functions startswith, endswith and matches, and both operands of
-    the substring test "in" and "not in".
+    of the builtin functions startswith and endswith, the first parameter of the
+    builtin function matches, and both operands of the substring test "in" and
+    "not in".
+
+    The second parameter of the builtin function matches SHALL remain a static
+    compile-time constant, as for Builtin_String. A Builtin_Token value only exists
+    as the value of a record component, so it SHALL NOT be usable as the pattern and
+    is rejected by the existing check for a static regular expression.
   '''
 }
 
