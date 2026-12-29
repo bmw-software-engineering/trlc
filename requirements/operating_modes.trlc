@@ -4,7 +4,7 @@ import requirements
 // The operating mode is selected with the command-line option "--mode".
 // There are three modes:
 //   "strict"           (default) find all errors, exit status 1 on error
-//   "development"      like "strict", but the exit status is always 0
+//   "development"      exit status 0, except for syntax and fatal errors
 //   "strict-fail-fast" stop at the first error, exit status 1
 
 section "Selecting the mode" {
@@ -14,7 +14,9 @@ section "Selecting the mode" {
       The function trlc SHALL accept the option "--mode" with the values
       "development", "strict" and "strict-fail-fast".
 
-      The function trlc SHALL reject any other value and exit with status 2.
+      The function trlc SHALL reject any other value through argument
+      parser validation and exit with status 2, as returned by Python's
+      argparse library.
     '''
   }
 
@@ -27,67 +29,65 @@ section "Selecting the mode" {
 
 }
 
-section "Exit status" {
+section "Operating modes" {
 
-  requirements.Software_Requirement Exit_Status_Strict_Modes {
+  requirements.Software_Requirement Development_Mode {
     description = '''
-      The function trlc SHALL return the exit status 1,
-      IF the mode is "strict" or "strict-fail-fast" and at least one error was
-      found.
+      IF the mode is "development":
 
-      The function trlc SHALL return the exit status 0,
-      IF the mode is "strict" or "strict-fail-fast" and no error was found.
+      The function trlc SHALL continue processing after ordinary errors and
+      warnings and SHALL report all errors and warnings at the end.
 
-      Warnings alone do not change the exit status.
+      IF a syntax error or a fatal error is found, the function trlc SHALL
+      stop immediately and return a non-zero exit status.
+
+      IF no syntax error or fatal error is found, the function trlc SHALL
+      return exit status 0, even if ordinary errors were found.
+
+      IF a check with severity "fatal" fails, the function trlc SHALL stop
+      the remaining checks for the affected object and SHALL continue
+      processing other objects.
     '''
   }
 
-  requirements.Software_Requirement Exit_Status_Development_Mode {
+  requirements.Software_Requirement Strict_Mode {
     description = '''
-      The function trlc SHALL return the exit status 0,
-      IF the mode is "development", even if errors were found.
+      IF the mode is "strict":
+
+      The function trlc SHALL continue processing after ordinary errors and
+      warnings and SHALL report all errors and warnings at the end.
+
+      IF a syntax error or a fatal error is found, the function trlc SHALL
+      stop immediately and return exit status 1.
+
+      IF an ordinary error is found, the function trlc SHALL return exit
+      status 1.
+
+      IF no error is found, the function trlc SHALL return exit status 0.
+
+      IF a check with severity "fatal" fails, the function trlc SHALL stop
+      the remaining checks for the affected object and SHALL continue
+      processing other objects.
     '''
   }
 
-}
-
-section "Handling of errors" {
-
-  requirements.Software_Requirement Strict_Modes_Continue_After_Error {
+  requirements.Software_Requirement Strict_Fail_Fast_Mode {
     description = '''
-      The function trlc SHALL continue with the next item (for example the next
-      file) after an error and report all errors that it finds,
-      IF the mode is "development" or "strict".
+      IF the mode is "strict-fail-fast":
 
-      A syntax error ends the processing of its own file only.
-    '''
-  }
+      The function trlc SHALL stop at the first error and SHALL NOT process
+      further items.
 
-  requirements.Software_Requirement Fail_Fast_Stops_At_First_Error {
-    description = '''
-      The function trlc SHALL stop at the first error, SHALL NOT process any
-      further item, and SHALL return the exit status 1,
-      IF the mode is "strict-fail-fast".
-    '''
-  }
+      IF a syntax error or a fatal error is found, the function trlc SHALL
+      stop immediately and return exit status 1.
 
-  requirements.Software_Requirement Fail_Fast_Reports_Earlier_Warnings {
-    description = '''
-      The function trlc SHALL report the warnings that were found before the
-      first error,
-      IF the mode is "strict-fail-fast".
-    '''
-  }
+      IF an ordinary error or a check with severity "fatal" fails, the
+      function trlc SHALL stop immediately and return exit status 1.
 
-}
+      IF a warning was found before the first error, the function trlc SHALL
+      report that warning at the end.
 
-section "Reporting of messages" {
-
-  requirements.Software_Requirement Messages_Are_Reported_At_End {
-    description = '''
-      The function trlc SHALL report all errors and warnings together, after the
-      processing has completed or was stopped and before it prints the summary,
-      in every mode.
+      IF no error was found, the function trlc SHALL return exit status 0.
     '''
   }
 
