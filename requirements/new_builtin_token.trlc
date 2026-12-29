@@ -12,15 +12,16 @@ requirements.Software_Requirement Symbol_Table_Registers_Builtin_Token {
     Markup_String) interchangeable in a concatenation: such mixed operands are
     errors (see Token_Concatenation_Result_Is_String).
 
-    The method Parser.parse_type_declaration SHALL call Message_Handler.error,
-    identifying the location of the declared name,
-    IF a user-defined type is declared with the name "Token".
+    The tool SHALL call Message_Handler.error, identifying the location of the
+    declared name,
+    IF a user-defined type is declared with the name "Token", as it does for the
+    names of the other builtin types.
   '''
 }
 
 requirements.Software_Requirement Builtin_Token_Is_Valid_String_Operand {
   description = '''
-    The methods Parser.parse_function_call, Parser.parse_simple_expression and
+    The methods Parser.parse_primary, Parser.parse_simple_expression and
     Binary_Expression.__init__ SHALL accept a Builtin_Token operand wherever a
     Builtin_String operand is accepted, except for the cases specified in
     Token_Equality_With_String, Token_Array_Membership and
@@ -89,8 +90,10 @@ requirements.Software_Requirement Lex_Token_Kind {
 requirements.Software_Requirement Lex_Token_Mode {
   description = '''
     The method TRLC_Lexer.enable_token_mode SHALL make the next call of
-    TRLC_Lexer.token create a single lexer token of the kind "TOKEN", and SHALL
-    switch the lexer back to normal mode after that call.
+    TRLC_Lexer.token create a single lexer token of the kind "TOKEN", except as
+    specified below, and SHALL switch the lexer back to normal mode after that
+    call. The method SHALL have no effect for MD_Lexer, which emits "TOKEN" lexer
+    tokens itself (see Md_Lexer_Scalar_Token).
 
     In token mode, the method TRLC_Lexer.token SHALL skip whitespace and comments,
     and SHALL create the lexer token starting at the first remaining character and
@@ -133,9 +136,9 @@ requirements.Software_Requirement Parse_Token_Mode_Enabled_Before_Lookahead {
     expected, so that the lookahead token is already lexed in token mode.
 
     These preceding lexer tokens are the "=" of a component value in a record
-    object declaration, the "=" of a default value in a record component
-    declaration, and the "[" and "," inside the brackets of an array of
-    Builtin_Token.
+    object declaration, the "=" of a freeze statement, the "=" of a default value
+    in a record component declaration, and the "[" and "," inside the brackets of
+    an array of Builtin_Token.
 
     The class Parser SHALL also do this, IF the expected type is a Union_Type that
     has Builtin_Token as a member. A value that starts with a bracket character is
@@ -229,10 +232,11 @@ requirements.Software_Requirement Parse_Union_Type_Accepts_Token {
   description = '''
     The method Parser.parse_union_type SHALL accept the name "Token" as a member of
     the union and SHALL add the Builtin_Token instance to the member types of the
-    created Union_Type. The methods Union_Type.ensure_supported_members,
-    Union_Type.members and Union_Type.perform_type_checks SHALL accept
-    Builtin_Token as a member, and Union_Type.record_members and
-    Union_Type.tuple_members SHALL NOT return it.
+    created Union_Type. The method Union_Type.ensure_supported_members SHALL NOT
+    raise an error for Builtin_Token, the method Union_Type.perform_type_checks
+    SHALL accept a String_Literal of type Builtin_Token as value, and the methods
+    Union_Type.members, Union_Type.record_members and Union_Type.tuple_members
+    SHALL NOT return Builtin_Token.
 
     The method SHALL keep rejecting every other builtin type, enumeration type and
     array type as a member of a union.
