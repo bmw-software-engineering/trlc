@@ -2,6 +2,7 @@
 #
 # TRLC - Treat Requirements Like Code
 # Copyright (C) 2022-2026 Bayerische Motoren Werke Aktiengesellschaft (BMW AG)
+# Copyright (C) 2026 Mohith Kumar
 #
 # This file is part of the TRLC Python Reference Implementation.
 #
