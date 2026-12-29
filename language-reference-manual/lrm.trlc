@@ -321,71 +321,78 @@ section "Operating modes" {
   Text Operating_Modes {
     text = '''An implementation shall support the following operating
               modes, which control how errors and warnings affect
-              processing and how the implementation terminates:'''
+              processing and how the implementation terminates (see
+              Mode_Strict, Mode_Development, and
+              Mode_Strict_Fail_Fast):'''
     bullets = [
-      '''`development`: all errors and warnings are reported, and
-         processing continues after them. The implementation always
-         terminates successfully.''',
-      '''`strict`: all errors and warnings are reported, and
-         processing continues after them. The implementation
-         terminates unsuccessfully if at least one error was found.''',
-      '''`strict-fail-fast`: processing stops at the first error.
-         Warnings found up to that point are reported. The
-         implementation terminates unsuccessfully.'''
+      '''`development`''',
+      '''`strict`''',
+      '''`strict-fail-fast`'''
     ]
   }
 
   Dynamic_Semantics Mode_Selection {
-    text = '''The user selects the operating mode when invoking the
-              implementation. *(The reference implementation provides the
-              command-line option `--mode` with the values `development`,
-              `strict`, and `strict-fail-fast`.)*'''
+    text = '''An implementation shall provide a way to select one of the
+              operating modes. *(The reference implementation provides
+              the command-line option `--mode` with the values
+              `development`, `strict`, and `strict-fail-fast`.)*'''
   }
 
   Dynamic_Semantics Mode_Default {
-    text = '''If the user does not select an operating mode, the
-              implementation shall operate in `strict` mode.'''
+    text = '''If no operating mode is selected, the implementation uses
+              `strict` mode.'''
   }
 
   Dynamic_Semantics Mode_Strict {
-    text = '''In `strict` mode, the implementation continues processing
-              after an error or warning, so that further errors and
-              warnings can be found. If at least one error was found,
-              the implementation terminates unsuccessfully. Warnings
-              alone do not cause an unsuccessful termination.'''
+    text = '''In `strict` mode, the implementation normally continues
+              processing after an ordinary error or warning, so that
+              further errors and warnings can be found. A syntax error
+              stops the run immediately. An unrecoverable fatal error
+              also stops the run immediately. A user-defined check
+              message with severity `fatal` keeps the existing fatal-check
+              behavior: it stops the remaining checks for the affected
+              object, but processing continues for other objects.
+              Warnings alone cause return code 0. Any other error
+              causes return code 1.'''
   }
 
   Dynamic_Semantics Mode_Development {
-    text = '''In `development` mode, the implementation processes its
-              input exactly like in `strict` mode, but it always
-              terminates successfully, even if errors were found.'''
+    text = '''In `development` mode, the implementation normally continues
+              processing after an ordinary error or warning, so that
+              further errors and warnings can be found. A syntax error
+              or an unrecoverable fatal error stops the run immediately.
+              A user-defined check message with severity `fatal` keeps
+              the existing fatal-check behavior: it stops the remaining
+              checks for the affected object, but processing continues
+              for other objects. Ordinary errors always permit return
+              code 0. A syntax error or an unrecoverable fatal error
+              causes a non-zero return code.'''
   }
 
-  Note Mode_Development_Intended_Use {
-    text = '''The `development` mode is intended for interactive work,
-              where the full list of messages is of interest, but not the
-              termination status. It should not be used to gate
-              automated builds.'''
+  Recommendation Mode_Development_Intended_Use {
+    text = '''It is recommended to not use the `development` mode to gate
+              automated builds. The `development` mode is intended for
+              interactive work, where the full list of messages is of
+              interest, but not the termination status.'''
   }
 
   Dynamic_Semantics Mode_Strict_Fail_Fast {
     text = '''In `strict-fail-fast` mode, the implementation stops
-              processing at the first error: no further errors are
-              detected, and no further input is processed. Warnings
-              that were found before the error are reported. The
-              implementation terminates unsuccessfully.'''
+              processing at the first ordinary error, syntax error,
+              unrecoverable fatal error, or user-defined check message
+              with severity `fatal`. No further errors or input are
+              processed. Warnings found before the error are reported.
+              An error causes return code 1; warnings alone cause
+              return code 0.'''
   }
 
   Dynamic_Semantics Mode_Message_Reporting {
     text = '''In every mode, the implementation reports all errors and
               warnings that were found together, after processing has
-              completed or was stopped.'''
-  }
-
-  Dynamic_Semantics Mode_Syntax_Errors {
-    text = '''In every mode, a syntax error ends the processing of the
-              file that contains it. The implementation does not attempt
-              to recover from a syntax error within that file.'''
+              completed or was stopped. If processing is stopped early,
+              for example by a syntax error or by the first error in
+              `strict-fail-fast` mode, all errors and warnings that
+              were found before that point are still reported.'''
   }
 
 }
@@ -1332,18 +1339,18 @@ section "Checks" {
 
   Dynamic_Semantics Check_Messages {
     text = '''If the evaluated expression is true, no action is taken. If
-              it is false, then a diagnostic is emitted with
-              the specified message and details. It is
-              implementation defined if and how the details
-              are shown, for example in a "brief" mode they
-              could be omitted.'''
+              it is false, then a diagnostic with the specified message
+              and details is reported as specified in
+              Mode_Message_Reporting. It is implementation defined if
+              and how the details are shown, for example in a "brief"
+              mode they could be omitted.'''
   }
 
   Dynamic_Semantics Check_Severity {
     text = '''The severity, if provided, controls how future errors are
               treated, and how the TRLC implementation
               terminates.'''
-    bullets = ['''A warning has no effect other than emitting the message.''',
+    bullets = ['''A warning has no effect other than reporting the message.''',
                '''An error (the default, in case severity is not specified)
                   causes an implementation to eventually
                   return a non-zero error code, but further
@@ -1352,9 +1359,12 @@ section "Checks" {
                   mode can change this behaviour (see
                   Mode_Development and
                   Mode_Strict_Fail_Fast).''',
-               '''A fatal message is like an error, except that no further
-                  checks from this check block shall be
-                  evaluated for this object.''']
+               '''In `development` and `strict` modes, a fatal message
+                  is like an error, except that no further checks from
+                  this check block shall be evaluated for this object;
+                  other objects are still processed. In
+                  `strict-fail-fast` mode, a fatal message stops the
+                  entire run (see Mode_Strict_Fail_Fast).''']
   }
 
   Note Intended_Semantics_Of_Messages {
