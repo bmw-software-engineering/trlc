@@ -35,13 +35,13 @@ Collects `.rsl` schema files into a bazel target.
 
 ### `trlc_requirements(name, srcs, spec=[], deps=[])`
 
-Collects `.trlc` requirement files, wired to their schema and any
-imported packages.
+Collects `.trlc` and `.trlc.md` requirement files, wired to their schema
+and any imported packages.
 
 | Attribute | Description |
 |-----------|-------------|
 | `name` | Target name. |
-| `srcs` | `*.trlc` files. |
+| `srcs` | `*.trlc` and `*.trlc.md` files. |
 | `spec` | Direct `trlc_specification` targets. |
 | `deps` | Other `trlc_requirements` targets whose packages are imported. |
 
