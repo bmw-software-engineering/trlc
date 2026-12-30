@@ -11,6 +11,12 @@ trlc_requirements(
     spec = [":spec"],
 )
 
+trlc_requirements(
+    name = "markdown-reqs",
+    srcs = ["reqs.trlc.md"],
+    spec = [":spec"],
+)
+
 trlc_requirements_test(
     name = "bzl-api-simple-test",
     reqs = [":reqs"],

@@ -3,8 +3,8 @@ load("@rules_python//python:defs.bzl", "py_test")
 TrlcProviderInfo = provider(
     fields = {
         "spec": "Holds the specification files (*.rsl) including transitive",
-        "reqs": "Holds only the direct requirement files (*.trlc) from srcs",
-        "deps": "Holds only the transitive requirement files (*.trlc) from deps",
+        "reqs": "Holds only the direct requirement files (*.trlc or *.trlc.md) from srcs",
+        "deps": "Holds only the transitive requirement files (*.trlc or *.trlc.md) from deps",
     },
 )
 
@@ -61,7 +61,7 @@ def _trlc_requirement_impl(ctx):
 _trlc_requirement = rule(
     implementation = _trlc_requirement_impl,
     attrs = {
-        "srcs": attr.label_list(allow_files = [".trlc"]),
+        "srcs": attr.label_list(allow_files = [".trlc", ".trlc.md"]),
         "deps": attr.label_list(allow_files = False, allow_empty = True, providers = [TrlcProviderInfo]),
         "spec": attr.label_list(allow_empty = True, providers = [DefaultInfo]),
     },
