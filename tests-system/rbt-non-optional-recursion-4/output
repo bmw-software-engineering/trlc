@@ -1,0 +1,20 @@
+type Req {
+     ^^^ rbt-non-optional-recursion-4/tuples.rsl:4: issue: record type Req has a non-optional self-reference [non_optional_recursion]
+       | Component parent (via ReqRef.item) requires a non-optional reference to Req.
+       | Without an optional reference or an array with lower bound 0,
+       | instances of Req can only be created with circular references.
+       | Consider marking parent as optional (or using = null).
+type Deep {
+     ^^^^ rbt-non-optional-recursion-4/tuples.rsl:25: issue: record type Deep has a non-optional self-reference [non_optional_recursion]
+        | Component link (via Outer.inner -> Inner.target) requires a non-optional reference to Deep.
+        | Without an optional reference or an array with lower bound 0,
+        | instances of Deep can only be created with circular references.
+        | Consider marking link as optional (or using = null).
+type Left {
+     ^^^^ rbt-non-optional-recursion-4/tuples.rsl:30: issue: non-optional mutual recursion between Left and Right [non_optional_recursion]
+        | Cycle: Left.ref (via RightRef.target) -> Right.back -> Left
+        | Right is declared at tuples.rsl:40.
+        | Without an optional reference or an array with lower bound 0,
+        | instances of these types can only be created with circular references.
+        | Consider marking at least one component in the cycle as optional (or using = null).
+Processed 1 model and 0 requirement files and found 3 warnings

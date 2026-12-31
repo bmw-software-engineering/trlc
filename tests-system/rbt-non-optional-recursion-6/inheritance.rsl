@@ -1,0 +1,90 @@
+package InheritRec
+
+// Abstract base with a grounded leaf subtype and a recursive subtype -> no warning
+abstract type Expr {
+  id Integer
+}
+
+type Lit extends Expr {
+  val Integer
+}
+
+type Unary extends Expr {
+  inner Expr
+}
+
+// Concrete base + subtype referencing base -> no warning
+type ConcreteBase {
+  id Integer
+}
+
+type ConcreteSub extends ConcreteBase {
+  parent ConcreteBase
+}
+
+// Abstract base whose only concrete subtype requires the base -> warn
+abstract type OnlyLoopBase {
+  id Integer
+}
+
+type OnlyLoop extends OnlyLoopBase {
+  child OnlyLoopBase
+}
+
+// Abstract base with multiple concrete subtypes, all recursive -> warn
+abstract type AllLoopBase {
+  id Integer
+}
+
+type LoopSubA extends AllLoopBase {
+  next AllLoopBase
+}
+
+type LoopSubB extends AllLoopBase {
+  next AllLoopBase
+}
+
+// Parent referencing its own subtype -> warn on subtype via inherited component
+type ParentRefSub {
+  child ChildOfParent
+}
+
+type ChildOfParent extends ParentRefSub {
+  x Integer
+}
+
+// Unextended abstract base without recursion + consumer -> only abstract_leaf_types
+abstract type UnusedBase {
+  x Integer
+}
+
+type UnusedConsumer {
+  u UnusedBase
+}
+
+// Unextended abstract base WITH self-reference -> warn for both abstract_leaf_types and recursion
+abstract type AbstractSelf {
+  next AbstractSelf
+}
+
+// Mutual recursion through an abstract base and its concrete subtype -> warn
+abstract type AbsA {
+  x Integer
+}
+
+type ConcreteA extends AbsA {
+  b MutualB
+}
+
+type MutualB {
+  a AbsA
+}
+
+// Non-cyclic consumer of a cyclic type -> warn only on Cyclic, not Consumer
+type Cyclic {
+  c Cyclic
+}
+
+type CyclicConsumer {
+  c Cyclic
+}

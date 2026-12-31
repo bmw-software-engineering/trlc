@@ -1,3 +1,9 @@
+type MyType {
+     ^^^^^^ null-value/bar.rsl:3: issue: record type MyType has a non-optional self-reference [non_optional_recursion]
+          | Component other requires a non-optional reference to MyType.
+          | Without an optional reference or an array with lower bound 0,
+          | instances of MyType can only be created with circular references.
+          | Consider marking other as optional (or using = null).
 bar.MyType SomeThing {
            ^^^^^^^^^ null-value/instances.trlc:4: error: required component other (see bar.rsl:5) is not defined
-Processed 1 model and 1 requirement file and found 1 error
+Processed 1 model and 1 requirement file and found 1 warning and 1 error

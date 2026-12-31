@@ -28,7 +28,9 @@ generated in the following situations:
 
 ### 4.0.2-dev
 
-
+* [LRM, TRLC] Added the `non_optional_recursion` linter check to warn when
+  record types form a self-reference or mutual recursion cycle without an
+  optional link.
 
 ### 4.0.1
 

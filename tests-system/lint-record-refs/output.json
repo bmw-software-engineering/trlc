@@ -1,2 +1,8 @@
+type T {
+     ^ lint-record-refs/test2.rsl:3: issue: record type T has a non-optional self-reference [non_optional_recursion]
+     | Components a, b require non-optional references to T.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of T can only be created with circular references.
+     | Consider marking them as optional (or using = null).
 {}
-Processed 4 models and 0 requirement files and found no issues
+Processed 4 models and 0 requirement files and found 1 warning

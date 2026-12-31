@@ -1,0 +1,4 @@
+rbt-non-optional-recursion-5/unions.rsl:23:6: trlc issue: non-optional mutual recursion between LoopA and LoopB [non_optional_recursion]
+rbt-non-optional-recursion-5/unions.rsl:37:6: trlc issue: record type SelfUnion has a non-optional self-reference [non_optional_recursion]
+rbt-non-optional-recursion-5/unions.rsl:43:6: trlc issue: record type Mixed has a non-optional self-reference [non_optional_recursion]
+Processed 1 model and 0 requirement files and found 3 warnings

@@ -1,0 +1,6 @@
+package PkgB
+import PkgA
+
+type Node extends PkgA.Base {
+  child PkgA.Base
+}

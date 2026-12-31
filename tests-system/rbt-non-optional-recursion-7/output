@@ -1,0 +1,8 @@
+type Node extends PkgA.Base {
+     ^^^^ rbt-non-optional-recursion-7/pkg_b.rsl:4: issue: non-optional mutual recursion between PkgB.Node and PkgA.Base [non_optional_recursion]
+        | Cycle: PkgB.Node.child -> PkgA.Base (extended by PkgB.Node)
+        | PkgA.Base is declared at pkg_a.rsl:3.
+        | Without an optional reference or an array with lower bound 0,
+        | instances of these types can only be created with circular references.
+        | Consider marking at least one component in the cycle as optional (or using = null).
+Processed 2 models and 0 requirement files and found 1 warning

@@ -1,1 +1,7 @@
-Processed 1 model and 0 requirement files and found no issues
+type T {
+     ^ vcg-field-access-inherit/test1.rsl:3: issue: record type T has a non-optional self-reference [non_optional_recursion]
+     | Component ref requires a non-optional reference to T.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of T can only be created with circular references.
+     | Consider marking ref as optional (or using = null).
+Processed 1 model and 0 requirement files and found 1 warning

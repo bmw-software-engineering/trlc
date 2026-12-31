@@ -1,0 +1,21 @@
+type LoopA {
+     ^^^^^ rbt-non-optional-recursion-5/unions.rsl:23: issue: non-optional mutual recursion between LoopA and LoopB [non_optional_recursion]
+         | Cycle: LoopA.next -> LoopB.back -> LoopA
+         | LoopB is declared at unions.rsl:27.
+         | Without an optional reference or an array with lower bound 0,
+         | instances of these types can only be created with circular references.
+         | Consider marking at least one component in the cycle as optional (or using = null).
+type SelfUnion {
+     ^^^^^^^^^ rbt-non-optional-recursion-5/unions.rsl:37: issue: record type SelfUnion has a non-optional self-reference [non_optional_recursion]
+             | Component next requires a non-optional reference to SelfUnion.
+             | Without an optional reference or an array with lower bound 0,
+             | instances of SelfUnion can only be created with circular references.
+             | Consider marking next as optional (or using = null).
+type Mixed {
+     ^^^^^ rbt-non-optional-recursion-5/unions.rsl:43: issue: record type Mixed has a non-optional self-reference [non_optional_recursion]
+         | Component bad_ref requires a non-optional reference to Mixed.
+         | Without an optional reference or an array with lower bound 0,
+         | instances of Mixed can only be created with circular references.
+         | Consider marking bad_ref as optional (or using = null).
+{}
+Processed 1 model and 0 requirement files and found 3 warnings

@@ -1,0 +1,13 @@
+type SingleSelf {
+     ^^^^^^^^^^ rbt-non-optional-recursion-1/self_ref.rsl:4: issue: record type SingleSelf has a non-optional self-reference [non_optional_recursion]
+              | Component next requires a non-optional reference to SingleSelf.
+              | Without an optional reference or an array with lower bound 0,
+              | instances of SingleSelf can only be created with circular references.
+              | Consider marking next as optional (or using = null).
+type DoubleSelf {
+     ^^^^^^^^^^ rbt-non-optional-recursion-1/self_ref.rsl:9: issue: record type DoubleSelf has a non-optional self-reference [non_optional_recursion]
+              | Components left, right require non-optional references to DoubleSelf.
+              | Without an optional reference or an array with lower bound 0,
+              | instances of DoubleSelf can only be created with circular references.
+              | Consider marking them as optional (or using = null).
+Processed 1 model and 0 requirement files and found 2 warnings

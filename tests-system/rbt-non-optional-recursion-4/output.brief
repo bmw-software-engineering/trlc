@@ -1,0 +1,4 @@
+rbt-non-optional-recursion-4/tuples.rsl:4:6: trlc issue: record type Req has a non-optional self-reference [non_optional_recursion]
+rbt-non-optional-recursion-4/tuples.rsl:25:6: trlc issue: record type Deep has a non-optional self-reference [non_optional_recursion]
+rbt-non-optional-recursion-4/tuples.rsl:30:6: trlc issue: non-optional mutual recursion between Left and Right [non_optional_recursion]
+Processed 1 model and 0 requirement files and found 3 warnings

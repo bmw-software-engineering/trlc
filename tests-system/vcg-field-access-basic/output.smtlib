@@ -13,6 +13,18 @@ c, "potato"
    |     x = [-1, -1]
    |     ref = T_instance_0
    |   }
+type T {
+     ^ vcg-field-access-basic/test2.rsl:3: issue: record type T has a non-optional self-reference [non_optional_recursion]
+     | Component ref requires a non-optional reference to T.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of T can only be created with circular references.
+     | Consider marking ref as optional (or using = null).
+type T {
+     ^ vcg-field-access-basic/test3.rsl:3: issue: record type T has a non-optional self-reference [non_optional_recursion]
+     | Component ref requires a non-optional reference to T.
+     | Without an optional reference or an array with lower bound 0,
+     | instances of T can only be created with circular references.
+     | Consider marking ref as optional (or using = null).
 T bar {
   ^^^ vcg-field-access-basic/test3.trlc:9: check error: potato
-Processed 3 models and 1 requirement file and found 2 warnings and 1 error
+Processed 3 models and 1 requirement file and found 4 warnings and 1 error
