@@ -16,8 +16,8 @@
     "txt": "foo\nbar\nbaz"
   },
   "Test_05": {
-    "len": 12,
-    "txt": "foo\nbar\n baz"
+    "len": 13,
+    "txt": " foo\nbar\n baz"
   },
   "Test_06": {
     "len": 8,
