@@ -1,1 +1,7 @@
-Processed 1 model and 0 requirement files and found no issues
+b != null implies 42 / b > 0, "foo"
+                     ^ lint-vcg-frozen\foo.rsl:13: issue: divisor could be 0 [vcg-div-by-zero]
+                     | example record_type triggering error:
+                     |   Q bad_potato {
+                     |     b = 0
+                     |   }
+Processed 1 model and 0 requirement files and found 1 warning
