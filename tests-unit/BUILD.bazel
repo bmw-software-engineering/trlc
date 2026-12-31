@@ -25,6 +25,12 @@ py_test(
 )
 
 py_test(
+    name = "test_verify_hashes",
+    srcs = ["test_verify_hashes.py"],
+    deps = ["//util:verify_hashes"],
+)
+
+py_test(
     name = "test_exclude",
     srcs = ["test_exclude.py"],
     deps = ["//trlc"],
@@ -73,5 +79,6 @@ test_suite(
         ":test_nested_packages",
         ":test_parser",
         ":test_public_api_imports",
+        ":test_verify_hashes",
     ],
 )
