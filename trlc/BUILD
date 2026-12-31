@@ -16,6 +16,7 @@ py_library(
         "math.py",
         "nested.py",
         "parser.py",
+        "traceability.py",
         "trlc.py",
         "trlc_markdown_parser.py",
         "vcg.py",
