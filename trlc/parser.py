@@ -362,6 +362,7 @@ class Parser(Parser_Base):
         self.builtin_decimal = stab.lookup_assuming(self.mh, "Decimal")
         self.builtin_str = stab.lookup_assuming(self.mh, "String")
         self.builtin_mstr = stab.lookup_assuming(self.mh, "Markup_String")
+        self.builtin_token = stab.lookup_assuming(self.mh, "Token")
 
         self.section = []
         self.default_scope = ast.Scope()
@@ -375,6 +376,27 @@ class Parser(Parser_Base):
         # parser instance after its parse_preamble call has completed
         # successfully, so it is never observed as None there.
         self.file_kind = None
+
+    @staticmethod
+    def type_accepts_token(typ):
+        """Check if a value of *typ* can be or contain a token."""
+        if isinstance(typ, ast.Array_Type):
+            typ = typ.element_type
+        return isinstance(typ, ast.Builtin_Token) or (
+            isinstance(typ, ast.Union_Type) and typ.has_token_member()
+        )
+
+    def expect_token_value(self, typ):
+        """Lex the next token as a TOKEN if a value of *typ* can start there.
+
+        This must be called before the advance that makes the first token of
+        the value available as the next token.
+        """
+        # lobster-trace: LRM.Token_Context_Sensitive
+        # Tokens in the lookahead are already lexed, and the request would
+        # apply to a later token instead.
+        if not self.lookahead and self.type_accepts_token(typ):
+            self.lexer.enable_token_mode()
 
     def parse_described_name(self):
         # lobster-trace: LRM.Described_Names
@@ -725,6 +747,18 @@ class Parser(Parser_Base):
             )
             if isinstance(field_type, ast.Record_Type) and field_type.is_forward_decl():
                 field_type.set_forward_decl_context("tuple_field")
+        # lobster-trace: LRM.Tuple_Field_No_Token
+        if self.type_accepts_token(field_type):
+            self.mh.error(
+                field_type.location
+                if isinstance(field_type, ast.Union_Type)
+                else self.ct.location,
+                f"tuple field {field_name.value} cannot have type Token",
+                explanation=(
+                    "a Token cannot be used in a tuple, neither directly nor "
+                    "as a member of a union type; use String instead"
+                ),
+            )
         field_default = None
         if t_optional is not None:
             field_default = ast.Null_Literal(
@@ -888,7 +922,7 @@ class Parser(Parser_Base):
         """
         # lobster-trace: LRM.union_type
         # lobster-trace: LRM.Union_Type_No_Duplicates
-        # lobster-trace: LRM.Union_Type_Record_Types_Only
+        # lobster-trace: LRM.Union_Type_Valid_Member_Types
         self.match("S_BRA")
         t_s_bra = self.ct
 
@@ -899,7 +933,9 @@ class Parser(Parser_Base):
         first_type.set_ast_link(self.ct)
         if isinstance(first_type, ast.Record_Type) and first_type.is_forward_decl():
             first_type.set_forward_union_use(self.ct.location)
-        if not isinstance(first_type, (ast.Record_Type, ast.Tuple_Type)):
+        if not isinstance(
+            first_type, (ast.Record_Type, ast.Tuple_Type, ast.Builtin_Token)
+        ):
             self.mh.error(
                 self.ct.location,
                 f"{first_type.__class__.__name__} {first_type.name} "
@@ -916,7 +952,9 @@ class Parser(Parser_Base):
             next_type.set_ast_link(self.ct)
             if isinstance(next_type, ast.Record_Type) and next_type.is_forward_decl():
                 next_type.set_forward_union_use(self.ct.location)
-            if not isinstance(next_type, (ast.Record_Type, ast.Tuple_Type)):
+            if not isinstance(
+                next_type, (ast.Record_Type, ast.Tuple_Type, ast.Builtin_Token)
+            ):
                 self.mh.error(
                     self.ct.location,
                     f"{next_type.__class__.__name__} {next_type.name} "
@@ -930,11 +968,40 @@ class Parser(Parser_Base):
 
         seen = {}
         for t, loc in union_type_entries:
-            fqn = t.fully_qualified_name()
+            fqn = (
+                t.name if isinstance(t, ast.Builtin_Token) else t.fully_qualified_name()
+            )
             if fqn in seen:
                 self.mh.error(loc, "duplicate type %s in union" % t.name, fatal=False)
             else:
                 seen[fqn] = loc
+
+        # lobster-trace: LRM.Union_Type_Token_Member
+        if any(isinstance(t, ast.Builtin_Token) for t, _ in union_type_entries):
+            for t, loc in union_type_entries:
+                if isinstance(t, ast.Record_Type):
+                    self.mh.error(
+                        loc,
+                        f"union type cannot have both Token and record type {t.name}",
+                        explanation=(
+                            "a record reference can also be written as a token, "
+                            "so such a value could not be told apart from a "
+                            "Token; remove Token or the record type from the "
+                            "union"
+                        ),
+                    )
+                elif isinstance(t, ast.Tuple_Type) and t.has_separators():
+                    self.mh.error(
+                        loc,
+                        "union type cannot have both Token and tuple type "
+                        f"{t.name} with separators",
+                        explanation=(
+                            "a tuple value with separators can also be written "
+                            "as a token, so such a value could not be told "
+                            "apart from a Token; remove Token or the tuple "
+                            "type from the union"
+                        ),
+                    )
 
         if any(isinstance(t, ast.Record_Type) for t, _ in union_type_entries):
             for t, loc in union_type_entries:
@@ -1025,6 +1092,7 @@ class Parser(Parser_Base):
         c_default = None
         t_assign = None
         if self.peek("ASSIGN"):
+            self.expect_token_value(c_typ)
             self.match("ASSIGN")
             t_assign = self.ct
             if c_optional:
@@ -1039,6 +1107,12 @@ class Parser(Parser_Base):
             if self.peek_kw("null"):
                 self.match_kw("null")
                 c_default = ast.Null_Literal(self.ct)
+            elif self.peek("TOKEN") and self.nt.value == "null":
+                # In a declaration, `= null` is the null default even for a
+                # Token component, as the grammar offers `null` as an
+                # alternative to a value.
+                self.match("TOKEN")
+                c_default = ast.Null_Literal(Token(self.ct.location, "KEYWORD", "null"))
             else:
                 c_default = self.parse_value(c_typ)
             if not self.ct.ast_link:
@@ -1170,6 +1244,7 @@ class Parser(Parser_Base):
                     )
                 n_comp.set_ast_link(t_freeze)
                 n_comp.set_ast_link(self.ct)
+                self.expect_token_value(n_comp.n_typ)
                 self.match("ASSIGN")
                 n_comp.set_ast_link(self.ct)
                 n_value = self.parse_value(n_comp.n_typ)
@@ -2181,6 +2256,10 @@ class Parser(Parser_Base):
             # lobster-trace: LRM.Markup_String_Values
             return self.parse_markup_string()
 
+        elif isinstance(typ, ast.Builtin_Token):
+            # lobster-trace: LRM.Token_Values
+            return self.parse_token_value()
+
         elif isinstance(typ, ast.Builtin_String):
             # lobster-trace: LRM.String_Values
             self.match("STRING")
@@ -2194,10 +2273,23 @@ class Parser(Parser_Base):
             return rv
 
         elif isinstance(typ, ast.Union_Type):
+            if typ.has_token_member() and self.peek("TOKEN"):
+                # lobster-trace: LRM.Union_Type_Token_Value_Selection
+                return self.parse_token_value()
             tuple_type = self.select_union_tuple_type(typ)
             if tuple_type is not None:
                 return self.parse_value(tuple_type)
-            if not typ.record_members():
+            if typ.has_token_member():
+                expected = "a token"
+                if typ.tuple_members():
+                    expected += (
+                        " or a value for one of the tuple types in %s" % typ.name
+                    )
+                self.mh.error(
+                    self.nt.location if self.nt else typ.location,
+                    "expected %s" % expected,
+                )
+            elif not typ.record_members():
                 self.mh.error(
                     self.nt.location if self.nt else typ.location,
                     "expected a value for one of the tuple types in %s" % typ.name,
@@ -2205,6 +2297,7 @@ class Parser(Parser_Base):
             return self.parse_record_reference(typ)
 
         elif isinstance(typ, ast.Array_Type):
+            self.expect_token_value(typ)
             self.match("S_BRA")
             rv = ast.Array_Aggregate(self.ct.location, typ)
             rv.set_ast_link(self.ct)
@@ -2212,6 +2305,7 @@ class Parser(Parser_Base):
                 array_elem = self.parse_value(typ.element_type)
                 rv.append(array_elem)
                 if self.peek("COMMA"):
+                    self.expect_token_value(typ)
                     self.match("COMMA")
                     rv.set_ast_link(self.ct)
                 elif self.peek("S_KET") or self.nt is None:
@@ -2548,6 +2642,24 @@ class Parser(Parser_Base):
 
         return rv
 
+    def parse_token_value(self):
+        # lobster-trace: LRM.Token_Values
+        # lobster-trace: LRM.Valid_Token_Values
+        if self.peek("STRING"):
+            # lobster-trace: LRM.Token_No_Quotes
+            self.mh.error(
+                self.nt.location,
+                "expected token, encountered string literal",
+                explanation=(
+                    "a token is written without quotes, for example REQ-123; "
+                    "a quoted value is a string and not a token"
+                ),
+            )
+        self.match("TOKEN")
+        rv = ast.String_Literal(self.ct, self.builtin_token)
+        rv.set_ast_link(self.ct)
+        return rv
+
     def parse_markup_string(self):
         # lobster-trace: LRM.Markup_String_Values
         self.match("STRING")
@@ -2603,6 +2715,7 @@ class Parser(Parser_Base):
                 self.mh.error(
                     self.ct.location, "cannot overwrite frozen component %s" % comp.name
                 )
+            self.expect_token_value(comp.n_typ)
             self.match("ASSIGN")
             comp.set_ast_link(self.ct)
             value = self.parse_value(comp.n_typ)

@@ -1,0 +1,23 @@
+{
+  "REQ_TOKEN_BLOCKS": {
+    "alias": "1.2.3-rc1",
+    "link": null,
+    "ref": "abc\"def",
+    "tags": [
+      "first",
+      "second",
+      "third"
+    ]
+  },
+  "REQ_TOKEN_TABLE": {
+    "alias": null,
+    "link": "pkg::name",
+    "ref": "REQ-123",
+    "tags": [
+      "a",
+      "b-1",
+      "1.2.3"
+    ]
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

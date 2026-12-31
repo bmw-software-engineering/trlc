@@ -1,0 +1,13 @@
+package Test
+
+Requirement good {
+  id = REQ-1
+  other = REQ-2
+  title = " text"
+}
+
+Requirement bad {
+  id = REQ-3
+  other = REQ-4
+  title = " text"
+}

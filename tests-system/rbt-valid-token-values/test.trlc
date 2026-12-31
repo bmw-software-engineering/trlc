@@ -1,0 +1,6 @@
+package Test
+
+Requirement token_for_string {
+  id = REQ-1
+  count = 1
+}

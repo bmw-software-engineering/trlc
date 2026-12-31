@@ -1,0 +1,7 @@
+package MdTokenError
+
+type Requirement {
+  ref Token
+  alias optional Token
+  tags Token [1..*]
+}

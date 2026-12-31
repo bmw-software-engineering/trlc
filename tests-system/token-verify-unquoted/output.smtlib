@@ -1,0 +1,8 @@
+100 / (len(id) - 3) > 0, "uses a token in a verified expression"
+    ^ token-verify-unquoted/test.rsl:9: issue: divisor could be 0 [vcg-div-by-zero]
+    | example record_type triggering error:
+    |   Requirement bad_potato {
+    |     id = AAA
+    |     title = ""
+    |   }
+Processed 1 model and 0 requirement files and found 1 warning

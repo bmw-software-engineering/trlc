@@ -1,0 +1,6 @@
+package Test
+
+tuple Id {
+  name Token
+  version Integer
+}

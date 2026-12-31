@@ -493,6 +493,10 @@ class VCG:
         elif isinstance(n_typ, Enumeration_Type):
             return n_typ.name + "." + value
 
+        elif isinstance(n_typ, Builtin_Token):
+            # lobster-trace: LRM.Token_Values
+            return value
+
         elif isinstance(n_typ, Builtin_String):
             if "\n" in value:
                 return "'''%s'''" % value
@@ -732,6 +736,9 @@ class VCG:
                 self.arrays[n_type] = s_sequence
 
             return self.arrays[n_type]
+
+        elif isinstance(n_type, Union_Type) and n_type.has_token_member():
+            self.flag_unsupported(n_type, "union types with a Token member")
 
         elif isinstance(n_type, (Record_Type, Union_Type)):
             # lobster-trace: LRM.union_type

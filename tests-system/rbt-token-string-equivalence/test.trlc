@@ -1,0 +1,13 @@
+package Test
+
+Requirement good {
+  id = REQ-1
+  title = "REQ-1"
+  tags = [REQ-1, REQ-2]
+}
+
+Requirement bad {
+  id = REQ-2
+  title = "Something else"
+  tags = [REQ-3]
+}

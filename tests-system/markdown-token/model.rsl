@@ -1,0 +1,13 @@
+package MdToken
+
+tuple Version {
+  major Integer
+  minor Integer
+}
+
+type Requirement {
+  ref Token
+  alias optional Token
+  tags Token [0..*]
+  link optional [Token, Version]
+}

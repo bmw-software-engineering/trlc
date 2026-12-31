@@ -232,6 +232,15 @@ The only reason the window is 3 characters instead of just 2 is the
 `..` operator for ranges. We need to be able to distinguish between
 `1.2` and `1..2`.
 
+Values of the builtin type `Token` are written without quotes and can
+look like integers, keywords or identifiers, so they cannot be lexed
+without knowing what the parser expects. Before the parser advances to
+the first token of a value that can be a `Token`, it calls
+`TRLC_Lexer.enable_token_mode` (see `Parser.expect_token_value`). The
+lexer then returns a `TOKEN` for the next token that is not a comment,
+unless it starts with a character that cannot start a token, and
+switches back to normal lexing after that token.
+
 ### Parser
 
 The parser is a hand-crafted recursive descent parser. The parser
@@ -306,6 +315,7 @@ Symbol_Table
    Builtin_Boolean
    Builtin_String
    Builtin_Markup_String
+   Builtin_Token
    Builtin_Function len
    Builtin_Function startswith
    Builtin_Function endswith
@@ -520,7 +530,7 @@ has a type (typ) and value. The type is an instance of the node type
 The value is a python value representing it, or None (for null
 values).
 
-* `str` (for `Builtin_String` or `Builtin_Markup_String`)
+* `str` (for `Builtin_String`, `Builtin_Markup_String` or `Builtin_Token`)
 * `int` (for `Builtin_Integer`)
 * `bool` (for `Builtin_Boolean`)
 * `list` of `Value` (for `Array_Type`)
@@ -1189,6 +1199,9 @@ asserted:
 Right now it didn't seem important to add these constraints, as we
 hope that users don't write checks that actually depend on this, as
 that seems nuts. But you never know... :)
+
+A `Token` is modelled like a String. Union types that have `Token` as
+a member are not yet supported.
 
 ##### Arrays
 

@@ -1,0 +1,10 @@
+package Test
+
+type Requirement {
+  id Token
+  title String
+}
+
+checks Requirement {
+  id + title == "REQ-1 text", "mixing Token and String"
+}

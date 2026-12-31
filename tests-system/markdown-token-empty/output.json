@@ -1,0 +1,15 @@
+markdown-token-empty/req.trlc.md:8:1: error: invalid value '' for Token field 'ref'
+| a token must not be empty. Write a single word without quotes, e.g. 'potato'.
+markdown-token-empty/req.trlc.md:19:1: error: invalid value '' for Token field 'alias'
+| a token must not be empty. Write a single word without quotes, e.g. 'potato'.
+{
+  "REQ_EMPTY_BLOCK": {
+    "alias": "potato",
+    "ref": "REQ-1"
+  },
+  "REQ_EMPTY_CELL": {
+    "alias": null,
+    "ref": "potato"
+  }
+}
+Processed 1 model and 1 requirement file and found 2 errors

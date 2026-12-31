@@ -1,0 +1,35 @@
+package Test
+
+// A token can look like an integer, a decimal, a keyword, or an
+// identifier, while the other components keep the usual lexing rules.
+Item integer_like {
+  name = 42
+  count = 42
+  ratio = 1.5
+  enabled = true
+  label = "42"
+}
+
+Item decimal_like {
+  name = 1.2.3
+  count = 0x2A
+  ratio = 0.25
+  enabled = false
+  label = "1.2.3"
+}
+
+Item keyword_like {
+  name = true
+  count = 1
+  ratio = 2.0
+  enabled = true
+  label = "true"
+}
+
+Item identifier_like {
+  name = package
+  count = -1
+  ratio = -1.5
+  enabled = false
+  label = "package"
+}

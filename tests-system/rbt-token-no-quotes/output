@@ -1,0 +1,4 @@
+name = "REQ-123"
+       ^^^^^^^^^ rbt-token-no-quotes/test.trlc:4: error: expected token, encountered string literal
+               | a token is written without quotes, for example REQ-123; a quoted value is a string and not a token
+Processed 1 model and 1 requirement file and found 1 error

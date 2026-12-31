@@ -1,0 +1,9 @@
+package Test
+
+type Item {
+  name Token
+  count Integer
+  ratio Decimal
+  enabled Boolean
+  label String
+}

@@ -1,0 +1,23 @@
+package Test
+
+type Requirement {
+  id Token
+  title String
+  tags Token [1..*]
+}
+
+checks Requirement {
+  id == title, "id equals title"
+  title == id, "title equals id"
+  id != "other", "id is not other"
+  len(id) == len(title), "same length"
+  startswith(id, "REQ"), "id starts with REQ"
+  endswith(id, "-1"), "id ends with -1"
+  matches(id, "^REQ-[0-9]+$"), "id format"
+  "EQ" in id, "id contains EQ"
+  id in title, "id in title"
+  "REQ-1" in tags, "tags contain REQ-1"
+  id in tags, "tags contain id"
+  tags[0] == "REQ-1", "first tag"
+  len(tags) >= 1, "at least one tag"
+}

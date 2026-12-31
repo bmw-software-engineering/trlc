@@ -1,0 +1,66 @@
+{
+  "frozen": {
+    "alias": null,
+    "freeze_me": "fixed-value",
+    "id": "0x",
+    "note": null,
+    "tags": [
+      "fixed"
+    ],
+    "version": "0.0.1"
+  },
+  "null_token": {
+    "alias": "null",
+    "freeze_me": "x",
+    "id": "null",
+    "note": "null",
+    "tags": [
+      "null",
+      "a"
+    ],
+    "version": "0.0.1"
+  },
+  "simple": {
+    "alias": null,
+    "freeze_me": "x",
+    "id": "REQ-123",
+    "note": null,
+    "tags": [],
+    "version": "0.0.1"
+  },
+  "with_alias": {
+    "alias": "pkg::name",
+    "freeze_me": "x",
+    "id": "foobar",
+    "note": null,
+    "tags": [],
+    "version": "1.2.3-rc1"
+  },
+  "with_empty_tags": {
+    "alias": null,
+    "freeze_me": "x",
+    "id": "value",
+    "note": null,
+    "tags": [],
+    "version": "0.0.1"
+  },
+  "with_tags": {
+    "alias": null,
+    "freeze_me": "x",
+    "id": "123@1",
+    "note": null,
+    "tags": [
+      "abc\"def",
+      "a=b",
+      "/path/to/file.txt",
+      "#1",
+      "!x",
+      "$%&*",
+      "REQ-1",
+      "REQ-2",
+      "REQ-3"
+    ],
+    "version": "0.0.1"
+  }
+}
+Processed 1 model and 1 requirement file and found no issues

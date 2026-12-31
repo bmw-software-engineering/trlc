@@ -23,6 +23,30 @@ from abc import ABCMeta, abstractmethod
 
 from trlc.errors import Location, Message_Handler
 
+# Characters that can never be part of a token, besides whitespace.
+TOKEN_EXCLUDED_CHARS = frozenset(",()[]{}")
+TOKEN_QUOTES = frozenset("\"'")
+TOKEN_STOP_CHARS = TOKEN_EXCLUDED_CHARS | TOKEN_QUOTES
+
+
+def invalid_token_reason(text):
+    """Explain why *text* is not a valid token, or return None if it is."""
+    # lobster-trace: LRM.Tokens
+    # lobster-trace: LRM.Token_No_Quotes
+    assert isinstance(text, str)
+    if not text:
+        return "a token must not be empty"
+    for char in text:
+        if char.isspace():
+            return "a token must not contain whitespace"
+        if char in TOKEN_EXCLUDED_CHARS:
+            return f"a token must not contain '{char}'"
+    if text[0] in TOKEN_QUOTES or text[-1] in TOKEN_QUOTES:
+        return "a token must neither start nor end with a quote"
+    if "//" in text or "/*" in text:
+        return "a token must not contain '//' or '/*'"
+    return None
+
 
 def triple_quoted_string_value(raw_value):
     # lobster-trace: LRM.Complex_String_Value
@@ -152,13 +176,14 @@ class Token(Token_Base):
         "INTEGER": "integer literal",
         "DECIMAL": "decimal literal",
         "STRING": "string literal",
+        "TOKEN": "token",
     }
 
     def __init__(
         self, location, kind, value=None, ast_link=None, recovery_array_size=None
     ):
         assert kind in Token.KIND
-        if kind in ("COMMENT", "IDENTIFIER", "KEYWORD", "OPERATOR", "STRING"):
+        if kind in ("COMMENT", "IDENTIFIER", "KEYWORD", "OPERATOR", "STRING", "TOKEN"):
             assert isinstance(value, str)
         elif kind == "INTEGER":
             assert isinstance(value, int)
@@ -296,6 +321,11 @@ class TRLC_Lexer(Lexer_Base):
         "-": "OPERATOR",
     }
 
+    # Set by enable_token_mode: the next token that is not a comment is then
+    # lexed as a TOKEN, unless it starts with a character that cannot start
+    # a token.
+    _token_mode = False
+
     def __init__(self, mh, file_name, file_content=None):
         assert isinstance(file_name, str)
         assert isinstance(file_content, str) or file_content is None
@@ -325,12 +355,26 @@ class TRLC_Lexer(Lexer_Base):
         # lobster-exclude: Utility function
         return Location(self.file_name, 1, 1)
 
+    def enable_token_mode(self):
+        """Lex the next token that is not a comment as a TOKEN.
+
+        The mode ends with that token, so the lexing of all following
+        tokens is unchanged. It must be requested before the lexer
+        reads the token, as the token is lexed with the usual rules
+        otherwise.
+        """
+        # lobster-trace: LRM.Token_Context_Sensitive
+        self._token_mode = True
+
     def token(self):
+        token_mode = self._token_mode
+
         # Skip whitespace and move to the next char
         self.skip_whitespace()
 
         # Return if we're done
         if self.cc is None:
+            self._token_mode = False
             return None
 
         start_pos = self.lexpos
@@ -349,6 +393,23 @@ class TRLC_Lexer(Lexer_Base):
             while self.nc and not (self.cc == "*" and self.nc == "/"):
                 self.advance()
             self.advance()
+
+        elif token_mode and self.cc not in TOKEN_STOP_CHARS:
+            # lobster-trace: LRM.Tokens
+            # lobster-trace: LRM.Token_Context_Sensitive
+            kind = "TOKEN"
+            while (
+                self.nc
+                and not self.nc.isspace()
+                and self.nc not in TOKEN_EXCLUDED_CHARS
+                and not (self.nc == "/" and self.nnc in ("/", "*"))
+            ):
+                self.advance()
+            if self.cc in TOKEN_QUOTES:
+                # lobster-trace: LRM.Token_No_Quotes
+                self.mh.lex_error(
+                    self.current_location(), "a token must not end with a quote"
+                )
 
         elif self.is_alpha(self.cc):
             # lobster-trace: LRM.Identifier
@@ -465,6 +526,11 @@ class TRLC_Lexer(Lexer_Base):
         elif self.cc == "'":
             # lobster-trace: LRM.Strings
             kind = "STRING"
+            if token_mode and not (self.nc == "'" and self.nnc == "'"):
+                # lobster-trace: LRM.Token_No_Quotes
+                self.mh.lex_error(
+                    self.current_location(), "a token must not start with a quote"
+                )
             for _ in range(2):
                 self.advance()
                 if self.cc != "'":
@@ -608,6 +674,12 @@ class TRLC_Lexer(Lexer_Base):
                 self.current_location(), "unexpected character '%s'" % self.cc
             )
 
+        if kind != "COMMENT":
+            # A comment does not end the token mode, as the parser skips it.
+            # After a lexer error the mode stays active, so that the error
+            # recovery lexes the rest of the value the same way.
+            self._token_mode = False
+
         sref = Source_Reference(
             lexer=self,
             start_line=start_line,
@@ -621,6 +693,10 @@ class TRLC_Lexer(Lexer_Base):
             if value in TRLC_Lexer.KEYWORDS:
                 # lobster-trace: LRM.TRLC_Keywords
                 kind = "KEYWORD"
+
+        elif kind == "TOKEN":
+            # lobster-trace: LRM.Token_Value
+            value = sref.text()
 
         elif kind == "OPERATOR":
             value = sref.text()

@@ -1,0 +1,42 @@
+package Test
+
+Requirement simple {
+  id = REQ-123
+  freeze_me = x
+  tags = []
+}
+
+Requirement with_alias {
+  id = foobar
+  alias = pkg::name
+  freeze_me = x
+  version = 1.2.3-rc1
+  tags = []
+}
+
+Requirement with_tags {
+  id = 123@1
+  freeze_me = x
+  tags = [abc"def, a=b, /path/to/file.txt, #1, !x, $%&*, REQ-1//note
+          , REQ-2 /* comment */, REQ-3]
+}
+
+Requirement with_empty_tags {
+  id = value // trailing comment
+  freeze_me = x
+  tags = []
+}
+
+Frozen_Requirement frozen {
+  id = 0x
+  tags = [fixed]
+}
+
+// null is a valid token, but `= null` in a declaration is a null default
+Requirement null_token {
+  id = null
+  alias = null
+  note = null
+  freeze_me = x
+  tags = [null, a]
+}

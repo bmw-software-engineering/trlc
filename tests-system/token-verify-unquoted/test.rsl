@@ -1,0 +1,10 @@
+package Test
+
+type Requirement {
+  id Token
+  title String
+}
+
+checks Requirement {
+  100 / (len(id) - 3) > 0, "uses a token in a verified expression"
+}

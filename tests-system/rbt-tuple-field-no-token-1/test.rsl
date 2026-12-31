@@ -1,0 +1,11 @@
+package Test
+
+tuple Pair {
+  first Integer
+  second Integer
+}
+
+tuple Id {
+  name [Token, Pair]
+  version Integer
+}

@@ -1,0 +1,5 @@
+package Test
+
+Item ends_with_quote {
+  name = REQ-123"
+}
