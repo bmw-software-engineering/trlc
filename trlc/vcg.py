@@ -269,6 +269,13 @@ class VCG:
             ),
             "feasability check for %s" % origin.to_string(),
         )
+        gn_check.add_goal(
+            smt.Boolean_Negation(bool_expr),
+            Feedback(
+                origin, "expression is always false", "always-false", expect_unsat=False
+            ),
+            "feasability check for %s" % origin.to_string(),
+        )
         self.start.add_edge_to(gn_check)
 
     def attach_assumption(self, bool_expr):

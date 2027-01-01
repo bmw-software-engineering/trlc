@@ -25,8 +25,12 @@ x, "wibble"
 |     d = Colour.Blue
 |     /* x is null */
 |   }
+c != d, fatal "potato"
+  ^^ lint-vcg-basic/test4.rsl:22: issue: expression is always false [vcg-always-false]
 x, "wibble"
 ^ lint-vcg-basic/test4.rsl:23: issue: expression is always true [vcg-always-true]
+x, "wibble"
+^ lint-vcg-basic/test4.rsl:23: issue: expression is always false [vcg-always-false]
 a == b / (c + d * 2), "potato"
        ^ lint-vcg-basic/test5.rsl:12: issue: divisor could be 0 [vcg-div-by-zero]
        | example record_type triggering error:
@@ -52,4 +56,4 @@ a == b % (c + d * 2), "potato"
    |     a = 19
    |     b = 12
    |   }
-Processed 7 models and 0 requirement files and found 8 warnings
+Processed 7 models and 0 requirement files and found 10 warnings

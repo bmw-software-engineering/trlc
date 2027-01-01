@@ -358,6 +358,32 @@ The static analyser does not consider this check to be always true
 now, since you could have instances of just T, even though Q would
 always make it true.
 
+#### vcg-always-false
+
+Sometimes a check can never evaluate to true (for example, because it
+contradicts an earlier `fatal` check or type constraints), so every
+instance would fail it.
+
+```trlc
+package Always_False
+
+type T {
+  x Integer
+}
+
+checks T {
+  x > 1, fatal "must be greater than 1", x
+  x < 0, warning "never holds"
+}
+```
+
+Generates:
+
+```plain
+x < 0, warning "never holds"
+  ^ always_false.rsl:9: issue: expression is always false [vcg-always-false]
+```
+
 ### Union type checks
 
 #### union_single_type
