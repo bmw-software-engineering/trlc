@@ -1,0 +1,20 @@
+c > 0, "c could be null across sibling blocks"
+^ lint-vcg-check-block-order/test.rsl:40: issue: expression could be null [vcg-evaluation-of-null]
+| example record_type triggering error:
+|   Sub bad_potato {
+|     a = 1
+|     b = 0
+|     /* c is null */
+|   }
+a > 0, "already enforced by base"
+  ^ lint-vcg-check-block-order/test.rsl:33: issue: expression is always true [vcg-always-true]
+y > 0, "y could be null across blocks"
+^ lint-vcg-check-block-order/test.rsl:16: issue: expression could be null [vcg-evaluation-of-null]
+| example record_type triggering error:
+|   T bad_potato {
+|     x = 0
+|     /* y is null */
+|   }
+x > 0, "redundant in same block"
+  ^ lint-vcg-check-block-order/test.rsl:10: issue: expression is always true [vcg-always-true]
+Processed 1 model and 0 requirement files and found 4 warnings

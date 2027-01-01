@@ -310,6 +310,18 @@ class VCG:
         self.start.add_edge_to(gn_decl)
         self.start = gn_decl
 
+    def _emit_checks_in_phases(self, checks):
+        for phase in (False, True):
+            for n_check in checks:
+                if n_check.uses_field_access != phase:
+                    continue
+                current_start = self.start
+                self.tr_check(n_check)
+
+                # Only fatal checks contribute to the total knowledge
+                if n_check.severity != "fatal":
+                    self.start = current_start
+
     def analyze(self):
         try:
             self.checks_on_composite_type(self.n_ctyp)
@@ -337,16 +349,27 @@ class VCG:
         #  least one record or union reference. They run after Phase A
         #  so that knowledge accumulated from Phase A fatal checks is
         #  available.
-        for phase in (False, True):
-            for n_check in n_ctyp.iter_checks():
-                if n_check.uses_field_access != phase:
-                    continue
-                current_start = self.start
-                self.tr_check(n_check)
+        #
+        # Checks inherited from base types must run before any check of
+        # this type (LRM.Check_Evaluation_Order_For_Extensions), so their
+        # fatal assumptions hold across all of this type's check blocks.
+        # Multiple check blocks declared for this type are evaluated in
+        # unspecified order (LRM.Check_Evaluation_Order_Across_Blocks), so
+        # each block branches from the same start node rather than
+        # assuming fatal checks from sibling blocks.
+        own_blocks = []
+        base_checks = []
+        for n_block in n_ctyp.iter_check_blocks():
+            if n_block.n_typ is n_ctyp:
+                own_blocks.append(n_block)
+            else:
+                base_checks.extend(n_block.checks)
 
-                # Only fatal checks contribute to the total knowledge
-                if n_check.severity != "fatal":
-                    self.start = current_start
+        self._emit_checks_in_phases(base_checks)
+        block_start = self.start
+        for n_block in own_blocks:
+            self.start = block_start
+            self._emit_checks_in_phases(n_block.checks)
 
         # Emit debug graph
         if self.debug:  # pragma: no cover

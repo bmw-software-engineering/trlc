@@ -3044,15 +3044,25 @@ class Composite_Type(Concrete_Type, metaclass=ABCMeta):
         self.components = Symbol_Table(inherited_symbols)
         self.description = description
         self.checks = []
+        self.check_blocks = []
 
     def add_check(self, n_check):
         # lobster-trace: LRM.Check_Evaluation_Order
         assert isinstance(n_check, Check)
         self.checks.append(n_check)
 
+    def add_check_block(self, n_check_block):
+        # lobster-trace: LRM.Check_Evaluation_Order
+        assert isinstance(n_check_block, Check_Block)
+        self.check_blocks.append(n_check_block)
+
     def iter_checks(self):
         # lobster-trace: LRM.Check_Evaluation_Order
         yield from self.checks
+
+    def iter_check_blocks(self):
+        # lobster-trace: LRM.Check_Evaluation_Order
+        yield from self.check_blocks
 
     def all_components(self):
         # lobster-exclude: Convenience function
@@ -3176,6 +3186,13 @@ class Record_Type(Composite_Type):
         if self.parent:
             yield from self.parent.iter_checks()
         yield from self.checks
+
+    def iter_check_blocks(self):
+        # lobster-trace: LRM.Check_Evaluation_Order
+        # lobster-trace: LRM.Check_Evaluation_Order_For_Extensions
+        if self.parent:
+            yield from self.parent.iter_check_blocks()
+        yield from self.check_blocks
 
     def dump(self, indent=0):  # pragma: no cover
         # lobster-exclude: Debugging feature
