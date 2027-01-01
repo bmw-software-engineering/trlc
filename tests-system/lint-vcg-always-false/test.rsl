@@ -1,0 +1,11 @@
+package AlwaysFalse
+
+type T {
+  x Integer
+}
+
+checks T {
+  x > 1, fatal "must be greater than 1", x
+  x < 0, warning "never holds"
+  x > 5, warning "sometimes holds"
+}

@@ -1,3 +1,5 @@
+(if y > x then x elsif x > y then x else y) < x, "foobar evaluation if"
+                                            ^ rbt-conditional-expression/foo.rsl:12: issue: expression is always false [vcg-always-false]
 T test_01 {
   ^^^^^^^ rbt-conditional-expression/foo.trlc:3: check error: kitten
 T test_01 {
@@ -6,4 +8,4 @@ T test_01 {
   ^^^^^^^ rbt-conditional-expression/foo.trlc:3: check error: foobar evaluation elsif
 T test_01 {
   ^^^^^^^ rbt-conditional-expression/foo.trlc:3: check error: potato else
-Processed 1 model and 1 requirement file and found 4 errors
+Processed 1 model and 1 requirement file and found 1 warning and 4 errors

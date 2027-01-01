@@ -1,57 +1,115 @@
 yay and yay and yay, "01: good and"
             ^^^ rbt-expression/foo.rsl:24: issue: expression is always true [vcg-always-true]
+yay and nay and yay, warning "01: bad and"
+            ^^^ rbt-expression/foo.rsl:25: issue: expression is always false [vcg-always-false]
 nay or yay or nay, "02: or"
            ^^ rbt-expression/foo.rsl:27: issue: expression is always true [vcg-always-true]
+nay or nay or nay, warning "02: bad or"
+           ^^ rbt-expression/foo.rsl:28: issue: expression is always false [vcg-always-false]
 nay xor yay, "03: good xor"
     ^^^ rbt-expression/foo.rsl:30: issue: expression is always true [vcg-always-true]
+yay xor yay, warning "03: bad xor"
+    ^^^ rbt-expression/foo.rsl:31: issue: expression is always false [vcg-always-false]
 yay implies yay, "04: good implies"
     ^^^^^^^ rbt-expression/foo.rsl:33: issue: expression is always true [vcg-always-true]
+yay implies nay, warning "04: bad implies"
+    ^^^^^^^ rbt-expression/foo.rsl:34: issue: expression is always false [vcg-always-false]
 ione < itwo, "05: good i<"
      ^ rbt-expression/foo.rsl:36: issue: expression is always true [vcg-always-true]
+ione < ione, warning "05: bad i<"
+     ^ rbt-expression/foo.rsl:37: issue: expression is always false [vcg-always-false]
 done < dtwo, "06: good d<"
      ^ rbt-expression/foo.rsl:39: issue: expression is always true [vcg-always-true]
+done < done, warning "06: bad d<"
+     ^ rbt-expression/foo.rsl:40: issue: expression is always false [vcg-always-false]
 ione <= ione, "07: good i<="
      ^^ rbt-expression/foo.rsl:42: issue: expression is always true [vcg-always-true]
+itwo <= ione, warning "07: bad i<="
+     ^^ rbt-expression/foo.rsl:43: issue: expression is always false [vcg-always-false]
 done <= done, "08: good d<="
      ^^ rbt-expression/foo.rsl:45: issue: expression is always true [vcg-always-true]
+dtwo <= done, warning "08: bad d<="
+     ^^ rbt-expression/foo.rsl:46: issue: expression is always false [vcg-always-false]
 itwo > ione, "09: good i>"
      ^ rbt-expression/foo.rsl:48: issue: expression is always true [vcg-always-true]
+itwo > itwo, warning "09: bad i>"
+     ^ rbt-expression/foo.rsl:49: issue: expression is always false [vcg-always-false]
 dtwo > done, "10: good d>"
      ^ rbt-expression/foo.rsl:51: issue: expression is always true [vcg-always-true]
+dtwo > dtwo, warning "10: bad d>"
+     ^ rbt-expression/foo.rsl:52: issue: expression is always false [vcg-always-false]
 itwo >= ione, "11: good i>="
      ^^ rbt-expression/foo.rsl:54: issue: expression is always true [vcg-always-true]
+ione >= itwo, warning "11: bad i>="
+     ^^ rbt-expression/foo.rsl:55: issue: expression is always false [vcg-always-false]
 dtwo >= done, "12: good d>="
      ^^ rbt-expression/foo.rsl:57: issue: expression is always true [vcg-always-true]
+done >= dtwo, warning "12: bad d>="
+     ^^ rbt-expression/foo.rsl:58: issue: expression is always false [vcg-always-false]
 ione == ione, "13: good i=="
      ^^ rbt-expression/foo.rsl:60: issue: expression is always true [vcg-always-true]
+ione == itwo, warning "13: bad i=="
+     ^^ rbt-expression/foo.rsl:61: issue: expression is always false [vcg-always-false]
 done == done, "14: good d=="
      ^^ rbt-expression/foo.rsl:63: issue: expression is always true [vcg-always-true]
+done == dtwo, warning "14: bad d=="
+     ^^ rbt-expression/foo.rsl:64: issue: expression is always false [vcg-always-false]
 ione != itwo, "15: good i!="
      ^^ rbt-expression/foo.rsl:66: issue: expression is always true [vcg-always-true]
+ione != ione, warning "15: bad i!="
+     ^^ rbt-expression/foo.rsl:67: issue: expression is always false [vcg-always-false]
 done != dtwo, "16: good d!="
      ^^ rbt-expression/foo.rsl:69: issue: expression is always true [vcg-always-true]
+done != done, warning "16: bad d!="
+     ^^ rbt-expression/foo.rsl:70: issue: expression is always false [vcg-always-false]
 ione in 0 .. 10, "17: good range iin"
      ^^ rbt-expression/foo.rsl:72: issue: expression is always true [vcg-always-true]
+ione in 5 .. 10, warning "17: bad range iin"
+     ^^ rbt-expression/foo.rsl:73: issue: expression is always false [vcg-always-false]
 done in 0.0 .. 10.0, "18: good range din"
      ^^ rbt-expression/foo.rsl:75: issue: expression is always true [vcg-always-true]
+done in 5.0 .. 10.0, warning "18: bad range din"
+     ^^ rbt-expression/foo.rsl:76: issue: expression is always false [vcg-always-false]
 ione not in 5 .. 10, "19: good range not iin"
      ^^^ rbt-expression/foo.rsl:78: issue: expression is always true [vcg-always-true]
+ione not in 0 .. 10, warning "19: bad range not iin"
+     ^^^ rbt-expression/foo.rsl:79: issue: expression is always false [vcg-always-false]
 done not in 5.0 .. 10.0, "20: good range not din"
      ^^^ rbt-expression/foo.rsl:81: issue: expression is always true [vcg-always-true]
+done not in 0.0 .. 10.0, warning "20: bad range not din"
+     ^^^ rbt-expression/foo.rsl:82: issue: expression is always false [vcg-always-false]
 foo in foobar, "21: good substring"
     ^^ rbt-expression/foo.rsl:84: issue: expression is always true [vcg-always-true]
+foobar in foo, warning "21: bad substring"
+       ^^ rbt-expression/foo.rsl:85: issue: expression is always false [vcg-always-false]
 (-ione) + ione + itwo == itwo, "22: good i adding"
                       ^^ rbt-expression/foo.rsl:87: issue: expression is always true [vcg-always-true]
+(+ione) + ione + itwo == itwo, warning "22: bad i adding (1/2)"
+                      ^^ rbt-expression/foo.rsl:88: issue: expression is always false [vcg-always-false]
+(-ione) + ione - itwo == itwo, warning "22: bad i adding (2/2)"
+                      ^^ rbt-expression/foo.rsl:89: issue: expression is always false [vcg-always-false]
 (-done) + done + dtwo == dtwo, "23: good d adding"
                       ^^ rbt-expression/foo.rsl:91: issue: expression is always true [vcg-always-true]
+(+done) + done + dtwo == dtwo, warning "23: bad d adding (1/2)"
+                      ^^ rbt-expression/foo.rsl:92: issue: expression is always false [vcg-always-false]
+(-done) + done - dtwo == dtwo, warning "23: bad d adding (2/2)"
+                      ^^ rbt-expression/foo.rsl:93: issue: expression is always false [vcg-always-false]
 ione * itwo * ione * itwo == itwo + itwo, "24: good i*"
                           ^^ rbt-expression/foo.rsl:95: issue: expression is always true [vcg-always-true]
+ione * itwo * itwo * itwo == itwo + itwo, warning "24: bad i*"
+                          ^^ rbt-expression/foo.rsl:96: issue: expression is always false [vcg-always-false]
 done * dtwo * done * dtwo == dtwo + dtwo, "25: good d*"
                           ^^ rbt-expression/foo.rsl:98: issue: expression is always true [vcg-always-true]
+done * dtwo * dtwo * dtwo == dtwo + dtwo, warning "25: bad d*"
+                          ^^ rbt-expression/foo.rsl:99: issue: expression is always false [vcg-always-false]
 10 / itwo / itwo == itwo, "26: good i/"
                  ^^ rbt-expression/foo.rsl:101: issue: expression is always true [vcg-always-true]
+10 / itwo / itwo == 3, warning "26: bad i/"
+                 ^^ rbt-expression/foo.rsl:102: issue: expression is always false [vcg-always-false]
 10.0 / dtwo / dtwo == 2.5, "27: good d/"
                    ^^ rbt-expression/foo.rsl:104: issue: expression is always true [vcg-always-true]
+10.0 / dtwo / dtwo == 2.0, warning "27: bad d/"
+                   ^^ rbt-expression/foo.rsl:105: issue: expression is always false [vcg-always-false]
 10 % 5 == 0,        "28: good % (1/12)"
        ^^ rbt-expression/foo.rsl:107: issue: expression is always true [vcg-always-true]
 11 % 5 == 1,        "28: good % (2/12)"
@@ -76,18 +134,38 @@ done * dtwo * done * dtwo == dtwo + dtwo, "25: good d*"
              ^^ rbt-expression/foo.rsl:117: issue: expression is always true [vcg-always-true]
 (-14) % (-5) == -4, "28: good % (12/12)"
              ^^ rbt-expression/foo.rsl:118: issue: expression is always true [vcg-always-true]
+(-11) % 5 == 4,     warning "28: bad % (1/4)"
+          ^^ rbt-expression/foo.rsl:119: issue: expression is always false [vcg-always-false]
+(-14) % 5 == 1,     warning "28: bad % (2/4)"
+          ^^ rbt-expression/foo.rsl:120: issue: expression is always false [vcg-always-false]
+11 % (-5) == -4,    warning "28: bad % (3/4)"
+          ^^ rbt-expression/foo.rsl:121: issue: expression is always false [vcg-always-false]
+14 % (-5) == -1,    warning "28: bad % (4/4)"
+          ^^ rbt-expression/foo.rsl:122: issue: expression is always false [vcg-always-false]
 itwo ** (2 + 1) == 8, "29: good iexp"
                 ^^ rbt-expression/foo.rsl:124: issue: expression is always true [vcg-always-true]
+itwo ** (2 + 1) == 9, warning "29: bad iexp"
+                ^^ rbt-expression/foo.rsl:125: issue: expression is always false [vcg-always-false]
 dtwo ** (2 + 1) == 8.0, "30: good dexp"
                 ^^ rbt-expression/foo.rsl:127: issue: expression is always true [vcg-always-true]
+dtwo ** (2 + 1) == 9.0, warning "30: bad dexp"
+                ^^ rbt-expression/foo.rsl:128: issue: expression is always false [vcg-always-false]
 not nay, "31: good lnot"
 ^^^ rbt-expression/foo.rsl:130: issue: expression is always true [vcg-always-true]
+not yay, warning "31: bad lnot"
+^^^ rbt-expression/foo.rsl:131: issue: expression is always false [vcg-always-false]
 abs (ione - itwo) == ione, "32: good iabs"
                   ^^ rbt-expression/foo.rsl:133: issue: expression is always true [vcg-always-true]
+abs (ione - itwo) == (-ione), warning "32: bad iabs"
+                  ^^ rbt-expression/foo.rsl:134: issue: expression is always false [vcg-always-false]
 abs (done - dtwo) == done, "33: good dabs"
                   ^^ rbt-expression/foo.rsl:136: issue: expression is always true [vcg-always-true]
+abs (done - dtwo) == (-done), warning "33: bad dabs"
+                  ^^ rbt-expression/foo.rsl:137: issue: expression is always false [vcg-always-false]
 (if yay then ione else itwo) == ione, "34: good ifexpr"
                              ^^ rbt-expression/foo.rsl:139: issue: expression is always true [vcg-always-true]
+(if nay then ione else itwo) == ione, warning "34: bad ifexpr"
+                             ^^ rbt-expression/foo.rsl:140: issue: expression is always false [vcg-always-false]
 T Test {
   ^^^^ rbt-expression/foo.trlc:3: check warning: 01: bad and
 T Test {
@@ -166,4 +244,4 @@ T Test {
   ^^^^ rbt-expression/foo.trlc:3: check warning: 33: bad dabs
 T Test {
   ^^^^ rbt-expression/foo.trlc:3: check warning: 34: bad ifexpr
-Processed 1 model and 1 requirement file and found 84 warnings
+Processed 1 model and 1 requirement file and found 123 warnings
