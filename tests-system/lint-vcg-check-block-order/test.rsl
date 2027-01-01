@@ -1,0 +1,41 @@
+package Test
+
+type T {
+  x Integer
+  y optional Integer
+}
+
+checks T {
+  x > 0, fatal "x must be positive"
+  x > 0, "redundant in same block"
+  y != null, fatal "y must be present"
+}
+
+checks T {
+  x > 0, "independent across blocks"
+  y > 0, "y could be null across blocks"
+}
+
+type Base {
+  a Integer
+}
+
+checks Base {
+  a > 0, fatal "base a must be positive"
+}
+
+type Sub extends Base {
+  b Integer
+  c optional Integer
+}
+
+checks Sub {
+  a > 0, "already enforced by base"
+  b > 0, fatal "b must be positive"
+  c != null, fatal "c must be present"
+}
+
+checks Sub {
+  b > 0, "independent sibling block in sub"
+  c > 0, "c could be null across sibling blocks"
+}

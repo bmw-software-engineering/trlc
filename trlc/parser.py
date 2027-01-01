@@ -2104,6 +2104,7 @@ class Parser(Parser_Base):
 
         self.match("C_KET")
         n_check_block.set_ast_link(self.ct)
+        n_ctype.add_check_block(n_check_block)
 
         return n_check_block
 
